@@ -1,0 +1,502 @@
+\chapter{El Argumento GHZ para Correlaciones Cuánticas}
+
+¿Es la violación de la desigualdad de Bell la única manera de probar que las correlaciones cuánticas no se deben a un acuerdo preestablecido? En este capítulo, discutimos el argumento de Greenberger-Horne-Zeilinger (GHZ), el cual es un argumento mucho más simple que no involucra ninguna desigualdad. El precio a pagar es que involucra tres partículas entrelazadas en lugar de dos.
+
+\section{Descripción Cuántica}
+
+\subsection{La Configuración}
+
+En lugar de dos fotones, consideraremos ahora una fuente que produce tres fotones en el estado entrelazado:
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=Stealth, thick]
+        % --- ESTILOS ---
+        \tikzstyle{caja} = [draw=primary, rectangle, minimum size=0.9cm, font=\large]
+        \tikzstyle{fuente} = [draw=primary, circle, minimum size=1.1cm, font=\Large]
+
+        % --- NODO CENTRAL ---
+        \node[fuente] (GHZ) at (0,0) {GHZ};
+
+        % --- BRAZO A (90 grados - Arriba) ---
+        \node[caja] (BoxA) at (90:2.8) {X/Y};
+        \draw[->] (GHZ) -- (BoxA) node[midway, right, text=gray] {\Large A};
+        % Líneas de salida
+        \draw ($(BoxA.center) + (180:0.25) + (90:0.45)$) -- ++(90:0.6) node[left] {$+1$};
+        \draw ($(BoxA.center) + (0:0.25) + (90:0.45)$) -- ++(90:0.6) node[right] {$-1$};
+
+        % --- BRAZO B (210 grados - Abajo Izquierda) ---
+        \node[caja, rotate=120] (BoxB) at (210:2.8) {X/Y};
+        \draw[->] (GHZ) -- (BoxB) node[midway, above left, text=gray] {\Large B};
+        % Líneas de salida (perpendiculares a 210 son 120 y 300)
+        \draw ($(BoxB.center) + (120:0.25) + (210:0.45)$) -- ++(210:0.6) node[above left=-2pt] {$+1$};
+        \draw ($(BoxB.center) + (300:0.25) + (210:0.45)$) -- ++(210:0.6) node[below left=-2pt] {$-1$};
+
+        % --- BRAZO C (330 grados - Abajo Derecha) ---
+        \node[caja, rotate=240] (BoxC) at (330:2.8) {X/Y};
+        \draw[->] (GHZ) -- (BoxC) node[midway, above right, text=gray] {\Large C};
+        % Líneas de salida (perpendiculares a 330 son 240 y 60)
+        \draw ($(BoxC.center) + (60:0.25) + (330:0.45)$) -- ++(330:0.6) node[above right=-2pt] {$+1$};
+        \draw ($(BoxC.center) + (240:0.25) + (330:0.45)$) -- ++(330:0.6) node[below right=-2pt] {$-1$};
+    \end{tikzpicture}
+    \caption{Configuración para el argumento GHZ con tres fotones entrelazados.}
+    \label{fig:ghz_setup}
+\end{figure}
+
+\begin{definicion}{Estado GHZ}
+    \begin{equation}
+        |GHZ\rangle = \frac{1}{\sqrt{2}}(|H\rangle|H\rangle|H\rangle + |V\rangle|V\rangle|V\rangle)
+    \end{equation}
+\end{definicion}
+
+Los tres físicos Alicia, Beto y Clara reciben los fotones A, B y C respectivamente. Ellos pueden elegir entre dos bases de medición: la base ''diagonal'' X o la base ''circular'' Y, definidas como:
+
+\begin{itemize}
+    \item \textbf{Base X:} 
+    \begin{equation}
+        |\pm x\rangle = \frac{1}{\sqrt{2}}(|H\rangle \pm |V\rangle)
+    \end{equation}
+    
+    \item \textbf{Base Y:} 
+    \begin{equation}
+        |\pm y\rangle = \frac{1}{\sqrt{2}}(|H\rangle \pm i|V\rangle)
+    \end{equation}
+\end{itemize}
+
+Notemos que para este cálculo, necesitamos una base definida con un número complejo ($i = \sqrt{-1}$).
+
+De manera similar al experimento en el capítulo anterior, denotamos los resultados de las mediciones de Alicia, Beto y Clara como $r_A$, $r_B$ y $r_C$ respectivamente. Si el fotón produce el resultado correspondiente a los estados $|+x\rangle$ o $|+y\rangle$, esto se registrará como $+1$. De lo contrario, se registrará como $-1$.
+
+Hay ocho formas diferentes en las que Alicia, Beto y Clara pueden hacer su elección de polarizadores, pero para este argumento solo necesitamos considerar cuatro de ellas, a saber X-X-X, X-Y-Y, Y-X-Y y Y-Y-X. De estas, solo consideraremos los primeros dos casos en este capítulo: dado que el estado $|GHZ\rangle$ es simétrico cuando las tres partículas se intercambian, los últimos dos casos producen estadísticas similares al segundo caso.
+
+Para simplificar, a lo largo de este capítulo usaremos notaciones como $|+x,-x,+x\rangle \equiv |+x\rangle|-x\rangle|+x\rangle$.
+
+\subsection{Medición X-X-X}
+
+Primero estudiamos el caso en el que los tres físicos miden en la base X. Se puede verificar que los resultados de sus mediciones siempre están arreglados de tal manera que su producto es $+1$:
+
+\begin{equation}
+    r_A(x)r_B(x)r_C(x) = +1
+\end{equation}
+
+Esto muestra fuertes correlaciones entre las tres partículas. Por ejemplo, si dos de los fotones produjeron el resultado $-1$, el último fotón ciertamente producirá el resultado $+1$.
+
+\begin{ejercicio}{6.1}
+    \begin{enumerate}
+        \item Verifique que las estadísticas de los resultados son:
+        \begin{align*}
+            P(+++|xxx) &= |\langle+x,+x,+x|GHZ\rangle|^2 = \frac{1}{4} \\
+            P(++-|xxx) &= |\langle+x,+x,-x|GHZ\rangle|^2 = 0 \\
+            P(+-+|xxx) &= |\langle+x,-x,+x|GHZ\rangle|^2 = 0 \\
+            P(+--|xxx) &= |\langle+x,-x,-x|GHZ\rangle|^2 = \frac{1}{4} \\
+            P(-++|xxx) &= |\langle-x,+x,+x|GHZ\rangle|^2 = 0 \\
+            P(-+-|xxx) &= |\langle-x,+x,-x|GHZ\rangle|^2 = \frac{1}{4} \\
+            P(--+|xxx) &= |\langle-x,-x,+x|GHZ\rangle|^2 = \frac{1}{4} \\
+            P(---|xxx) &= |\langle-x,-x,-x|GHZ\rangle|^2 = 0
+        \end{align*}
+        \item Verifique que estas probabilidades implican la ecuación $r_A(x)r_B(x)r_C(x) = +1$.
+    \end{enumerate}
+\end{ejercicio}
+
+
+
+\begin{solucion}{6.1}
+    $P(+++|xxx)$ es la probabilidad de que los tres fotones sean transmitidos cuando Alicia, Beto y Clara hacen mediciones usando la base $|\pm x\rangle$. Calculamos esto expandiendo primero la expresión:
+    \begin{align*}
+        |+x,+x,+x\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle + |HHV\rangle + |HVH\rangle + |HVV\rangle \\
+        &\qquad\quad + |VHH\rangle + |VHV\rangle + |VVH\rangle + |VVV\rangle \big) 
+    \end{align*}
+    Dado que $|GHZ\rangle = \frac{1}{\sqrt{2}}(|H\rangle|H\rangle|H\rangle + |V\rangle|V\rangle|V\rangle)$, podemos calcular la probabilidad:
+    \begin{equation*}
+        P(+++|xxx) = |\langle+x,+x,+x|GHZ\rangle|^2 = \left| \frac{1}{4} + \frac{1}{4} \right|^2 = \frac{1}{4}
+    \end{equation*}
+
+    Para $P(++-|xxx)$, calculamos expandiendo la expresión:
+    \begin{align*}
+        |+x,+x,-x\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle - |HHV\rangle + |HVH\rangle - |HVV\rangle \\
+        &\qquad\quad + |VHH\rangle - |VHV\rangle + |VVH\rangle - |VVV\rangle \big) 
+    \end{align*}
+    Calculamos la probabilidad:
+    \begin{equation*}
+        P(++-|xxx) = |\langle+x,+x,-x|GHZ\rangle|^2 = \left| \frac{1}{4} - \frac{1}{4} \right|^2 = 0
+    \end{equation*}
+
+    Para $P(+-+|xxx)$, calculamos expandiendo la expresión:
+    \begin{align*}
+        |+x,-x,+x\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle + |HHV\rangle - |HVH\rangle - |HVV\rangle \\
+        &\qquad\quad + |VHH\rangle + |VHV\rangle - |VVH\rangle - |VVV\rangle \big) 
+    \end{align*}
+    Calculamos la probabilidad:
+    \begin{equation*}
+        P(+-+|xxx) = |\langle+x,-x,+x|GHZ\rangle|^2 = \left| \frac{1}{4} - \frac{1}{4} \right|^2 = 0
+    \end{equation*}
+\end{solucion}
+
+\begin{solucion}{6.1}
+    Para $P(+--|xxx)$, calculamos expandiendo la expresión:
+    \begin{align*}
+        |+x,-x,-x\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle - |HHV\rangle - |HVH\rangle + |HVV\rangle \\
+        &\qquad\quad + |VHH\rangle - |VHV\rangle - |VVH\rangle + |VVV\rangle \big) 
+    \end{align*}
+    Calculamos la probabilidad:
+    \begin{equation*}
+        P(+--|xxx) = |\langle+x,-x,-x|GHZ\rangle|^2 = \left| \frac{1}{4} + \frac{1}{4} \right|^2 = \frac{1}{4}
+    \end{equation*}
+     Para $P(-++|xxx)$, calculamos expandiendo la expresión:
+    \begin{align*}
+        |-x,+x,+x\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle + |HHV\rangle + |HVH\rangle + |HVV\rangle \\
+        &\qquad\quad - |VHH\rangle - |VHV\rangle - |VVH\rangle - |VVV\rangle \big) 
+    \end{align*}
+    Dado que $|GHZ\rangle = \frac{1}{\sqrt{2}}(|H\rangle|H\rangle|H\rangle + |V\rangle|V\rangle|V\rangle)$, calculamos la probabilidad:
+    \begin{equation*}
+        P(-++|xxx) = |\langle-x,+x,+x|GHZ\rangle|^2 = \left| \frac{1}{4} - \frac{1}{4} \right|^2 = 0
+    \end{equation*}
+
+    Para $P(-+-|xxx)$, calculamos expandiendo la expresión:
+    \begin{align*}
+        |-x,+x,-x\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle - |HHV\rangle + |HVH\rangle - |HVV\rangle \\
+        &\qquad\quad - |VHH\rangle + |VHV\rangle - |VVH\rangle + |VVV\rangle \big) 
+    \end{align*}
+       
+    Calculamos la probabilidad:
+    \begin{equation*}
+        P(-+-|xxx) = |\langle-x,+x,-x|GHZ\rangle|^2 = \left| \frac{1}{4} + \frac{1}{4} \right|^2 = \frac{1}{4}
+    \end{equation*}
+\end{solucion}
+
+\begin{solucion}{6.1}
+
+
+    Para $P(--+|xxx)$, calculamos expandiendo la expresión:
+    \begin{align*}
+        |-x,-x,+x\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle + |HHV\rangle - |HVH\rangle - |HVV\rangle \\
+        &\qquad\quad - |VHH\rangle - |VHV\rangle + |VVH\rangle + |VVV\rangle \big) 
+    \end{align*}
+    Calculamos la probabilidad:
+    \begin{equation*}
+        P(--+|xxx) = |\langle-x,-x,+x|GHZ\rangle|^2 = \left| \frac{1}{4} + \frac{1}{4} \right|^2 = \frac{1}{4}
+    \end{equation*}
+
+    Para $P(---|xxx)$, calculamos expandiendo la expresión:
+    \begin{align*}
+        |-x,-x,-x\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle - |HHV\rangle - |HVH\rangle + |HVV\rangle \\
+        &\qquad\quad - |VHH\rangle + |VHV\rangle + |VVH\rangle - |VVV\rangle \big) 
+    \end{align*}
+    Calculamos la probabilidad:
+    \begin{equation*}
+        P(---|xxx) = |\langle-x,-x,-x|GHZ\rangle|^2 = \left| \frac{1}{4} - \frac{1}{4} \right|^2 = 0
+    \end{equation*}
+\end{solucion}
+
+\begin{solucion}{6.1}
+    A partir de las estadísticas, podemos tomar en cuenta los resultados con probabilidades no nulas, que son $P(+++|xxx)$, $P(+--|xxx)$, $P(-+-|xxx)$ y $P(--+|xxx)$.
+    
+    Al multiplicar los resultados de las tres mediciones para cada una de estas cuatro probabilidades, encontramos que los resultados son siempre $+1$.
+    
+    Por ejemplo, para $P(+--|xxx)$, tenemos:
+    \begin{equation*}
+        r_A(x)r_B(x)r_C(x) = (+1)(-1)(-1) = +1
+    \end{equation*}
+    
+    Repitiendo esto para los cuatro casos posibles:
+    \begin{itemize}
+        \item Para $(+++)$: $(+1)(+1)(+1) = +1$
+        \item Para $(+--)$: $(+1)(-1)(-1) = +1$
+        \item Para $(-+-)$: $(-1)(+1)(-1) = +1$
+        \item Para $(--+)$: $(-1)(-1)(+1) = +1$
+    \end{itemize}
+    
+    Así vemos que la ecuación se cumple con certeza para la medición X-X-X.
+\end{solucion}
+
+Así vemos que tres fotones producen correlaciones. Ahora nos preguntamos, ¿existen correlaciones similares entre dos de estos fotones? ¿Cuáles son las estadísticas de un solo fotón? Estas preguntas no tienen una relevancia inmediata para el argumento GHZ, pero se abordan en el siguiente ejercicio para entender mejor el sistema.
+
+\begin{ejercicio}{6.2}
+    \textbf{Parte 1:} Primero consideramos qué pasa si Alicia estudia sus propios resultados antes de hacer comparaciones con Beto y Clara. Verifique que las probabilidades obtenidas en el Ejercicio 6.1 implican:
+    \begin{equation*}
+        P(+|x) = P(-|x) = \frac{1}{2}
+    \end{equation*}
+    y lo mismo para Beto y Clara. Esto significa que los resultados medidos por cada físico parecen ser aleatorios, teniendo el fotón la misma probabilidad de producir cada resultado.
+    
+    \vspace{5pt}
+    \textbf{Parte 2:} Ahora consideramos las correlaciones entre dos fotones. Suponga que solo Alicia y Beto comparan sus resultados. Verifique las siguientes probabilidades:
+    \begin{align*}
+        P(++|xx) &= \frac{1}{4} & P(+-|xx) &= \frac{1}{4} \\
+        P(-+|xx) &= \frac{1}{4} & P(--|xx) &= \frac{1}{4}
+    \end{align*}
+    Por la simetría de la configuración experimental, estas probabilidades son las mismas si Alicia y Clara, o Beto y Clara comparan sus resultados.
+\end{ejercicio}
+
+\begin{solucion}{6.2}
+    Para encontrar la estadística de un solo fotón (por ejemplo, el de Alicia), debemos calcular su probabilidad marginal. Esto significa sumar las probabilidades de todos los resultados conjuntos donde Alicia obtiene $+1$ (o $-1$), independientemente de lo que midan Beto y Clara.
+    
+    Para $P(+|x)$, sumamos los casos donde el primer signo (el de Alicia) es positivo:
+    \begin{align*}
+        P(+|x) &= P(+++|xxx) + P(++-|xxx) + P(+-+|xxx) + P(+--|xxx) \\
+               &= \frac{1}{4} + 0 + 0 + \frac{1}{4} \\
+               &= \frac{1}{2}
+    \end{align*}
+    
+    Para $P(-|x)$, sumamos los casos donde el primer signo es negativo:
+    \begin{align*}
+        P(-|x) &= P(-++|xxx) + P(-+-|xxx) + P(--+|xxx) + P(---|xxx) \\
+               &= 0 + \frac{1}{4} + \frac{1}{4} + 0 \\
+               &= \frac{1}{2}
+    \end{align*}
+    
+    Estos cálculos demuestran que, visto de forma aislada en su propio laboratorio, el fotón de Alicia se comporta como una moneda al aire (completamente aleatorio).
+\end{solucion}
+
+\begin{solucion}{6.2}
+    Para encontrar las correlaciones entre solo dos fotones (Alicia y Beto), calculamos la probabilidad conjunta marginando el resultado del tercer fotón (Clara). Esto implica sumar los dos posibles resultados de Clara ($+$ y $-$) para cada par de resultados específicos de Alicia y Beto.
+    
+    Para el caso en que Alicia y Beto obtienen $+1$:
+    \begin{align*}
+        P(++|xx) &= P(+++|xxx) + P(++-|xxx) \\
+                 &= \frac{1}{4} + 0 = \frac{1}{4}
+    \end{align*}
+    
+    Para el caso en que Alicia obtiene $+1$ y Beto $-1$:
+    \begin{align*}
+        P(+-|xx) &= P(+-+|xxx) + P(+--|xxx) \\
+                 &= 0 + \frac{1}{4} = \frac{1}{4}
+    \end{align*}
+    
+    Para el caso en que Alicia obtiene $-1$ y Beto $+1$:
+    \begin{align*}
+        P(-+|xx) &= P(-++|xxx) + P(-+-|xxx) \\
+                 &= 0 + \frac{1}{4} = \frac{1}{4}
+    \end{align*}
+    
+    Para el caso en que ambos obtienen $-1$:
+    \begin{align*}
+        P(--|xx) &= P(--+|xxx) + P(---|xxx) \\
+                 &= \frac{1}{4} + 0 = \frac{1}{4}
+    \end{align*}
+    
+    Dado que las cuatro combinaciones posibles tienen exactamente la misma probabilidad ($25\%$), concluimos que no existe ninguna correlación entre pares aislados de fotones. 
+\end{solucion}
+
+\subsection{Medición X-Y-Y}
+
+En la sección anterior, hemos observado correlaciones cuánticas entre tres fotones cuando se usó la medición X-X-X. ¿Qué hay de la medición X-Y-Y, en la cual uno de los físicos mide en la base X, mientras que los otros miden en la base Y?
+
+Podemos mostrar que las correlaciones están presentes nuevamente entre los tres fotones:
+
+\begin{align}
+    r_A(x)r_B(y)r_C(y) &= -1 \label{eq:ghz_xyy_1} \\
+    r_A(y)r_B(x)r_C(y) &= -1 \label{eq:ghz_xyy_2} \\
+    r_A(y)r_B(y)r_C(x) &= -1 \label{eq:ghz_xyy_3}
+\end{align}
+
+con certeza. Esto significa que cuando un físico mide en la base X y los otros dos físicos miden en la base Y, los tres resultados siempre están arreglados de tal manera que su producto es $-1$.
+
+\begin{ejercicio}{6.3}
+    \textbf{Parte 1:} Suponga que Alicia mide en la base X. Verifique que las probabilidades de todos los resultados posibles son:
+    \begin{align*}
+        P(+++|xyy) &= |\langle+x,+y,+y|GHZ\rangle|^2 = 0 \\
+        P(++-|xyy) &= |\langle+x,+y,-y|GHZ\rangle|^2 = \frac{1}{4} \\
+        P(+-+|xyy) &= |\langle+x,-y,+y|GHZ\rangle|^2 = \frac{1}{4} \\
+        P(+--|xyy) &= |\langle+x,-y,-y|GHZ\rangle|^2 = 0 \\
+        P(-++|xyy) &= |\langle-x,+y,+y|GHZ\rangle|^2 = \frac{1}{4} \\
+        P(-+-|xyy) &= |\langle-x,+y,-y|GHZ\rangle|^2 = 0 \\
+        P(--+|xyy) &= |\langle-x,-y,+y|GHZ\rangle|^2 = 0 \\
+        P(---|xyy) &= |\langle-x,-y,-y|GHZ\rangle|^2 = \frac{1}{4}
+    \end{align*}
+    Por la simetría del estado GHZ y la configuración experimental, las estadísticas son las mismas si el físico que mide en la base X es Beto o Clara.
+
+    \vspace{5pt}
+    \textbf{Parte 2:} Verifique que las estadísticas anteriores implican las ecuaciones (\ref{eq:ghz_xyy_1}), (\ref{eq:ghz_xyy_2}) y (\ref{eq:ghz_xyy_3}).
+\end{ejercicio}
+
+\begin{solucion}{6.3 (Parte 1.1)}
+    \textbf{Parte 1: }$P(+++|xyy)$ es la probabilidad de que los tres fotones sean transmitidos cuando Alicia hace su medición usando la base $|\pm x\rangle$, y Beto y Clara usando la base $|\pm y\rangle$. Calculamos esto expandiendo primero la expresión:
+    \begin{align*}
+        |+x,+y,+y\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+i|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+i|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle + i|HHV\rangle + i|HVH\rangle - |HVV\rangle \\
+        &\qquad\quad + |VHH\rangle + i|VHV\rangle + i|VVH\rangle - |VVV\rangle \big) 
+    \end{align*}
+    Dado que $|GHZ\rangle = \frac{1}{\sqrt{2}}(|H\rangle|H\rangle|H\rangle + |V\rangle|V\rangle|V\rangle)$, podemos calcular la probabilidad:
+    \begin{equation*}
+        P(+++|xyy) = |\langle+x,+y,+y|GHZ\rangle|^2 = \left| \frac{1}{4} - \frac{1}{4} \right|^2 = 0
+    \end{equation*}
+
+    Para $P(++-|xyy)$, calculamos expandiendo primero la expresión:
+    \begin{align*}
+        |+x,+y,-y\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+i|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-i|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle - i|HHV\rangle + i|HVH\rangle + |HVV\rangle \\
+        &\qquad\quad + |VHH\rangle - i|VHV\rangle + i|VVH\rangle + |VVV\rangle \big) 
+    \end{align*}
+    Calculamos la probabilidad:
+    \begin{equation*}
+        P(++-|xyy) = |\langle+x,+y,-y|GHZ\rangle|^2 = \left| \frac{1}{4} + \frac{1}{4} \right|^2 = \frac{1}{4}
+    \end{equation*}
+
+    Para $P(+-+|xyy)$, calculamos expandiendo primero la expresión:
+    \begin{align*}
+        |+x,-y,+y\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-i|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+i|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle + i|HHV\rangle - i|HVH\rangle + |HVV\rangle \\
+        &\qquad\quad + |VHH\rangle + i|VHV\rangle - i|VVH\rangle + |VVV\rangle \big) 
+    \end{align*}
+    Calculamos la probabilidad:
+    \begin{equation*}
+        P(+-+|xyy) = |\langle+x,-y,+y|GHZ\rangle|^2 = \left| \frac{1}{4} + \frac{1}{4} \right|^2 = \frac{1}{4}
+    \end{equation*}
+\end{solucion}
+
+\begin{solucion}{6.3 (Parte 1.2)}
+
+    Para $P(+--|xyy)$, calculamos expandiendo la expresión:
+    \begin{align*}
+        |+x,-y,-y\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle+|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-i|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-i|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle - i|HHV\rangle - i|HVH\rangle - |HVV\rangle \\
+        &\qquad\quad + |VHH\rangle - i|VHV\rangle - i|VVH\rangle - |VVV\rangle \big) 
+    \end{align*}
+    Calculamos la probabilidad:
+    \begin{equation*}
+        P(+--|xyy) = |\langle+x,-y,-y|GHZ\rangle|^2 = \left| \frac{1}{4} - \frac{1}{4} \right|^2 = 0
+    \end{equation*}
+    
+    Para $P(-++|xyy)$, calculamos expandiendo la expresión:
+    \begin{align*}
+        |-x,+y,+y\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+i|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+i|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle + i|HHV\rangle + i|HVH\rangle - |HVV\rangle \\
+        &\qquad\quad - |VHH\rangle - i|VHV\rangle - i|VVH\rangle + |VVV\rangle \big) 
+    \end{align*}
+    Dado que $|GHZ\rangle = \frac{1}{\sqrt{2}}(|H\rangle|H\rangle|H\rangle + |V\rangle|V\rangle|V\rangle)$, calculamos la probabilidad:
+    \begin{equation*}
+        P(-++|xyy) = |\langle-x,+y,+y|GHZ\rangle|^2 = \left| \frac{1}{4} + \frac{1}{4} \right|^2 = \frac{1}{4}
+    \end{equation*}
+
+    Para $P(-+-|xyy)$, calculamos expandiendo la expresión:
+    \begin{align*}
+        |-x,+y,-y\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+i|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-i|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle - i|HHV\rangle + i|HVH\rangle + |HVV\rangle \\
+        &\qquad\quad - |VHH\rangle + i|VHV\rangle - i|VVH\rangle - |VVV\rangle \big) 
+    \end{align*}
+    Calculamos la probabilidad:
+    \begin{equation*}
+        P(-+-|xyy) = |\langle-x,+y,-y|GHZ\rangle|^2 = \left| \frac{1}{4} - \frac{1}{4} \right|^2 = 0
+    \end{equation*}
+
+    Para $P(--+|xyy)$, calculamos expandiendo la expresión:
+    \begin{align*}
+        |-x,-y,+y\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-i|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle+i|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle + i|HHV\rangle - i|HVH\rangle + |HVV\rangle \\
+        &\qquad\quad - |VHH\rangle - i|VHV\rangle + i|VVH\rangle - |VVV\rangle \big) 
+    \end{align*}
+    Calculamos la probabilidad:
+    \begin{equation*}
+        P(--+|xyy) = |\langle-x,-y,+y|GHZ\rangle|^2 = \left| \frac{1}{4} - \frac{1}{4} \right|^2 = 0
+    \end{equation*}
+\end{solucion}
+
+\begin{solucion}{6.3 (Parte 2)}
+    Para $P(---|xyy)$, calculamos expandiendo la expresión:
+    \begin{align*}
+        |-x,-y,-y\rangle &= \left(\frac{1}{\sqrt{2}}(|H\rangle-|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-i|V\rangle)\right) \left(\frac{1}{\sqrt{2}}(|H\rangle-i|V\rangle)\right) \\
+        &= \frac{1}{2\sqrt{2}} \big( |HHH\rangle - i|HHV\rangle - i|HVH\rangle - |HVV\rangle \\
+        &\qquad\quad - |VHH\rangle + i|VHV\rangle + i|VVH\rangle + |VVV\rangle \big) 
+    \end{align*}
+    Calculamos la probabilidad:
+    \begin{equation*}
+        P(---|xyy) = |\langle-x,-y,-y|GHZ\rangle|^2 = \left| \frac{1}{4} + \frac{1}{4} \right|^2 = \frac{1}{4}
+    \end{equation*}
+    
+    \textbf{Parte 2: }A partir de las estadísticas, podemos tomar en cuenta los resultados con probabilidades no nulas, que son $P(++-|xyy)$, $P(+-+|xyy)$, $P(-++|xyy)$ y $P(---|xyy)$.
+    
+    Al multiplicar los resultados de las tres mediciones para cada una de estas cuatro probabilidades, encontramos que los resultados son siempre $-1$.
+    
+    Por ejemplo, para $P(++-|xyy)$, tenemos:
+    \begin{equation*}
+        r_A(x)r_B(y)r_C(y) = (+1)(+1)(-1) = -1
+    \end{equation*}
+    
+    Repitiendo esto para los cuatro casos posibles:
+    \begin{itemize}
+        \item Para $(++-)$: $(+1)(+1)(-1) = -1$
+        \item Para $(+-+)$: $(+1)(-1)(+1) = -1$
+        \item Para $(-++)$: $(-1)(+1)(+1) = -1$
+        \item Para $(---)$: $(-1)(-1)(-1) = -1$
+    \end{itemize}
+    
+    Así vemos que la ecuación $r_A(x)r_B(y)r_C(y) = -1$ se cumple con certeza para la medición X-Y-Y.
+\end{solucion}
+
+\section{Imposibilidad de Mecanismos Clásicos para las Correlaciones}
+
+Habiendo observado fuertes correlaciones para los resultados de algunas mediciones en el estado GHZ, ahora vamos a considerar posibles mecanismos clásicos para el comportamiento de estos fotones.
+
+\begin{enumerate}
+    \item \textbf{Correlación por comunicación:} Con referencia a la discusión del capítulo anterior, se puede verificar que estas correlaciones no se deben a la comunicación o envío de señales entre los fotones.
+    
+    \item \textbf{Correlación por acuerdo preestablecido:} Ahora suponemos que los fotones tienen ''acuerdos preestablecidos'' en la fuente sobre los resultados de medición que cada uno produciría. Matemáticamente, esto es equivalente a asumir que los fotones abandonan la fuente llevando consigo una lista común de seis números predefinidos:
+    \begin{equation}
+        \lambda = \{ r_A(x), r_A(y); r_B(x), r_B(y); r_C(x), r_C(y) \} \label{eq:lista_oculta}
+    \end{equation}
+\end{enumerate}
+
+Se puede verificar que tal lista no existe, lo que significa que el acuerdo preestablecido no puede explicar las correlaciones observadas entre los fotones. Este argumento lleva exactamente a la misma conclusión que la que obtuvimos en la sección anterior utilizando la desigualdad de Bell, pero de una manera puramente algebraica.
+
+\begin{ejercicio}{6.4}
+    Verifique que ninguna lista clásica de variables ocultas como la propuesta en la Ecuación (\ref{eq:lista_oculta}) puede cumplir simultáneamente con las cuatro condiciones derivadas cuánticamente:
+    \begin{align*}
+        r_A(x)r_B(x)r_C(x) &= +1 \quad \text{(Ec. 1)} \\
+        r_A(x)r_B(y)r_C(y) &= -1 \quad \text{(Ec. 2)} \\
+        r_A(y)r_B(x)r_C(y) &= -1 \quad \text{(Ec. 3)} \\
+        r_A(y)r_B(y)r_C(x) &= -1 \quad \text{(Ec. 4)}
+    \end{align*}
+    Recordando que los valores de $r$ solo pueden ser $+1$ o $-1$.
+\end{ejercicio}
+
+\begin{solucion}{6.4}
+    Supongamos, por reducción al absurdo, que existe una lista de valores preestablecidos que satisface las cuatro ecuaciones simultáneamente. Dado que los resultados de las mediciones solo pueden ser $+1$ o $-1$, el cuadrado de cualquiera de ellos siempre será $1$ (es decir, $r^2 = 1$). 
+
+    Primero, despejamos $r_A(x)$ de las dos primeras ecuaciones multiplicando ambos lados por $r_A(x)$:
+    \begin{align*}
+        r_B(x)r_C(x) &= r_A(x) \\
+        r_B(y)r_C(y) &= -r_A(x)
+    \end{align*}
+    Igualando ambas expresiones, obtenemos:
+    \begin{equation}
+        r_B(x)r_C(x) = -r_B(y)r_C(y) \label{eq:rel_A}
+    \end{equation}
+    
+    Hacemos lo mismo con la tercera y cuarta ecuación, multiplicando por $r_A(y)$ para despejarlo:
+    \begin{align*}
+        r_B(x)r_C(y) &= -r_A(y) \\
+        r_B(y)r_C(x) &= -r_A(y)
+    \end{align*}
+    Igualando estas expresiones, obtenemos:
+    \begin{equation}
+        r_B(x)r_C(y) = r_B(y)r_C(x) \label{eq:rel_B}
+    \end{equation}
+
+    Podemos despejar $r_B(x)$ de la ecuación (\ref{eq:rel_B}) multiplicando ambos lados por $r_C(y)$:
+    \begin{equation*}
+        r_B(x) = r_B(y)r_C(x)r_C(y)
+    \end{equation*}
+    
+    Ahora, sustituimos este valor de $r_B(x)$ directamente en la ecuación (\ref{eq:rel_A}):
+    \begin{equation*}
+        [r_B(y)r_C(x)r_C(y)]r_C(x) = -r_B(y)r_C(y)
+    \end{equation*}
+    
+    Para simplificar, multiplicamos ambos lados de esta nueva igualdad por el término $r_B(y)r_C(y)$:
+    \begin{equation*}
+    r_B^2(y) r_C^2(x) r_C^2(y) = -r_B^2(y) r_C^2(y) \quad \implies \quad 1 = -1
+    \end{equation*}
+    
+    
+    Lo cual es una contradicción. Por lo tanto, nuestra suposición inicial era falsa y concluimos que ninguna lista de variables ocultas puede cumplir las cuatro condiciones.
+\end{solucion}
+
+El argumento GHZ, que involucra un estado entrelazado de tres partículas, es otra prueba matemática de que las correlaciones cuánticas no se derivan de un acuerdo preestablecido localmente. Al no utilizar desigualdades estadísticas, el argumento de contradicción (1 = -1) expone la imposibilidad de las variables ocultas.

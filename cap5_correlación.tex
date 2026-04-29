@@ -1,0 +1,430 @@
+\chapter{Correlaciones Cuánticas y Desigualdad de Bell}
+
+El entrelazamiento es una de las características más importantes de la física cuántica, la cual desafía nuestra intuición cotidiana. Aquí presentaremos lo que probablemente sea la manifestación más directa del entrelazamiento: las correlaciones entre los resultados de mediciones en sistemas físicos separados.
+
+Esta posibilidad fue notada por primera vez por Einstein, Podolsky y Rosen (EPR) en 1935; ellos lo encontraron absurdo y propusieron un argumento para intentar demostrar que la teoría cuántica no contaba la historia completa y necesitaba ser completada. Aunque EPR señalaron algo extremadamente interesante, el punto fue clarificado recién en 1964 por Bell. En este capítulo estudiaremos directamente el enfoque iniciado por Bell.
+
+\section{Descripción Cuántica}
+
+Describiremos una configuración experimental que demuestra las correlaciones cuánticas entre dos fotones entrelazados.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=Stealth, thick]
+        % --- ESTILOS ---
+        % Usamos tus colores definidos: primary (azul oscuro)
+        \tikzstyle{caja} = [draw=primary, rectangle, minimum size=0.9cm, font=\Large]
+        \tikzstyle{fuente} = [draw=primary, circle, minimum size=1.1cm, font=\Large]
+
+        % --- NODOS ---
+        % La fuente central
+        \node[fuente] (Psi) at (0,0) {$\Psi^-$};
+        
+        % Los detectores (Alice a la izquierda, Beto a la derecha)
+        \node[caja] (Alpha) at (-3.5, 0) {$\alpha$};
+        \node[caja] (Beta) at (3.5, 0) {$\beta$};
+
+        % --- CONEXIONES (FOTONES) ---
+        % Flechas desde la fuente hacia los detectores
+        \draw[->] (Psi) -- (Alpha) node[midway, below, text=gray, scale=1.2] {A};
+        \draw[->] (Psi) -- (Beta) node[midway, below, text=gray, scale=1.2] {B};
+
+        % --- SALIDAS (RESULTADOS) ---
+        % Salidas de Alice
+        \draw (Alpha.west) -- ++(-0.6, 0) node[left, font=\large] {$+1$};
+        \draw (Alpha.south) -- ++(0, -0.6) node[below, font=\large] {$-1$};
+
+        % Salidas de Beto
+        \draw (Beta.east) -- ++(0.6, 0) node[right, font=\large] {$+1$};
+        \draw (Beta.south) -- ++(0, -0.6) node[below, font=\large] {$-1$};
+    \end{tikzpicture}
+    \caption{Configuración para demostrar las correlaciones cuánticas entre dos fotones entrelazados.}
+    \label{fig:bell_setup}
+\end{figure}
+
+\subsection{Configuración Experimental}
+
+Primero, una fuente emite dos fotones. Alicia y Beto reciben cada uno, uno de estos fotones, etiquetados como fotón A y fotón B respectivamente. Ellos miden la polarización de sus respectivos fotones a lo largo de las direcciones $\alpha$ y $\beta$.
+
+Matemáticamente, esto se describe mediante las siguientes bases para Alicia y Beto:
+
+\begin{itemize}
+    \item \textbf{Para Alicia:}
+    \begin{align}
+        |+\alpha\rangle &= \cos\alpha|H\rangle + \sin\alpha|V\rangle \\
+        |-\alpha\rangle &= -\sin\alpha|H\rangle + \cos\alpha|V\rangle
+    \end{align}
+    \item \textbf{Para Beto:}
+    \begin{align}
+        |+\beta\rangle &= \cos\beta|H\rangle + \sin\beta|V\rangle \\
+        |-\beta\rangle &= -\sin\beta|H\rangle + \cos\beta|V\rangle
+    \end{align}
+\end{itemize}
+
+Ellos solo pueden realizar una única medición de cada fotón, porque el proceso cambia el estado del fotón de tal manera que cualquier medición posterior no da información sobre el estado original.
+
+Existen cuatro posibles resultados de medición para cada par de fotones emitidos. Usamos $r_A(\alpha)$ y $r_B(\beta)$ para denotar los resultados observados por Alicia y Beto respectivamente.
+\begin{itemize}
+    \item Si Alicia o Beto miden $|+\alpha\rangle$ o $|+\beta\rangle$, registrarán el valor \textbf{+1}.
+    \item Si miden $|-\alpha\rangle$ o $|-\beta\rangle$, registrarán el valor \textbf{-1}.
+\end{itemize}
+
+Entonces, los cuatro posibles resultados conjuntos se etiquetarán como $(+,+)$, $(+,-)$, $(-,+)$ y $(-,-)$. Este experimento puede llevarse a cabo por muchas rondas, con Alicia y Beto registrando sus resultados para inferir las probabilidades, por ejemplo $P(+-|\alpha,\beta)$.
+
+\subsection{Fuente de Fotones Entrelazados}
+
+Consideramos ahora que la fuente prepara el estado singlete.
+
+\begin{definicion}{Estado Singlete}
+    El estado singlete es un estado máximamente entrelazado definido por la superposición:
+    \begin{equation}
+        |\Psi^{-}\rangle = \frac{1}{\sqrt{2}}(|H\rangle|V\rangle - |V\rangle|H\rangle)
+    \end{equation}
+    
+\end{definicion}
+
+En este caso, las probabilidades observadas por Alicia y Beto en este experimento están dadas por:
+
+\begin{align}
+    P(++|\alpha,\beta) &= P(--|\alpha,\beta) = \frac{1}{4}[1 - \cos 2(\alpha - \beta)] \label{eq:prob_iguales} \\
+    P(+-|\alpha,\beta) &= P(-+|\alpha,\beta) = \frac{1}{4}[1 + \cos 2(\alpha - \beta)] \label{eq:prob_distintos}
+\end{align}
+
+\begin{ejercicio}{5.1}
+    \begin{enumerate}
+        \item Verifique las ecuaciones (\ref{eq:prob_iguales}) y (\ref{eq:prob_distintos}).
+        \item Verifique en particular que si $\alpha = \beta$, entonces $r_A(\alpha) = -r_B(\beta)$.
+        \item Verifique que el valor promedio de $r_A(\alpha)$ es 0 para todo $\alpha$, y de manera similar para $r_B(\beta)$.
+    \end{enumerate}
+\end{ejercicio}
+
+\begin{solucion}{5.1}
+    \textbf{Parte 1: Verificación de Probabilidades}
+    
+    \textbf{Cálculo de $P(++|\alpha,\beta)$:}
+    
+    Primero expandimos el estado de medición en la base estándar $\{|H\rangle, |V\rangle\}$:
+    \[ |+\alpha\rangle|+\beta\rangle = (\cos\alpha|H\rangle + \sin\alpha|V\rangle) \otimes (\cos\beta|H\rangle + \sin\beta|V\rangle) \]
+    \[ = \cos\alpha\cos\beta|HH\rangle + \cos\alpha\sin\beta|HV\rangle + \sin\alpha\cos\beta|VH\rangle + \sin\alpha\sin\beta|VV\rangle \]
+    
+    Ahora calculamos la amplitud de probabilidad $\mathcal{A} = \langle +\alpha,+\beta | \Psi^- \rangle$. Recordando que $|\Psi^-\rangle = \frac{1}{\sqrt{2}}(|HV\rangle - |VH\rangle)$, los términos $|HH\rangle$ y $|VV\rangle$ del producto interno serán cero por ortogonalidad. Solo sobreviven los términos cruzados:
+    
+    \[ \mathcal{A} = \frac{1}{\sqrt{2}} \left[ (\cos\alpha\sin\beta)\langle HV|HV\rangle - (\sin\alpha\cos\beta)\langle VH|VH\rangle \right] \]
+    \[ \mathcal{A} = \frac{1}{\sqrt{2}} (\cos\alpha\sin\beta - \sin\alpha\cos\beta) \]
+    
+    Usamos la identidad trigonométrica $\sin(A-B) = \sin A \cos B - \cos A \sin B$. Notamos que la expresión es $-\sin(\alpha-\beta)$:
+    \[ \mathcal{A} = -\frac{1}{\sqrt{2}} \sin(\alpha-\beta) \]
+    
+    La probabilidad es el módulo al cuadrado:
+    \[ P(++) = |\mathcal{A}|^2 = \frac{1}{2}\sin^2(\alpha-\beta) \]
+    
+    Usando la identidad de reducción de potencias $\sin^2 x = \frac{1-\cos 2x}{2}$:
+    \[ P(++) = \frac{1}{4}[1 - \cos 2(\alpha-\beta)] \]
+    
+    
+\end{solucion}
+
+\begin{solucion}{5.1}
+
+    \textbf{Cálculo de $P(--|\alpha,\beta)$:}
+    
+    Proyectamos sobre $|-\alpha\rangle|-\beta\rangle$. Recordamos que $|-\theta\rangle = -\sin\theta|H\rangle + \cos\theta|V\rangle$:
+    \[ |-\alpha\rangle|-\beta\rangle = (-\sin\alpha|H\rangle + \cos\alpha|V\rangle) \otimes (-\sin\beta|H\rangle + \cos\beta|V\rangle) \]
+    Calculamos la amplitud $\mathcal{A}_{--} = \langle -\alpha,-\beta | \Psi^- \rangle$:
+    \begin{align*}
+        \mathcal{A}_{--} &= \frac{1}{\sqrt{2}} [ (-\sin\alpha\cos\beta)\langle HV|HV\rangle - (\cos\alpha(-\sin\beta))\langle VH|VH\rangle ] \\
+        &= \frac{1}{\sqrt{2}} (-\sin\alpha\cos\beta + \cos\alpha\sin\beta) \\
+        &= \frac{1}{\sqrt{2}} \sin(\beta-\alpha) = -\frac{1}{\sqrt{2}}\sin(\alpha-\beta)
+    \end{align*}
+    Al elevar al cuadrado, el signo menos desaparece, obteniendo el mismo resultado que en el caso anterior:
+    \[ P(--) = \frac{1}{2}\sin^2(\alpha-\beta) = \frac{1}{4}[1 - \cos 2(\alpha - \beta)] \]
+
+    \textbf{Cálculo de $P(+-|\alpha,\beta)$:}
+    
+    Proyectamos sobre $|+\alpha\rangle|-\beta\rangle$.
+    \[ |+\alpha\rangle|-\beta\rangle = (\cos\alpha|H\rangle + \sin\alpha|V\rangle) \otimes (-\sin\beta|H\rangle + \cos\beta|V\rangle) \]
+    Calculamos la amplitud $\mathcal{A}_{+-} = \langle +\alpha,-\beta | \Psi^- \rangle$:
+    \begin{align*}
+        \mathcal{A}_{+-} &= \frac{1}{\sqrt{2}} [ (\cos\alpha\cos\beta)\langle HV|HV\rangle - (\sin\alpha(-\sin\beta))\langle VH|VH\rangle ] \\
+        &= \frac{1}{\sqrt{2}} (\cos\alpha\cos\beta + \sin\alpha\sin\beta) \\
+        &= \frac{1}{\sqrt{2}} \cos(\alpha-\beta) \quad \text{(Identidad de la diferencia de cosenos)}
+    \end{align*}
+    La probabilidad es el cuadrado del módulo. Usamos $\cos^2 x = \frac{1+\cos 2x}{2}$:
+    \[ P(+-) = \frac{1}{2}\cos^2(\alpha-\beta) = \frac{1}{4}[1 + \cos 2(\alpha - \beta)] \]
+
+\end{solucion}
+
+\begin{solucion}{5.1}
+    \textbf{Cálculo de $P(-+|\alpha,\beta)$:}
+    
+    De manera análoga, proyectamos sobre $|-\alpha\rangle|+\beta\rangle$.
+    \[ |-\alpha\rangle|+\beta\rangle = (-\sin\alpha|H\rangle + \cos\alpha|V\rangle) \otimes (\cos\beta|H\rangle + \sin\beta|V\rangle) \]
+    Calculamos la amplitud $\mathcal{A}_{-+} = \langle -\alpha,+\beta | \Psi^- \rangle$:
+    \begin{align*}
+        \mathcal{A}_{-+} &= \frac{1}{\sqrt{2}} [ (-\sin\alpha\sin\beta)\langle HV|HV\rangle - (\cos\alpha\cos\beta)\langle VH|VH\rangle ] \\
+        &= -\frac{1}{\sqrt{2}} (\sin\alpha\sin\beta + \cos\alpha\cos\beta) \\
+        &= -\frac{1}{\sqrt{2}} \cos(\alpha-\beta)
+    \end{align*}
+    Al elevar al cuadrado obtenemos el mismo resultado que $P(+-)$:
+    \[ P(-+) = \frac{1}{2}\cos^2(\alpha-\beta) = \frac{1}{4}[1 + \cos 2(\alpha - \beta)] \]
+    \textbf{Parte 2: Caso $\alpha = \beta$}
+    
+    Si los ángulos son iguales, $\alpha-\beta = 0$. Sustituyendo en las ecuaciones:
+    \[ P(++) = \frac{1}{4}[1 - \cos(0)] = 0 \]
+    \[ P(+-) = \frac{1}{4}[1 + \cos(0)] = \frac{1}{2} \]
+    
+    Como $P(++) = P(--) = 0$, los resultados idénticos son imposibles. Por lo tanto, los resultados siempre deben ser opuestos ($+-$ o $-+$).
+    \[ r_A(\alpha) = -r_B(\beta) \quad \]
+
+    \vspace{10pt}
+    \textbf{Parte 3: Promedios Locales}
+    
+    Calculamos el valor esperado para Alicia $\langle r_A \rangle$. La probabilidad marginal de obtener $+1$ es la suma de los casos conjuntos donde $A=+1$:
+    \[ P(r_A = +1) = P(++|\alpha,\beta) + P(+-|\alpha,\beta) \]
+    \[ = \frac{1}{4}[1 - \cos(2\theta)] + \frac{1}{4}[1 + \cos(2\theta)] = \frac{2}{4} = \frac{1}{2} \]
+    
+    De igual forma $P(r_A = -1) = 1/2$. El promedio es:
+    \[ \langle r_A \rangle = (+1)\left(\frac{1}{2}\right) + (-1)\left(\frac{1}{2}\right) = 0 \]
+    Esto significa que Alicia observa resultados totalmente aleatorios localmente.
+\end{solucion}
+
+\newpage
+
+
+Esto significa que cuando Alicia o Beto registran sus mediciones individualmente, observarán que los dos resultados tienen la misma probabilidad de ser medidos. En particular, lo que Alicia o Beto observan localmente no se ve afectado por lo que hace la otra persona.
+
+Sin embargo, lo interesante es que cuando comparten sus resultados, encontrarán que la probabilidad de cada resultado depende de ambas bases de medición. ¡El fotón que llega a Alicia produce su resultado dependiendo de qué medición sufre el otro fotón en el lado de Beto! 
+
+Note que no hemos mencionado el orden en que Alicia y Beto realizan sus mediciones. Tampoco hemos especificado la distancia que los separa o el intervalo de tiempo entre sus mediciones. Estos factores simplemente no afectan las correlaciones cuánticas entre los fotones entrelazados: ¡incluso si se midieran al mismo tiempo, a miles de kilómetros de distancia, seguirían mostrando este comportamiento correlacionado! 
+
+\begin{definicion}{Coeficiente de Correlación}
+    Introducimos una medida del grado en que los fotones están correlacionados. El coeficiente de correlación se define como:
+    \begin{equation}
+        E(\alpha,\beta) = P(r_A(\alpha) = r_B(\beta)) - P(r_A(\alpha) \neq r_B(\beta)) \label{eq:coef_correlacion}
+    \end{equation}
+    Este coeficiente puede tomar valores en el rango de $-1$ a $+1$. Un valor de $-1$, también conocido como \textbf{anti-correlación}, significa que cuando un fotón da un resultado, el otro siempre dará el resultado opuesto. Por otro lado, un valor de $+1$, o \textbf{correlación perfecta}, significa que los dos fotones siempre darán el mismo resultado.
+
+\end{definicion}
+
+
+Para las probabilidades calculadas anteriormente para el estado singlete, el coeficiente de correlación está dado por:
+\begin{equation}
+    E(\alpha,\beta) = -\cos[2(\alpha-\beta)] \label{eq:coef_coseno}
+\end{equation}
+
+\begin{ejercicio}{5.2}
+    \begin{enumerate}
+        \item Verifique la Ecuación (\ref{eq:coef_coseno}).
+        \item Verifique que cuando los resultados se etiquetan como $+1$ y $-1$ como en este experimento, el coeficiente de correlación también se puede escribir como el valor promedio del producto $r_A(\alpha)r_B(\beta)$:
+        \begin{equation}
+            E(\alpha,\beta) = \langle r_A(\alpha)r_B(\beta) \rangle \label{eq:promedio_producto}
+        \end{equation}
+    \end{enumerate}
+\end{ejercicio}
+
+\begin{solucion}{5.2}
+    \textbf{Parte 1: Verificación de la Ecuación (\ref{eq:coef_coseno})}
+
+    A partir de la definición de la Ecuación (\ref{eq:coef_correlacion}), podemos sustituir los resultados de las probabilidades obtenidas en la sección anterior:
+    \begin{align*}
+        E(\alpha,\beta) &= P(++|\alpha,\beta) + P(--|\alpha,\beta) - P(+-|\alpha,\beta) - P(-+|\alpha,\beta) \\
+        &= \frac{1}{2}[1 - \cos 2(\alpha-\beta)] - \frac{1}{2}[1 + \cos 2(\alpha-\beta)] \\
+        &= -\cos[2(\alpha-\beta)]
+    \end{align*}
+
+    \textbf{Parte 2: Promedio del Producto}
+
+    Para demostrar la equivalencia, analizamos el comportamiento del producto $r_A(\alpha)r_B(\beta)$:
+    \begin{itemize}
+        \item Vale $+1$ si los resultados son iguales ($r_A = r_B$).
+        \item Vale $-1$ si los resultados son distintos ($r_A \neq r_B$).
+    \end{itemize}
+
+    Aplicando la definición de valor esperado como la suma de los valores posibles ponderados por su probabilidad:
+    \begin{align*}
+        \langle r_A(\alpha)r_B(\beta) \rangle &= (+1) P(r_A = r_B) + (-1) P(r_A \neq r_B) \\
+        &= [P(++|\alpha,\beta) + P(--|\alpha,\beta)] - [P(+-|\alpha,\beta) + P(-+|\alpha,\beta)]
+    \end{align*}
+
+    Comparando esta expresión con la Ecuación (\ref{eq:coef_correlacion}), observamos que coincide exactamente con la definición del coeficiente de correlación:
+    \[ \langle r_A(\alpha)r_B(\beta) \rangle = E(\alpha,\beta) \]
+\end{solucion}
+
+\subsection{¿Mecanismo para las correlaciones?}
+
+Hemos visto que cada fotón produce un resultado correlacionado con el otro, incluso si están muy separados. ¿Existe un mecanismo que explique esta correlación a distancia?
+
+La física cuántica predice con precisión las probabilidades, pero no propone ningún mecanismo, lo cual fue percibido por Einstein como una falla de la teoría. Sin embargo, los experimentos han demostrado que, de hecho, no existe tal mecanismo. Para llegar a esta conclusión, debemos estudiar los candidatos clásicos posibles y descartarlos.
+
+\section{Intentos de Explicaciones Clásicas}
+
+Existen solo dos mecanismos clásicos posibles para explicar las correlaciones entre eventos distantes:
+
+\begin{enumerate}
+    \item \textbf{Correlación por comunicación:} Los fotones podrían comunicarse intercambiando señales. Por ejemplo, el fotón A mide primero y envía información al fotón B sobre su resultado para que este se ajuste.
+    \item \textbf{Correlación por acuerdo preestablecido:} Dado que ambos vienen de la misma fuente, podrían llevar información común (''instrucciones'') sobre qué hacer ante cualquier medición posible.
+\end{enumerate}
+
+\subsection{Acuerdo Preestablecido (Variables Ocultas)}
+
+En el segundo mecanismo, asumimos que cada fotón lleva una lista de resultados predefinidos, conocida como \textbf{variables ocultas}:
+
+\begin{align}
+    \lambda_A &= \{..., r_A(\alpha), r_A(\alpha'), r_A(\alpha''), ...\} \\
+    \lambda_B &= \{..., r_B(\beta), r_B(\beta'), r_B(\beta''), ...\}
+\end{align}
+
+Estas listas especifican los resultados para cada medición posible. Por ejemplo, si las listas están configuradas tal que $r_A(x) = -r_B(x)$ para todo $x$, los fotones siempre darían resultados opuestos al medirse en la misma dirección, reproduciendo las anti-correlaciones perfectas que observamos anteriormente.
+
+El primer mecanismo (comunicación) puede descartarse experimentalmente de manera sencilla, mientras que el segundo requerirá un análisis más profundo (el Teorema de Bell).
+
+\begin{ejercicio}{5.3}
+    Proponga un arreglo experimental que pueda descartar la correlación por comunicación.
+\end{ejercicio}
+
+\begin{solucion}{5.3}
+    Si Alicia y Beto están situados muy lejos uno del otro y realizan sus mediciones simultáneamente (o en un intervalo de tiempo tan corto que ninguna señal viajando a la velocidad de la luz pueda ir de un evento de medición al otro), entonces la comunicación queda descartada como mecanismo debido al límite de la velocidad de la luz.
+\end{solucion}
+
+\section{Teorema de Bell}
+
+¿Hay alguna manera de determinar si los fotones se correlacionan en la fuente mediante variables ocultas y acuerdos preestablecidos? Este problema desconcertó a los físicos durante casi 30 años, hasta que John S. Bell propuso una ingeniosa prueba en 1964. Discutiremos aquí la desigualdad CHSH, derivada por Clauser, Horne, Shimony y Holt en 1969.
+
+Comenzamos modificando el procedimiento experimental anterior. Ahora, Alicia y Beto eligen entre \textit{dos} bases de medición diferentes: $\alpha$ y $\alpha'$ para Alicia, y $\beta$ y $\beta'$ para Beto.
+
+Supongamos que los fotones intercambian un acuerdo en la fuente. Esto es equivalente a que formen las variables ocultas $\lambda = \{\lambda_A, \lambda_B\}$, donde:
+\begin{align}
+    \lambda_A &= \{r_A(\alpha), r_A(\alpha')\} \\
+    \lambda_B &= \{r_B(\beta), r_B(\beta')\}
+\end{align}
+
+Con estos números, podemos formar la siguiente expresión:
+\begin{equation}
+    S(\lambda) = (r_A(\alpha) + r_A(\alpha'))r_B(\beta) + (r_A(\alpha) - r_A(\alpha'))r_B(\beta') \label{eq:S_lambda}
+\end{equation}
+
+\begin{ejercicio}{5.4}
+    Verifique que $S(\lambda)$ solo puede tomar los valores $+2$ o $-2$.
+\end{ejercicio}
+
+\begin{solucion}{5.4}
+    Analizamos los términos entre paréntesis en la expresión de $S(\lambda)$:
+    \[ S(\lambda) = [r_A(\alpha) + r_A(\alpha')] r_B(\beta) + [r_A(\alpha) - r_A(\alpha')] r_B(\beta') \]
+
+    Dado que los resultados $r_A(\alpha)$ y $r_A(\alpha')$ solo pueden tomar los valores $+1$ o $-1$, observamos lo siguiente:
+    \begin{itemize}
+        \item Si $r_A(\alpha)$ y $r_A(\alpha')$ son iguales, su suma es $\pm 2$ y su diferencia es $0$. El segundo término se anula.
+        \item Si $r_A(\alpha)$ y $r_A(\alpha')$ son distintos, su suma es $0$ y su diferencia es $\pm 2$. El primer término se anula.
+    \end{itemize}
+
+    En cualquier caso, uno de los corchetes será $0$ y el otro será $\pm 2$. Al multiplicar este valor por $r_B(\beta)$ o $r_B(\beta')$ (que también valen $\pm 1$), el resultado final de la expresión siempre será $+2$ o $-2$.
+\end{solucion}
+
+En una sola ejecución del experimento, $S(\lambda)$ no se puede medir, ya que Alicia o Beto tendrían que medir el mismo fotón en dos bases distintas simultáneamente, lo cual es imposible. Sin embargo, si repiten el experimento con muchos pares de fotones, se puede determinar el valor promedio $\langle S \rangle$:
+
+\begin{equation}
+    \langle S \rangle = E(\alpha,\beta) + E(\alpha',\beta) + E(\alpha,\beta') - E(\alpha',\beta') \label{eq:S_promedio}
+\end{equation}
+
+\begin{ejercicio}{5.5}
+    Verifique la Ecuación (\ref{eq:S_promedio}) notando que:
+    \[ \langle S \rangle = \langle r_A(\alpha)r_B(\beta) \rangle + \langle r_A(\alpha')r_B(\beta) \rangle + \langle r_A(\alpha)r_B(\beta') \rangle - \langle r_A(\alpha')r_B(\beta') \rangle \]
+    \textbf{Pista:} use la definición del valor promedio $\langle x \rangle = \lim_{N \to \infty} \frac{1}{N} \sum_{k=1}^{N} x_k$.
+\end{ejercicio}
+
+\begin{solucion}{5.5}
+    Usando la definición del valor promedio, podemos calcular:
+    \begin{align*}
+        \langle S \rangle &= \lim_{N \to \infty} \frac{1}{N} \sum_{k=1}^{N} S_k \\
+        &= \lim_{N \to \infty} \frac{1}{N} \sum_{k=1}^{N} \big[ r_A(\alpha)_k r_B(\beta)_k + r_A(\alpha')_k r_B(\beta)_k \\
+        &\quad + r_A(\alpha)_k r_B(\beta')_k - r_A(\alpha')_k r_B(\beta')_k \big] \\
+        &= \langle r_A(\alpha)r_B(\beta) \rangle + \langle r_A(\alpha')r_B(\beta) \rangle + \langle r_A(\alpha)r_B(\beta') \rangle - \langle r_A(\alpha')r_B(\beta') \rangle
+    \end{align*}
+    
+    Del Ejercicio 5.2 tenemos que $E(\alpha,\beta) = \langle r_A(\alpha)r_B(\beta) \rangle$. Sustituyendo esto en la expresión anterior obtenemos:
+    \begin{align*}
+        \langle S \rangle &= \langle r_A(\alpha)r_B(\beta) \rangle + \langle r_A(\alpha')r_B(\beta) \rangle + \langle r_A(\alpha)r_B(\beta') \rangle - \langle r_A(\alpha')r_B(\beta') \rangle \\
+        &= E(\alpha,\beta) + E(\alpha',\beta) + E(\alpha,\beta') - E(\alpha',\beta')
+    \end{align*}
+\end{solucion}
+
+\subsection{La Desigualdad de Bell}
+
+Si la suposición de las variables ocultas es correcta, entonces $\langle S \rangle$ es el valor promedio de una cantidad que solo puede tomar los valores $+2$ o $-2$. Por lo tanto, lógicamente debe cumplirse que:
+
+\begin{teorema}{Desigualdad de Bell (CHSH)}
+    Bajo la suposición de realismo local (acuerdos preestablecidos mediante variables ocultas), el valor absoluto del promedio $\langle S \rangle$ está acotado por:
+    \begin{equation}
+        |\langle S \rangle| \leq 2 \label{eq:desigualdad_bell}
+    \end{equation}
+\end{teorema}
+
+Esta desigualdad nos da un criterio experimental verificable. Si se cumple, las variables ocultas son un mecanismo posible. Si se viola, debemos concluir que \textit{el acuerdo preestablecido en la fuente no explica las correlaciones cuánticas}.
+
+\begin{ejercicio}{5.6}
+    \begin{enumerate}
+        \item Utilizando la expresión cuántica $E(\alpha,\beta) = -\cos[2(\alpha-\beta)]$, verifique que la desigualdad de Bell se viola para los ángulos: $\alpha=0$, $\alpha'=\frac{\pi}{4}$, $\beta=\frac{\pi}{8}$, $\beta'=-\frac{\pi}{8}$.
+        \item Encuentre otros ángulos que violen la desigualdad y algunos que no la violen.
+    \end{enumerate}
+\end{ejercicio}
+
+\begin{solucion}{5.6}
+    \textbf{Parte 1: Violación de la Desigualdad}
+    
+    Calculamos cada coeficiente de correlación evaluando el coseno:
+    \begin{align*}
+        E(\alpha,\beta) &= -\cos\left[2\left(0 - \frac{\pi}{8}\right)\right] = -\cos\left(-\frac{\pi}{4}\right) = -\frac{\sqrt{2}}{2} \\
+        E(\alpha',\beta) &= -\cos\left[2\left(\frac{\pi}{4} - \frac{\pi}{8}\right)\right] = -\cos\left(\frac{\pi}{4}\right) = -\frac{\sqrt{2}}{2} \\
+        E(\alpha,\beta') &= -\cos\left[2\left(0 - \left(-\frac{\pi}{8}\right)\right)\right] = -\cos\left(\frac{\pi}{4}\right) = -\frac{\sqrt{2}}{2} \\
+        E(\alpha',\beta') &= -\cos\left[2\left(\frac{\pi}{4} - \left(-\frac{\pi}{8}\right)\right)\right] = -\cos\left(\frac{3\pi}{4}\right) = \frac{\sqrt{2}}{2}
+    \end{align*}
+    
+    Sustituyendo estos valores en la Ecuación (\ref{eq:S_promedio}):
+    \[ \langle S \rangle = \left(-\frac{\sqrt{2}}{2}\right) + \left(-\frac{\sqrt{2}}{2}\right) + \left(-\frac{\sqrt{2}}{2}\right) - \left(\frac{\sqrt{2}}{2}\right) = -2\sqrt{2} \]
+    
+    Tomando el valor absoluto:
+    \[ |\langle S \rangle| = 2\sqrt{2} \approx 2.828 > 2 \]
+    
+    ¡La desigualdad de Bell se viola!
+\end{solucion}
+
+\begin{solucion}{5.6}
+    \textbf{Parte 2: Búsqueda general de ángulos}
+    
+    Para encontrar las configuraciones que maximizan la violación, debemos optimizar la expresión de $\langle S \rangle$. Sustituyendo $E(\theta, \phi) = -\cos 2(\theta - \phi)$, tenemos la función a maximizar:
+    \[ S = -\cos 2(\alpha-\beta) - \cos 2(\alpha'-\beta) - \cos 2(\alpha-\beta') + \cos 2(\alpha'-\beta') \]
+    
+    Para simplificar, definamos los ángulos relativos entre las bases:
+    \[ x = 2(\alpha - \beta), \quad y = 2(\beta - \alpha'), \quad w = 2(\beta' - \alpha), \quad z = 2(\alpha' - \beta') \]
+    
+    Notemos que la suma de estos cuatro ángulos es cero ($x + y + w + z = 0$), lo que implica que $z = -(x + y + w)$. Como la función coseno es par ($\cos(-\theta) = \cos(\theta)$), podemos reescribir $S$ en términos de estas nuevas variables:
+    \[ S = -\cos x - \cos y - \cos w + \cos z \]
+    
+    Por simetría, para encontrar los extremos de esta función, podemos asumir que los ángulos relativos que restan (los que tienen signo negativo en la ecuación) están igualmente espaciados, es decir, $x = y = w = \phi$. En consecuencia, $z = -3\phi$. La función en términos de una sola variable $\phi$ es:
+    \[ S(\phi) = -3\cos\phi + \cos(-3\phi) = -3\cos\phi + \cos 3\phi \]
+    
+    Para encontrar el máximo, derivamos respecto a $\phi$ e igualamos a cero:
+    \[ \frac{dS}{d\phi} = 3\sin\phi - 3\sin 3\phi = 0 \implies \sin\phi = \sin 3\phi \]
+    
+    Una solución no trivial en el primer cuadrante ocurre cuando los ángulos son suplementarios:
+    \[ 3\phi = \pi - \phi \implies 4\phi = \pi \implies \phi = \frac{\pi}{4} \]
+    
+    Evaluando la función en este punto crítico obtenemos la violación máxima permitida por la mecánica cuántica (el límite de Tsirelson):
+    \begin{align*}
+        S\left(\frac{\pi}{4}\right) &= -3\cos\left(\frac{\pi}{4}\right) + \cos\left(\frac{3\pi}{4}\right) \\
+        &= -3\left(\frac{\sqrt{2}}{2}\right) - \frac{\sqrt{2}}{2} = -4\left(\frac{\sqrt{2}}{2}\right) = -2\sqrt{2}
+    \end{align*}
+    Tomando el valor absoluto, $|\langle S \rangle| = 2\sqrt{2}$. 
+    
+    Como definimos $\phi$ como el doble del ángulo relativo (ej. $\phi = 2(\alpha-\beta)$), la separación óptima entre las bases de medición debe ser de $\frac{\pi}{8}$. 
+    
+    Si construimos un conjunto de ángulos manteniendo esta separación de $\frac{\pi}{8}$, obtenemos configuraciones como la siguiente:
+    \[ \alpha = \frac{8\pi}{24}, \quad \beta = \frac{11\pi}{24}, \quad \alpha' = \frac{14\pi}{24}, \quad \beta' = \frac{5\pi}{24} \]
+    (Note que $\frac{8\pi}{24} = \frac{\pi}{3}$ y $\frac{14\pi}{24} = \frac{7\pi}{12}$). Al sustituir estos valores, corroboramos que la desigualdad de Bell se viola alcanzando $|\langle S \rangle| = 2\sqrt{2}$.
+\end{solucion}
+
+\textbf{Conclusión:} Las correlaciones entre fotones entrelazados no se derivan de acuerdos preestablecidos en la fuente; \textbf{las variables ocultas locales no existen}. Los fotones entrelazados pueden establecer correlaciones instantáneas entre sí, incluso si están muy alejados, sin ninguna forma de comunicación.
+
+\begin{nota}{Variables Ocultas}
+    El teorema de Bell no descarta \textit{todas} las variables ocultas, sino únicamente las \textbf{locales}. En nuestra deducción, asumimos que la lista de ''instrucciones'' predefinidas de los fotones es independiente de las bases de medición que elijan Alicia y Beto ($\alpha$ y $\beta$). Esto significa poder promediar todo sobre un mismo espacio muestral, asumiendo que el contexto del experimento no altera las probabilidades subyacentes. Demostrar experimentalmente que el universo real viola esta suposición local fue justamente el trabajo que galardonó a Aspect, Clauser y Zeilinger con el Premio Nobel de Física en 2022.
+\end{nota}

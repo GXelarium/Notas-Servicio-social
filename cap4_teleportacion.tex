@@ -1,0 +1,349 @@
+\chapter{Teleportación Cuántica}
+
+La teleportación cuántica es un protocolo que permite transferir el estado cuántico de una partícula a otra distante, sin que exista una transferencia física de materia ni de energía entre ellas. Es fundamental entender que lo que se envía es la estructura del estado $|\psi\rangle$ (la información), no la partícula material en sí misma.
+
+\section{El Protocolo de Teleportación}
+
+Imaginemos un escenario con tres fotones:
+\begin{itemize}
+    \item \textbf{Fotón A (Alicia):} Es el fotón cuya información Alicia quiere enviar. Está en un estado de polarización arbitrario y desconocido:
+    \[ |\psi\rangle_A = \cos\theta|H\rangle_A + \sin\theta|V\rangle_A \]
+    
+    \item \textbf{Fotones B y C (Recurso Compartido):} Alicia y Beto comparten un par de fotones entrelazados. Alicia se queda con el fotón B y Beto tiene el fotón C. Ambos están en el estado de Bell $|\Phi^+\rangle$:
+    \[ |\Phi^+\rangle_{BC} = \frac{1}{\sqrt{2}} (|H\rangle_B |H\rangle_C + |V\rangle_B |V\rangle_C) \]
+\end{itemize}
+
+El estado total inicial del sistema de tres partículas es el producto tensorial:
+\[ |\Psi_{Total}\rangle = |\psi\rangle_A \otimes |\Phi^+\rangle_{BC} \]
+
+El objetivo es manipular los fotones A y B (que están con Alicia) para que el estado $|\psi\rangle$ aparezca en el fotón C (que está con Beto).
+
+Los pasos a seguir en el protocolo de teleportación son los siguientes: 
+\begin{enumerate}
+    \item Alicia realizará una medición de los fotones A y B.
+    \item Alicia enviará el resultado de la medición a Beto a través de un canal clásico utilizando 2 bits de información.
+    \item Beto realizará una operación unitaria dependiendo del resultado de la medición de Alicia.
+\end{enumerate}
+
+A continuación detallaremos cada uno de los pasos del protocolo.
+
+\subsection{Paso 1: Cambio de Base}
+
+El paso crucial es expresar el estado desde el punto de vista de lo que Alicia va a medir (fotones A y B). Para ello, necesitamos reescribir sus componentes en la base de Bell.
+
+\begin{ejercicio}{4.1: Expansión del Estado Total}
+    Verifique que el estado total del sistema puede escribirse como:
+    \begin{align*}
+        |\psi\rangle_A |\Phi^+\rangle_{BC} &= \frac{1}{2} [ |\Phi^+\rangle_{AB}(\cos\theta|H\rangle + \sin\theta|V\rangle)_C \\
+        &+ |\Phi^-\rangle_{AB}(\cos\theta|H\rangle - \sin\theta|V\rangle)_C \\
+        &+ |\Psi^+\rangle_{AB}(\cos\theta|V\rangle + \sin\theta|H\rangle)_C \\
+        &+ |\Psi^-\rangle_{AB}(\cos\theta|V\rangle - \sin\theta|H\rangle)_C ]
+    \end{align*}
+
+    \textbf{Ayuda (Relaciones Inversas):}
+    Para resolverlo, utilice las siguientes identidades para expresar los pares de Alicia y Beto en la base de Bell:
+    \begin{itemize}
+        \item $|HH\rangle = \frac{1}{\sqrt{2}} (|\Phi^+\rangle + |\Phi^-\rangle)$
+        \item $|VV\rangle = \frac{1}{\sqrt{2}} (|\Phi^+\rangle - |\Phi^-\rangle)$
+        \item $|HV\rangle = \frac{1}{\sqrt{2}} (|\Psi^+\rangle + |\Psi^-\rangle)$
+        \item $|VH\rangle = \frac{1}{\sqrt{2}} (|\Psi^+\rangle - |\Psi^-\rangle)$
+    \end{itemize}
+\end{ejercicio}
+
+\begin{solucion}{4.1}
+    Desarrollamos el producto tensorial entre el fotón A y el par BC en la base computacional y luego sustituyéndolos por la base de Bell:
+
+    \begin{align*}
+        |\Psi_{Total}\rangle &= |\psi\rangle_A \otimes |\Phi^+\rangle_{BC} \\
+        &= (\cos\theta|H\rangle_A + \sin\theta|V\rangle_A) \otimes \frac{1}{\sqrt{2}}(|H\rangle_B|H\rangle_C + |V\rangle_B|V\rangle_C) \\
+        &= \frac{1}{\sqrt{2}} \Big[ \cos\theta|HH\rangle_{AB}|H\rangle_C + \cos\theta|HV\rangle_{AB}|V\rangle_C 
+        \\&+ \sin\theta|VH\rangle_{AB}|H\rangle_C + \sin\theta|VV\rangle_{AB}|V\rangle_C \Big] \\
+        \intertext{Ahora sustituimos los pares $|xy\rangle_{AB}$ usando las relaciones inversas de la base de Bell:}
+        &= \frac{1}{\sqrt{2}} \Bigg[ \cos\theta \underbrace{\frac{1}{\sqrt{2}}(|\Phi^+\rangle + |\Phi^-\rangle)}_{|HH\rangle_{AB}}|H\rangle_C + \cos\theta \underbrace{\frac{1}{\sqrt{2}}(|\Psi^+\rangle + |\Psi^-\rangle)}_{|HV\rangle_{AB}}|V\rangle_C \\
+        &\quad\quad + \sin\theta \underbrace{\frac{1}{\sqrt{2}}(|\Psi^+\rangle - |\Psi^-\rangle)}_{|VH\rangle_{AB}}|H\rangle_C + \sin\theta \underbrace{\frac{1}{\sqrt{2}}(|\Phi^+\rangle - |\Phi^-\rangle)}_{|VV\rangle_{AB}}|V\rangle_C \Bigg] \\
+        \intertext{Factorizamos el $\frac{1}{\sqrt{2}}\cdot\frac{1}{\sqrt{2}}=\frac{1}{2}$ y reagrupamos por cada estado de Bell:}
+        &= \frac{1}{2} \Big[ |\Phi^+\rangle_{AB}(\cos\theta|H\rangle + \sin\theta|V\rangle)_C \\
+        &\quad\quad + |\Phi^-\rangle_{AB}(\cos\theta|H\rangle - \sin\theta|V\rangle)_C \\
+        &\quad\quad + |\Psi^+\rangle_{AB}(\sin\theta|H\rangle + \cos\theta|V\rangle)_C \\
+        &\quad\quad + |\Psi^-\rangle_{AB}(-\sin\theta|H\rangle + \cos\theta|V\rangle)_C \Big]
+    \end{align*}
+    
+    El resultado coincide con la expresión esperada.
+\end{solucion}
+
+\subsection{Paso 2: Medición de Bell}
+
+Alicia realiza una medición conjunta sobre sus fotones A y B. Debido a la expansión anterior, sabemos que obtendrá uno de los cuatro estados de Bell con igual probabilidad. Esta medición proyecta instantáneamente el fotón C de Beto en un estado definido.
+
+\begin{ejercicio}{4.2: Tabla de Resultados}
+    Complete la siguiente tabla basándose en la expansión del ejercicio anterior.
+\end{ejercicio}
+
+\begin{solucion}{4.2}
+    Cada término tiene un coeficiente de amplitud de $1/2$. La probabilidad es el cuadrado del módulo: $|1/2|^2 = 1/4$.
+    
+    \begin{center}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Resultado de Alicia (A-B)} & \textbf{Estado resultante de Beto (C)} & \textbf{Probabilidad} \\
+        \hline
+        $|\Phi^+\rangle$ & $\cos\theta|H\rangle + \sin\theta|V\rangle$ & $1/4$ \\
+        \hline
+        $|\Phi^-\rangle$ & $\cos\theta|H\rangle - \sin\theta|V\rangle$ & $1/4$ \\
+        \hline
+        $|\Psi^+\rangle$ & $\cos\theta|V\rangle + \sin\theta|H\rangle$ & $1/4$ \\
+        \hline
+        $|\Psi^-\rangle$ & $\cos\theta|V\rangle - \sin\theta|H\rangle$ & $1/4$ \\
+        \hline
+    \end{tabular}
+    \end{center}
+\end{solucion}
+
+\subsection{Paso 3: Transformación}
+
+De la tabla anterior, vemos que hay cuatro posibles estados resultantes para el fotón C después de la medición de Bell en A-B. Sin embargo, solo uno de estos estados, $\cos\theta|H\rangle + \sin\theta|V\rangle$, es idéntico al estado original $|\psi\rangle$ del fotón A.
+
+Para lograr la teleportación, Beto tiene que realizar una transformación sobre su fotón C. Por ejemplo, si Alicia mide $|\Phi^-\rangle$, el fotón C estaría en el estado $\cos\theta|H\rangle - \sin\theta|V\rangle$. Para obtener $|\psi\rangle$, Beto podría realizar la siguiente transformación en C:
+\[ |H\rangle \to |T(H)\rangle = |H\rangle, \quad |V\rangle \to |T(V)\rangle = -|V\rangle \]
+
+Para que esta transformación sea posible en mecánica cuántica, debe ser \textbf{unitaria}, lo que significa que debe preservar el producto escalar entre los estados.
+
+\begin{ejercicio}{4.3: Verificación de Unitariedad}
+    \textbf{1.} Verifique que para la transformación descrita arriba ($|H\rangle \to |H\rangle, |V\rangle \to -|V\rangle$):
+    \begin{itemize}
+        \item $\langle T(H)|T(H)\rangle = \langle H|H\rangle$
+        \item $\langle T(V)|T(V)\rangle = \langle V|V\rangle$
+        \item $\langle T(H)|T(V)\rangle = \langle H|V\rangle$
+    \end{itemize}
+    Esto demuestra que la transformación es unitaria y, por tanto, posible.
+
+    \textbf{2.} Ahora, encuentre las transformaciones que llevan los estados $\cos\theta|V\rangle + \sin\theta|H\rangle$ y $\cos\theta|V\rangle - \sin\theta|H\rangle$ de regreso al estado original $|\psi\rangle$. Verifique que estas dos transformaciones también son unitarias.
+\end{ejercicio}
+
+\begin{solucion}{4.3}
+    \textbf{1. Verificación para el caso $|\Phi^-\rangle$}
+    
+    Para verificar si la transformación es unitaria, calculamos el producto escalar de los estados antes y después de la transformación y comprobamos que sean iguales.
+    
+    \begin{center}
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{Antes de la transformación} & \textbf{Después de la transformación} \\
+        \hline
+        $\langle H|H\rangle = 1$ & $\langle T(H)|T(H)\rangle = \langle H|H\rangle = 1$ \\
+        \hline
+        $\langle V|V\rangle = 1$ & $\langle T(V)|T(V)\rangle = (-\langle V|)(-|V\rangle) = \langle V|V\rangle = 1$ \\
+        \hline
+        $\langle H|V\rangle = 0$ & $\langle T(H)|T(V)\rangle = \langle H|(-|V\rangle) = -\langle H|V\rangle = 0$ \\
+        \hline
+    \end{tabular}
+    \end{center}
+    Como los productos escalares se conservan, la transformación es unitaria.
+
+    \vspace{10pt}
+    \textbf{2. Transformaciones para los otros casos}
+
+    \textbf{Caso $|\Psi^+\rangle$:} El estado recibido es $\cos\theta|V\rangle + \sin\theta|H\rangle$.
+    Para recuperar $|\psi\rangle = \cos\theta|H\rangle + \sin\theta|V\rangle$, necesitamos transformar $|V\rangle$ en $|H\rangle$ y $|H\rangle$ en $|V\rangle$.
+    Definimos la transformación:
+    \[ |V\rangle \to |T(V)\rangle = |H\rangle, \quad |H\rangle \to |T(H)\rangle = |V\rangle \]
+    
+    Verificamos unitariedad:
+    \begin{itemize}
+        \item $\langle T(V)|T(V)\rangle = \langle H|H\rangle = 1$
+        \item $\langle T(H)|T(H)\rangle = \langle V|V\rangle = 1$
+        \item $\langle T(H)|T(V)\rangle = \langle V|H\rangle = 0$
+    \end{itemize}
+
+    \textbf{Caso $|\Psi^-\rangle$:} El estado recibido es $\cos\theta|V\rangle - \sin\theta|H\rangle$.
+    Para recuperar $|\psi\rangle$, necesitamos transformar $|V\rangle$ en $|H\rangle$ y $|H\rangle$ en $-|V\rangle$ (para cancelar el signo negativo).
+    Definimos la transformación:
+    \[ |V\rangle \to |T(V)\rangle = |H\rangle, \quad |H\rangle \to |T(H)\rangle = -|V\rangle \]
+    
+    Verificamos unitariedad:
+    \begin{itemize}
+        \item $\langle T(V)|T(V)\rangle = \langle H|H\rangle = 1$
+        \item $\langle T(H)|T(H)\rangle = (-\langle V|)(-|V\rangle) = \langle V|V\rangle = 1$
+        \item $\langle T(H)|T(V)\rangle = (-\langle V|)|H\rangle = -\langle V|H\rangle = 0$
+    \end{itemize}
+
+    Vemos que estas dos transformaciones también son posibles. Esto significa que con la información sobre el resultado de la medición de Alicia en los fotones A-B, Beto siempre puede transformar el fotón C para obtener el estado original del fotón A.
+\end{solucion}
+
+Podemos concluir resumiendo el protocolo de teleportación: (i) realizar una medición de Bell en los fotones A y B, (ii) enviar el resultado de la medición a la ubicación del fotón C, (iii) realizar la operación unitaria adecuada.
+
+\section{Estudio de la Transferencia de Información}
+
+Ahora analicemos cómo afectan las transformaciones unitarias a los resultados de las mediciones de Beto en el fotón C. Supongamos que Beto mide el fotón C en la base definida por un ángulo arbitrario $\gamma$:
+
+\[ |+\gamma\rangle = \cos\gamma|H\rangle + \sin\gamma|V\rangle \]
+\[ |-\gamma\rangle = \cos\gamma|V\rangle - \sin\gamma|H\rangle \]
+
+Sean $P(+\gamma)$ y $P(-\gamma)$ las probabilidades de medir $|+\gamma\rangle$ y $|-\gamma\rangle$ respectivamente. Si Beto recibe los dos bits de información de Alicia, las estadísticas serán las esperadas para el estado $|\psi\rangle$, pero si no los recibe, sus resultados parecerán completamente aleatorios.
+
+\begin{ejercicio}{4.4: Análisis de Probabilidades}
+    \textbf{1.} Primero, analice el caso donde el fotón A es preparado inicialmente en el estado $|\psi\rangle = |H\rangle$. Después de completar el protocolo descrito en la sección anterior (incluyendo la corrección unitaria), encuentre $P(+\gamma)$ y $P(-\gamma)$.
+
+    \textbf{2.} Supongamos ahora que el resultado de la medición de Bell en A-B no fue enviado a la ubicación del fotón C, por lo tanto, no se realizó ninguna transformación unitaria antes de medir C. ¿Cuáles son $P(+\gamma)$ y $P(-\gamma)$?
+
+    \textbf{3.} Repita los puntos 1 y 2 para el caso en el que el fotón A fue preparado en el estado $|\psi\rangle = |V\rangle$.
+
+\end{ejercicio}
+
+\begin{solucion}{4.4}
+    \textbf{1. Caso $|\psi\rangle = |H\rangle$ con protocolo completo}
+    
+    Al final del protocolo, si se aplicaron las correcciones correctas, el estado del fotón C es idéntico al estado inicial del fotón A, que en este caso es $|H\rangle$.
+    Por lo tanto, calculamos las probabilidades proyectando el estado $|H\rangle$ sobre la base de medición de Beto:
+    \[ P(+\gamma) = |\langle H | +\gamma \rangle|^2 = | \langle H | (\cos\gamma|H\rangle + \sin\gamma|V\rangle) |^2 = |\cos\gamma|^2 = \cos^2\gamma \]
+    \[ P(-\gamma) = |\langle H | -\gamma \rangle|^2 = | \langle H | (\cos\gamma|V\rangle - \sin\gamma|H\rangle) |^2 = |-\sin\gamma|^2 = \sin^2\gamma \]
+    Beto observa la estadística correcta del estado $|H\rangle$.
+
+    \vspace{10pt}
+    \textbf{2. Caso $|\psi\rangle = |H\rangle$ sin información (sin transformación)}
+    
+    Aquí debemos regresar a la expansión del estado total y sustituir $|\psi\rangle_A = |H\rangle$ (lo que implica $\cos\theta=1, \sin\theta=0$).
+    La ecuación se simplifica a:
+    \[ |H\rangle_A|\Phi^+\rangle_{BC} = \frac{1}{2}|\Phi^+\rangle_{AB}|H\rangle_C + \frac{1}{2}|\Phi^-\rangle_{AB}|H\rangle_C + \frac{1}{2}|\Psi^+\rangle_{AB}|V\rangle_C + \frac{1}{2}|\Psi^-\rangle_{AB}|V\rangle_C \]
+    
+    Esto nos dice que el fotón C tiene:
+    \begin{itemize}
+        \item Probabilidad $1/4 + 1/4 = 1/2$ de estar en $|H\rangle$ (si Alicia midió $\Phi^+$ o $\Phi^-$).
+        \item Probabilidad $1/4 + 1/4 = 1/2$ de estar en $|V\rangle$ (si Alicia midió $\Psi^+$ o $\Psi^-$).
+    \end{itemize}
+    
+    Calculamos la probabilidad total como un promedio ponderado:
+    \begin{align*}
+        P(+\gamma) &= \frac{1}{2}|\langle H|+\gamma\rangle|^2 + \frac{1}{2}|\langle V|+\gamma\rangle|^2 \\
+        &= \frac{1}{2}\cos^2\gamma + \frac{1}{2}\sin^2\gamma = \frac{1}{2}(\cos^2\gamma + \sin^2\gamma) = \mathbf{\frac{1}{2}}
+    \end{align*}
+    Del mismo modo, $P(-\gamma) = 1/2$. Los resultados son totalmente aleatorios.
+
+    \vspace{10pt}
+    \textbf{3. Caso $|\psi\rangle = |V\rangle$}
+    
+    \textit{Con protocolo completo:}
+    El estado final de C es $|V\rangle$.
+    \[ P(+\gamma) = |\langle V|+\gamma\rangle|^2 = \sin^2\gamma \]
+    \[ P(-\gamma) = |\langle V|-\gamma\rangle|^2 = \cos^2\gamma \]
+    
+    \textit{Sin información (sin transformación):}
+    Sustituimos $|\psi\rangle_A = |V\rangle$ ($\cos\theta=0, \sin\theta=1$) en la expansión general. Observamos los términos que sobreviven:
+    \[ |V\rangle_A|\Phi^+\rangle_{BC} = \frac{1}{2}|\Phi^+\rangle_{AB}|V\rangle_C - \frac{1}{2}|\Phi^-\rangle_{AB}|V\rangle_C + \frac{1}{2}|\Psi^+\rangle_{AB}|H\rangle_C - \frac{1}{2}|\Psi^-\rangle_{AB}|H\rangle_C \]
+    
+    Nuevamente, el fotón C tiene probabilidad $1/2$ de ser $|V\rangle$ (primeros dos términos) y probabilidad $1/2$ de ser $|H\rangle$ (últimos dos términos).
+    \[ P(+\gamma) = \frac{1}{2}\sin^2\gamma + \frac{1}{2}\cos^2\gamma = \mathbf{\frac{1}{2}} \]
+    Igualmente, $P(-\gamma) = 1/2$.
+
+    \vspace{10pt}
+    
+\end{solucion}
+
+
+\begin{ejercicio}{4.4.1:Discusión sobre comunicación más rápida que la luz}
+    Un amigo tuyo, habiendo escuchado explicaciones populares sobre teleportación cuántica, piensa que puede usarse para transmitir información más rápido que la luz.
+    \textit{''¡Es simple! Debido a la medición de Bell, el estado del fotón C cambia instantáneamente. Es suficiente con que Alicia prepare el fotón A ya sea en $|H\rangle$ o en $|V\rangle$; Beto recibe este estado instantáneamente y puede distinguir H de V. ¿Por qué no es posible?''}
+    Responda a esta cuestión basándose en los resultados anteriores.
+\end{ejercicio}
+
+\begin{solucion}{4.4.1:}
+    La propuesta del amigo es imposible. Comparando los resultados de la parte 2 (entrada $|H\rangle$) y la parte 3 (entrada $|V\rangle$), vemos que:
+    \begin{itemize}
+        \item Si Alicia envía $|H\rangle$ y no llama a Beto: Beto mide $+\gamma$ con probabilidad $1/2$.
+        \item Si Alicia envía $|V\rangle$ y no llama a Beto: Beto mide $+\gamma$ con probabilidad $1/2$.
+    \end{itemize}
+    
+    Sin realizar las transformaciones unitarias, las estadísticas $P(+\gamma)$ y $P(-\gamma)$ son idénticas para $|H\rangle$ y $|V\rangle$ (de hecho, son idénticas para cualquier estado de entrada). Beto ve simplemente ruido aleatorio y no tiene manera física de distinguir la información de la medición de Alicia, pues el resultado es totalmente aleatorio y Alicia no puede decidir qué estado mandará.
+    
+    Para recuperar la información, es obligatorio que Alicia envíe los resultados de su medición de Bell. Como esta información debe viajar por un canal clásico (limitado por la velocidad de la luz), la teleportación cuántica no viola el principio de causalidad ni la relatividad.
+\end{solucion}
+
+\section{La Perspectiva General}
+
+\subsection{Intercambio de Entrelazamiento}
+
+La pregunta que queremos abordar ahora es: ¿Qué sucede si el fotón que queremos teleportar también pertenece a un par entrelazado?
+
+La situación se esquematiza de la siguiente manera:
+\begin{itemize}
+    \item Tenemos un par de fotones \textbf{D y A} que están entrelazados (digamos que Alicia tiene A y una fuente externa tiene D).
+    \item Tenemos el par usual \textbf{B y C} entrelazado compartido entre Alicia y Beto.
+\end{itemize}
+
+Alicia realiza la medición de Bell sobre los fotones A y B. El cálculo explícito se propone como ejercicio a continuación; el resultado es al mismo tiempo obvio y profundo: al final del proceso de teleportación, \textbf{el fotón D queda entrelazado con el fotón C}.
+
+\begin{ejercicio}{4.5: Teleportando Entrelazamiento}
+    Supongamos que los pares de fotones D-A y B-C están entrelazados inicialmente en los siguientes estados de Bell:
+    \[ |\Psi^{+}\rangle_{DA} = \frac{1}{\sqrt{2}}(|H\rangle_D|V\rangle_A + |V\rangle_D|H\rangle_A) \]
+    \[ |\Phi^{+}\rangle_{BC} = \frac{1}{\sqrt{2}}(|H\rangle_B|H\rangle_C + |V\rangle_B|V\rangle_C) \]
+    
+    Verifique algebraicamente la siguiente igualdad, que describe el estado total del sistema de 4 fotones reescrito en la base de medición de Alicia (A-B):
+    \begin{align*}
+        |\Psi^{+}\rangle_{DA}|\Phi^{+}\rangle_{BC} &= \frac{1}{2} |\Phi^{+}\rangle_{AB}|\Psi^{+}\rangle_{CD} \\
+        &+ \frac{1}{2} |\Phi^{-}\rangle_{AB}|\Psi^{-}\rangle_{CD} \\
+        &+ \frac{1}{2} |\Psi^{+}\rangle_{AB}|\Phi^{+}\rangle_{CD} \\
+        &- \frac{1}{2} |\Psi^{-}\rangle_{AB}|\Phi^{-}\rangle_{CD}
+    \end{align*}
+\end{ejercicio}
+
+\begin{solucion}{4.5}
+    \textbf{1. Expansión del Estado Inicial:}
+    Multiplicamos el estado del par D-A por el del par B-C.
+    \[ |\Omega\rangle = \frac{1}{\sqrt{2}}(|H\rangle_D|V\rangle_A + |V\rangle_D|H\rangle_A) \otimes \frac{1}{\sqrt{2}}(|H\rangle_B|H\rangle_C + |V\rangle_B|V\rangle_C) \]
+    
+    El factor de normalización global será $\frac{1}{2}$. Distribuimos los términos y reordenamos los kets para agrupar en el centro los fotones que Alicia va a medir (A y B) y dejar en los extremos los fotones remanentes (D y C):
+    \begin{align*}
+        |\Omega\rangle = \frac{1}{2} \Big[ &|H\rangle_D \underbrace{|V\rangle_A |H\rangle_B}_{\text{Par AB}} |H\rangle_C \quad (\text{Término 1}) \\
+        + &|H\rangle_D \underbrace{|V\rangle_A |V\rangle_B}_{\text{Par AB}} |V\rangle_C \quad (\text{Término 2}) \\
+        + &|V\rangle_D \underbrace{|H\rangle_A |H\rangle_B}_{\text{Par AB}} |H\rangle_C \quad (\text{Término 3}) \\
+        + &|V\rangle_D \underbrace{|H\rangle_A |V\rangle_B}_{\text{Par AB}} |V\rangle_C \quad (\text{Término 4}) \Big]
+    \end{align*}
+
+    \textbf{2. Cambio a la Base de Bell (para A-B):}
+    Usamos las relaciones inversas para sustituir los pares $|xy\rangle_{AB}$:
+    \begin{itemize}
+        \item $|VH\rangle_{AB} = \frac{1}{\sqrt{2}}(|\Psi^+\rangle - |\Psi^-\rangle)$
+        \item $|VV\rangle_{AB} = \frac{1}{\sqrt{2}}(|\Phi^+\rangle - |\Phi^-\rangle)$
+        \item $|HH\rangle_{AB} = \frac{1}{\sqrt{2}}(|\Phi^+\rangle + |\Phi^-\rangle)$
+        \item $|HV\rangle_{AB} = \frac{1}{\sqrt{2}}(|\Psi^+\rangle + |\Psi^-\rangle)$
+    \end{itemize}
+
+    Sustituimos en la expresión expandida:
+    \begin{align*}
+        |\Omega\rangle = \frac{1}{2\sqrt{2}} \Big[ &|H\rangle_D (|\Psi^+\rangle - |\Psi^-\rangle)_{AB} |H\rangle_C \\
+        + &|H\rangle_D (|\Phi^+\rangle - |\Phi^-\rangle)_{AB} |V\rangle_C \\
+        + &|V\rangle_D (|\Phi^+\rangle + |\Phi^-\rangle)_{AB} |H\rangle_C \\
+        + &|V\rangle_D (|\Psi^+\rangle + |\Psi^-\rangle)_{AB} |V\rangle_C \Big]
+    \end{align*}
+
+    
+\end{solucion}
+
+\begin{solucion}
+    \textbf{3. Reagrupación por el Resultado de Alicia:}
+    Ahora factorizamos cada estado de Bell $|\dots\rangle_{AB}$.
+    
+    \begin{itemize}
+        \item \textbf{Términos con $|\Phi^+\rangle_{AB}$:}
+        Vienen del Término 2 y el Término 3.
+        \[ \to \frac{1}{2} |\Phi^+\rangle_{AB} \underbrace{\frac{1}{\sqrt{2}}(|H\rangle_D|V\rangle_C + |V\rangle_D|H\rangle_C)}_{|\Psi^+\rangle_{CD}} \]
+        
+        \item \textbf{Términos con $|\Phi^-\rangle_{AB}$:}
+        Vienen del Término 3 (positivo) y del Término 2 (negativo).
+        \[ \to \frac{1}{2} |\Phi^-\rangle_{AB} \underbrace{\frac{1}{\sqrt{2}}(|V\rangle_D|H\rangle_C - |H\rangle_D|V\rangle_C)}_{|\Psi^-\rangle_{CD}} \]    
+        \textit{Nota:} El estado obtenido es $|V\rangle_D|H\rangle_C - |H\rangle_D|V\rangle_C$. Recordemos que $|\Psi^-\rangle = \frac{1}{\sqrt{2}}(|H\rangle|V\rangle - |V\rangle|H\rangle)$. Por lo tanto, nuestro resultado es en realidad $-|\Psi^-\rangle_{CD}$. 
+        
+        \item \textbf{Términos con $|\Psi^+\rangle_{AB}$:}
+        Vienen del Término 1 y el Término 4.
+        \[ \to \frac{1}{2} |\Psi^+\rangle_{AB} \underbrace{\frac{1}{\sqrt{2}}(|H\rangle_D|H\rangle_C + |V\rangle_D|V\rangle_C)}_{|\Phi^+\rangle_{CD}} \]
+        
+        \item \textbf{Términos con $|\Psi^-\rangle_{AB}$:}
+        Vienen del Término 4 (positivo) y del Término 1 (negativo).
+        \[ \to \frac{1}{2} |\Psi^-\rangle_{AB} \underbrace{\frac{1}{\sqrt{2}}(|V\rangle_D|V\rangle_C - |H\rangle_D|H\rangle_C)}_{-|\Phi^-\rangle_{CD}} \]
+        Recuperamos $-|\Phi^-\rangle_{CD}$.
+    \end{itemize}
+    
+    Al sumar todo, confirmamos que el sistema queda descrito como una superposición de productos de estados de Bell. Independientemente de lo que mida Alicia, los fotones D y C terminan entrelazados.
+\end{solucion}
+
+

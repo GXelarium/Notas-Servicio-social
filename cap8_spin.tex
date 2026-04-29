@@ -1,0 +1,373 @@
+\chapter{Otros Sistemas de Dos Niveles}
+
+Hemos introducido la física cuántica usando la polarización y hemos presentado todos los fenómenos anteriores usando ese lenguaje. En este capítulo, revisamos brevemente otros grados de libertad que comparten con la polarización el hecho de ser sistemas de dos niveles, es decir, sistemas para los cuales solo dos estados pueden ser perfectamente distinguidos.
+
+\section{Espín 1/2}
+
+En muchos libros de texto, el ejemplo típico de un sistema de dos niveles es el espín $1/2$, una propiedad de muchas partículas elementales, notablemente protones, neutrones y electrones.
+
+\subsection{Los espines como momentos magnéticos intrínsecos}
+
+El espín es un momento magnético, como la aguja de una brújula. Su estado está definido por una dirección, la dirección en la que apunta la aguja. El comportamiento dinámico más típico de los espines se observa cuando se colocan en un campo magnético: en ausencia de disipación, rotan alrededor del eje definido por el campo con velocidad angular constante.
+
+El nombre ''espín'' (del inglés \textit{spin}, girar) sugiere engañosamente que algo está girando. Para entender el origen de este nombre, tenemos que embarcarnos en una breve nota histórica. La existencia de efectos magnéticos para los electrones fue predicha en los primeros días de la física cuántica: de hecho, dado que los electrones son partículas cargadas, generan un momento magnético al rotar alrededor del núcleo. Sin embargo, este mecanismo por sí solo no podía explicar todos los efectos magnéticos observados: se necesitaba un momento magnético adicional. Los físicos comenzaron a buscar otro mecanismo que lo explicara, y supusieron que podría deberse al giro del electrón sobre su propio eje; de ahí la palabra ''espín''. El nombre se quedó, aunque pronto quedó muy claro que esta explicación era completamente inadecuada.
+
+En resumen, el espín es un momento magnético intrínseco. No se deriva de cargas en rotación ni de otros efectos dinámicos: es una propiedad puramente cuántica de algunas partículas. En cuanto al número $1/2$, está relacionado con el número de estados ortogonales: en general, un espín $S$ tiene $d = 2S + 1$ estados ortogonales. 
+
+\begin{nota}{¿Por qué usar S en lugar de d?}
+    \begin{itemize}
+        \item \textbf{$S$ (Espín):} Es la magnitud física fundamental del momento angular. Te dice \textbf{qué tipo} de partícula es.
+        \item \textbf{$d$ (Dimensión):} Es simplemente el conteo de estados ortogonales.
+    \end{itemize}
+    Para el espín $1/2$ (ej. electrón):
+    \begin{equation*}
+        d = 2S + 1 = 2\left(\frac{1}{2}\right) + 1 = \textbf{2}
+    \end{equation*}
+    Preferimos usar $S$ porque describe la física de la partícula, mientras que $d$ solo nos dice cuántos estados tiene para ese nivel.
+\end{nota}
+
+\subsection{Estados de los espines}
+
+\subsubsection{Estados de un espín}
+
+El formalismo matemático es exactamente el mismo que para la polarización; solo cambia la interpretación de los estados. La base más común, que era $\{|H\rangle, |V\rangle\}$ para la polarización, generalmente se escribe $\{|\uparrow\rangle, |\downarrow\rangle\}$ o $\{|+\hat{z}\rangle, |-\hat{z}\rangle\}$, y se interpreta como el espín apuntando hacia arriba o hacia abajo en la dirección $\hat{z}$. Por supuesto, la elección de qué dirección en el espacio es la dirección $\hat{z}$ es completamente arbitraria, al igual que la elección de lo que son $H$ y $V$ para la polarización.
+
+\begin{nota}{Ortogonalidad cuántica vs. Direcciones físicas}
+    Es crucial no confundir el espacio matemático con el espacio físico 3D:
+    \begin{itemize}
+        \item \textbf{Espacio Cuántico:} Los estados $|+\hat{z}\rangle$ y $|-\hat{z}\rangle$ son \textbf{ortogonales} (producto escalar cero), lo que significa que son perfectamente distinguibles.
+        \item \textbf{Espacio Físico:} Estos mismos estados apuntan en direcciones \textbf{opuestas} (antiparalelas), no perpendiculares.
+    \end{itemize}
+    Para el espín $1/2$, la distinguibilidad perfecta solo se logra midiendo a lo largo de ejes diametralmente opuestos.
+\end{nota}
+
+Una consecuencia de este hecho es la siguiente: un espín que apunta en la dirección $\cos\theta\hat{z} + \sin\theta\hat{x}$ es descrito por el estado $|\psi(\theta)\rangle = \cos\frac{\theta}{2}|+\hat{z}\rangle + \sin\frac{\theta}{2}|-\hat{z}\rangle$. Cuando uno agrega la tercera dirección espacial, se deben usar números complejos: el espín que apunta en la dirección esférica $\hat{n}(\theta,\varphi) = \cos\theta\hat{z} + \sin\theta[\cos\varphi\hat{x} + \sin\varphi\hat{y}]$ es:
+\begin{equation}
+    |+\hat{n}\rangle \equiv |\psi(\theta,\varphi)\rangle = \cos\frac{\theta}{2}|+\hat{z}\rangle + e^{i\varphi}\sin\frac{\theta}{2}|-\hat{z}\rangle \label{eq:espin_direccion}
+\end{equation}
+
+\begin{ejercicio}{8.1}
+    \begin{enumerate}
+        \item Escriba explícitamente los cuatro estados $|+\hat{x}\rangle, |-\hat{x}\rangle, |+\hat{y}\rangle$ y $|-\hat{y}\rangle$. Verifique que $\langle+\hat{x}|-\hat{x}\rangle = \langle+\hat{y}|-\hat{y}\rangle = 0$. \\
+        \textit{Nota importante:} cuando hay números complejos involucrados, el producto escalar se define de la siguiente manera: si $|\psi\rangle = a_1|+\hat{z}\rangle + a_2|-\hat{z}\rangle$ y $|\phi\rangle = b_1|+\hat{z}\rangle + b_2|-\hat{z}\rangle$, entonces $\langle\psi|\phi\rangle = a_1^*b_1 + a_2^*b_2$, donde el "$*$" denota la conjugación compleja.
+        \item Escriba el estado $|-\hat{n}\rangle$ que es ortogonal a $|+\hat{n}\rangle$. \textit{Pista:} ¿qué ángulos $(\theta', \varphi')$ definen la dirección espacial opuesta $\hat{n}(\theta', \varphi') = -\hat{n}(\theta, \varphi)$?
+    \end{enumerate}
+\end{ejercicio}
+
+\begin{solucion}{8.1}
+    \textbf{Parte 1:} Para encontrar los estados a lo largo de los ejes $x$ e $y$, necesitamos expresar esas direcciones en coordenadas esféricas $(\theta, \varphi)$:
+    \begin{itemize}
+        \item La dirección $+\hat{x}$ corresponde a estar en el ecuador (perpendicular a $z$), por lo que $\theta = \pi/2$, y sobre el eje $x$ positivo, por lo que $\varphi = 0$.
+        \item La dirección $-\hat{x}$ corresponde al lado opuesto del ecuador, por lo que $\theta = \pi/2$ y $\varphi = \pi$.
+        \item La dirección $+\hat{y}$ corresponde a $\theta = \pi/2$ y $\varphi = \pi/2$.
+        \item La dirección $-\hat{y}$ corresponde a $\theta = \pi/2$ y $\varphi = 3\pi/2$.
+    \end{itemize}
+    
+    Evaluamos las funciones trigonométricas para $\theta = \pi/2$: $\cos(\pi/4) = \frac{1}{\sqrt{2}}$ y $\sin(\pi/4) = \frac{1}{\sqrt{2}}$.
+    Ahora, evaluamos los factores de fase compleja $e^{i\varphi}$:
+    \begin{itemize}
+        \item Para $\varphi = 0 \implies e^0 = 1$
+        \item Para $\varphi = \pi \implies e^{i\pi} = -1$
+        \item Para $\varphi = \pi/2 \implies e^{i\pi/2} = i$
+        \item Para $\varphi = 3\pi/2 \implies e^{i3\pi/2} = -i$
+    \end{itemize}
+    
+    Sustituyendo esto en la Ecuación (\ref{eq:espin_direccion}), obtenemos los cuatro estados explícitos:
+    \begin{align*}
+        |+\hat{x}\rangle &= \frac{1}{\sqrt{2}}|+\hat{z}\rangle + \frac{1}{\sqrt{2}}|-\hat{z}\rangle \\
+        |-\hat{x}\rangle &= \frac{1}{\sqrt{2}}|+\hat{z}\rangle - \frac{1}{\sqrt{2}}|-\hat{z}\rangle \\
+        |+\hat{y}\rangle &= \frac{1}{\sqrt{2}}|+\hat{z}\rangle + \frac{i}{\sqrt{2}}|-\hat{z}\rangle \\
+        |-\hat{y}\rangle &= \frac{1}{\sqrt{2}}|+\hat{z}\rangle - \frac{i}{\sqrt{2}}|-\hat{z}\rangle
+    \end{align*}
+    
+    Verificamos la ortogonalidad usando la regla de conjugación compleja para el producto escalar:
+    \begin{align*}
+        \langle+\hat{x}|-\hat{x}\rangle &= \left(\frac{1}{\sqrt{2}}\right)^*\left(\frac{1}{\sqrt{2}}\right) + \left(\frac{1}{\sqrt{2}}\right)^*\left(-\frac{1}{\sqrt{2}}\right) \\
+        &= \frac{1}{2} - \frac{1}{2} = 0 \\[10pt]
+        \langle+\hat{y}|-\hat{y}\rangle &= \left(\frac{1}{\sqrt{2}}\right)^*\left(\frac{1}{\sqrt{2}}\right) + \left(\frac{i}{\sqrt{2}}\right)^*\left(-\frac{i}{\sqrt{2}}\right) \\
+        &= \left(\frac{1}{2}\right) + \left(-\frac{i}{\sqrt{2}}\right)\left(-\frac{i}{\sqrt{2}}\right) \\
+        &= \frac{1}{2} + \frac{i^2}{2} = \frac{1}{2} - \frac{1}{2} = 0
+    \end{align*}
+\end{solucion}
+
+\begin{solucion}{8.1}
+    \textbf{Parte 2:} La dirección espacial opuesta a un vector caracterizado por $(\theta, \varphi)$ se encuentra usando el suplemento para el ángulo polar y sumando un semi-periodo al ángulo azimutal. Es decir:
+    \begin{align*}
+        \theta' &= \pi - \theta \\
+        \varphi' &= \varphi + \pi
+    \end{align*}
+    
+    Para construir el estado ortogonal $|-\hat{n}\rangle$, sustituimos estos nuevos ángulos en nuestra definición (\ref{eq:espin_direccion}):
+    \begin{equation*}
+        |-\hat{n}\rangle = \cos\left(\frac{\pi-\theta}{2}\right)|+\hat{z}\rangle + e^{i(\varphi+\pi)}\sin\left(\frac{\pi-\theta}{2}\right)|-\hat{z}\rangle
+    \end{equation*}
+    
+    Utilizamos las identidades trigonométricas $\cos\left(\frac{\pi}{2}-\frac{\theta}{2}\right) = \sin\left(\frac{\theta}{2}\right)$ y $\sin\left(\frac{\pi}{2}-\frac{\theta}{2}\right) = \cos\left(\frac{\theta}{2}\right)$. Para la parte compleja, usamos la identidad de Euler: $e^{i(\varphi+\pi)} = e^{i\varphi}e^{i\pi} = -e^{i\varphi}$. 
+    
+    Sustituyendo esto, llegamos a la expresión final del estado ortogonal:
+    \begin{equation*}
+        |-\hat{n}\rangle = \sin\frac{\theta}{2}|+\hat{z}\rangle - e^{i\varphi}\cos\frac{\theta}{2}|-\hat{z}\rangle
+    \end{equation*}
+\end{solucion}
+
+Para un haz de partículas neutras, la medición del espín a lo largo de una dirección dada se realiza mediante un dispositivo llamado imán de Stern-Gerlach. 
+
+\begin{ejemplo}{El Experimento de Stern-Gerlach (1922)}
+    Es el equivalente físico del divisor de haz polarizador (PBS), pero aplicado al espín.
+    
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[>=stealth, thick, scale=1.0]
+            % --- Entrada y Colimación ---
+            \node[anchor=east] at (-4,0) {Fuente};
+            \draw[->] (-3.8,0) -- (-2.2,0);
+            
+            % --- Imán Inhomogéneo (Z-eje) ---
+            \draw[fill=black!5, rounded corners=3pt] (-2,-0.6) rectangle (0.5,0.6);
+            \node[anchor=south] at (-0.75, 0.6) {N (punta)};
+            \node[anchor=north] at (-0.75,-0.6) {S (plano)};
+            
+            % Símbolo de gradiente y campo
+            \draw[->, gray, thin] (-0.8, -0.4) -- (-0.8, 0.4);
+            \node[gray, font=\small, anchor=west] at (-0.8, 0) {Gradiente $\mathbf{B}_z$};
+            
+            % Haz dividiéndose
+            \draw[dashed] (-2,0) -- (-0.5,0); % Haz central inicial
+            \draw[->] (-0.5,0) -- (1.8, 0.7);  % Trayectoria Arriba
+            \draw[->] (-0.5,0) -- (1.8,-0.7);  % Trayectoria Abajo
+            
+            % --- Pantalla y Detectores ---
+            \draw (2,-1.2) -- (2,1.2) node[above] {Pantalla};
+            
+            % Detector H (semicírculo, igual al PBS)
+            \draw[fill=gray!50] (2, 1.0) arc (90:-90:0.3) -- cycle;
+            \node[anchor=west] at (2.4, 0.7) {\Huge $|\mathbf{+\hat{z}}\rangle$ \small (espín arriba)};
+            
+            % Detector V (semicírculo, igual al PBS)
+            \draw[fill=gray!50] (2, -0.4) arc (90:-90:0.3) -- cycle;
+            \node[anchor=west] at (2.4,-0.7) {\Huge $|\mathbf{-\hat{z}}\rangle$ \small (espín abajo)};
+        \end{tikzpicture}
+    \end{figure}
+
+    \begin{itemize}
+        \item \textbf{Concepto:} Un gradiente de campo magnético ($\partial B / \partial z$) separa las trayectorias según su proyección de espín.
+        \item \textbf{Resultado:} Un haz de átomos con espín $1/2$ se divide en \textbf{dos trayectorias discretas y ortogonales}, demostrando que el espín es cuantizado. No hay una mancha continua.
+    \end{itemize}
+\end{ejemplo}
+
+\subsubsection{Entrelazamiento de dos espines}
+
+Debido al principio de exclusión de Pauli, dos electrones no pueden tener el mismo estado, así que si están en el mismo orbital deben tener espines opuestos: uno debe estar ''arriba'', el otro debe estar ''abajo''.
+
+\begin{nota}{El Principio de Exclusión de Pauli}
+    Formulado por Wolfgang Pauli en 1925, este principio es un pilar de la mecánica cuántica que establece que dos fermiones idénticos (partículas con espín semientero, como los electrones) no pueden ocupar el mismo estado cuántico simultáneamente.
+    \begin{itemize}
+        \item En un átomo, esto significa que dos electrones no pueden tener exactamente los mismos cuatro números cuánticos.
+        \item Si dos electrones ocupan el mismo orbital espacial, comparten su nivel de energía y momento angular. Su único grado de libertad restante es el espín.
+        \item Por lo tanto, sus espines deben ser forzosamente ortogonales (uno $|+\hat{z}\rangle$ y otro $|-\hat{z}\rangle$) para que el estado cuántico total del sistema sea antisimétrico, como lo exige la naturaleza de los fermiones.
+    \end{itemize}
+\end{nota}
+
+Al establecer que los dos electrones en un mismo orbital deben tener espines opuestos, surge una pregunta física fundamental: ¿a lo largo de \textit{qué dirección} espacial son opuestos? La respuesta revela que el sistema no puede describirse mediante estados individuales independientes previamente definidos, sino que requiere forzosamente del entrelazamiento. El estado cuántico real que describe a este par de electrones es el llamado \textbf{estado singlete}:
+\begin{equation}
+    |\Psi^-\rangle = \frac{1}{\sqrt{2}}(|+\hat{z}\rangle|-\hat{z}\rangle - |-\hat{z}\rangle|+\hat{z}\rangle) \label{eq:singlete_z}
+\end{equation}
+
+Tal como está escrito, parece que los espines son opuestos en la dirección $\hat{z}$. Pero esta no puede ser toda la historia, porque la dirección $\hat{z}$ es nuestra elección arbitraria: ¿cómo pueden saberlo los electrones? De hecho, no hay ningún problema, gracias al entrelazamiento: el estado singlete tiene la notable propiedad de que se ve igual en todas las bases. De hecho, para cualquier dirección $\hat{n}$ de nuestra elección, la expresión:
+\begin{equation}
+    \frac{1}{\sqrt{2}}(|+\hat{n}\rangle|-\hat{n}\rangle - |-\hat{n}\rangle|+\hat{n}\rangle) \label{eq:singlete_n}
+\end{equation}
+representa el mismo estado. Entonces, los espines de los dos electrones en el mismo orbital apuntan en direcciones opuestas ¡para todas las direcciones!
+
+\begin{ejercicio}{8.2}
+    Reemplace los estados $|\pm\hat{n}\rangle$ en la Ecuación (\ref{eq:singlete_n}) usando las Ecuaciones descubiertas en el Ejercicio 8.1. Demuestre que este estado es idéntico al definido en (\ref{eq:singlete_z}), salvo por un número complejo multiplicativo $-e^{i\varphi}$ que no juega ningún papel físico.
+\end{ejercicio}
+
+\begin{solucion}{8.2}
+    Para simplificar la notación en el desarrollo algebraico, definiremos $c = \cos(\theta/2)$ y $s = \sin(\theta/2)$. Así, nuestras ecuaciones para una dirección arbitraria $\hat{n}$ y su ortogonal se escriben como:
+    \begin{align*}
+        |+\hat{n}\rangle &= c|+\hat{z}\rangle + e^{i\varphi}s|-\hat{z}\rangle \\
+        |-\hat{n}\rangle &= s|+\hat{z}\rangle - e^{i\varphi}c|-\hat{z}\rangle
+    \end{align*}
+    
+    Ahora, expandimos el primer término del estado singlete general ($|+\hat{n}\rangle|-\hat{n}\rangle$), multiplicando el primer electrón por el segundo:
+    \begin{align*}
+        |+\hat{n}\rangle|-\hat{n}\rangle &= \left( c|+\hat{z}\rangle_1 + e^{i\varphi}s|-\hat{z}\rangle_1 \right) \left( s|+\hat{z}\rangle_2 - e^{i\varphi}c|-\hat{z}\rangle_2 \right) \\
+        &= cs|++\rangle - c^2e^{i\varphi}|+-\rangle + s^2e^{i\varphi}|-+\rangle - cse^{2i\varphi}|--\rangle
+    \end{align*}
+    
+    Expandimos de igual forma el segundo término ($|-\hat{n}\rangle|+\hat{n}\rangle$):
+    \begin{align*}
+        |-\hat{n}\rangle|+\hat{n}\rangle &= \left( s|+\hat{z}\rangle_1 - e^{i\varphi}c|-\hat{z}\rangle_1 \right) \left( c|+\hat{z}\rangle_2 + e^{i\varphi}s|-\hat{z}\rangle_2 \right) \\
+        &= sc|++\rangle + s^2e^{i\varphi}|+-\rangle - c^2e^{i\varphi}|-+\rangle - sce^{2i\varphi}|--\rangle
+    \end{align*}
+    
+    Restamos ambos términos ($|+\hat{n}\rangle|-\hat{n}\rangle - |-\hat{n}\rangle|+\hat{n}\rangle$). Notamos que los componentes $|++\rangle$ y $|--\rangle$ son idénticos en ambas expansiones, por lo que se cancelan inmediatamente al restarlos:
+    \begin{align*}
+        |+\hat{n}\rangle|-\hat{n}\rangle - |-\hat{n}\rangle|+\hat{n}\rangle &= -c^2e^{i\varphi}|+-\rangle - s^2e^{i\varphi}|+-\rangle + s^2e^{i\varphi}|-+\rangle + c^2e^{i\varphi}|-+\rangle \\
+        &= -e^{i\varphi}(c^2 + s^2)|+-\rangle + e^{i\varphi}(c^2 + s^2)|-+\rangle
+    \end{align*}
+    
+    Usando la identidad trigonométrica fundamental $c^2 + s^2 = \cos^2(\theta/2) + \sin^2(\theta/2) = 1$:
+    \begin{align*}
+        |+\hat{n}\rangle|-\hat{n}\rangle - |-\hat{n}\rangle|+\hat{n}\rangle &= -e^{i\varphi}|+-\rangle + e^{i\varphi}|-+\rangle \\
+        &= -e^{i\varphi}(|+\hat{z}\rangle|-\hat{z}\rangle - |-\hat{z}\rangle|+\hat{z}\rangle)
+    \end{align*}
+    
+    Multiplicando todo por el factor global de normalización $1/\sqrt{2}$, demostramos finalmente la equivalencia geométrica del estado singlete:
+    \begin{equation*}
+        \frac{1}{\sqrt{2}}(|+\hat{n}\rangle|-\hat{n}\rangle - |-\hat{n}\rangle|+\hat{n}\rangle) = -e^{i\varphi} \left[ \frac{1}{\sqrt{2}}(|+\hat{z}\rangle|-\hat{z}\rangle - |-\hat{z}\rangle|+\hat{z}\rangle) \right]
+    \end{equation*}
+\end{solucion}
+
+Acabamos de descubrir que hay entrelazamiento de espines en prácticamente cualquier átomo, tan pronto como un orbital es ocupado por dos electrones. Y un átomo es solo el ejemplo más simple: si uno se mueve a varios átomos, por ejemplo en un sólido, uno puede encontrar entrelazamiento de muchos electrones, similar al discutido para el argumento GHZ.
+
+Sin embargo, el hecho de que haya entrelazamiento en los electrones que componen las páginas de este libro no hace que sea más fácil observar este entrelazamiento. Por ejemplo, nadie sabe cómo extraer dos electrones entrelazados, enviarlos lejos y verificar una violación de la desigualdad de Bell midiendo sus espines.
+
+En resumen, el entrelazamiento de espines es ubicuo; el problema es cómo detectarlo. Curiosamente, John Bell derivó su desigualdad usando el lenguaje de los espines, no la polarización, y pensando precisamente en términos del estado singlete. Pero los experimentos finalmente se hicieron con fotones.
+
+\section{Estados Seleccionados}
+
+La polarización y el espín $1/2$ son, por así decirlo, sistemas de dos niveles ''naturales''. Sin embargo, podemos obtener sistemas de dos niveles \textit{efectivos} a partir de sistemas con múltiples niveles, si nos aseguramos de que solo dos estados (y sus superposiciones) estén involucrados en un experimento. 
+
+\subsection{Dos trayectorias: interferometría}
+
+Podemos dividir un haz de luz en dos usando un espejo semitransparente (divisor de haz o \textit{beam-splitter}). A nivel cuántico, un fotón individual no se parte a la mitad; toma la trayectoria transmitida o la reflejada. Para observar los efectos de la superposición, se utiliza el \textbf{interferómetro de Mach-Zehnder}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth, thick, scale=1.3]
+        % --- Entrada ---
+        \draw[->] (-2,2) -- (-0.2,2) node[midway, above] {$|k_x\rangle$};
+        
+        % --- BS1 ---
+        \draw[fill=blue!10, draw=blue, rotate around={-45:(0,2)}] (-0.4,1.9) rectangle (0.4,2.1);
+        \node[above left] at (0,2.2) {BS$_1$};
+        
+        % --- Trayectoria Superior (k_x) ---
+        \draw[->] (0.2,2) -- (2,2);
+        \draw[fill=white, draw=black, rounded corners=2pt] (2,1.7) rectangle (3,2.3) node[midway] {$e^{i\varphi}$};
+        \draw[->] (3,2) -- (4.8,2);
+        
+        % --- Trayectoria Inferior (k_y) ---
+        \draw[->] (0,1.8) -- (0,0.2) node[midway, left] {$|k_y\rangle$};
+        
+        % --- Espejos ---
+        \draw[fill=gray!20, draw=black, rotate around={45:(5,2)}] (4.6,1.9) rectangle (5.4,2.1);
+        \node[above right] at (5,2.2) {Espejo};
+        
+        \draw[fill=gray!20, draw=black, rotate around={45:(0,0)}] (-0.4,-0.1) rectangle (0.4,0.1);
+        \node[below left] at (0,-0.2) {Espejo};
+        
+        % --- Caminos hacia BS2 ---
+        \draw[->] (5,1.8) -- (5,0.2);
+        \draw[->] (0.2,0) -- (4.8,0);
+        
+        % --- BS2 ---
+        \draw[fill=blue!10, draw=blue, rotate around={-45:(5,0)}] (4.6,-0.1) rectangle (5.4,0.1);
+        \node[below right] at (5,-0.2) {BS$_2$};
+        
+        % --- Salidas ---
+        \draw[->] (5.2,0) -- (7.5,0) node[right] {$P(k_x) = \cos^2\left(\frac{\varphi}{2}\right)$};
+        \draw[->] (5,-0.2) -- (5,-1.5) node[below] {$P(k_y) = \sin^2\left(\frac{\varphi}{2}\right)$};
+        
+    \end{tikzpicture}
+    \caption{Interferómetro de Mach-Zehnder. La diferencia de fase $\varphi$ insertada en una trayectoria determina las probabilidades de salida.}
+\end{figure}
+
+\begin{nota}{El sistema de dos niveles efectivo (Trayectorias)}
+    Podemos distinguir un fotón que se propaga en la dirección $\hat{x}$ de uno en la dirección $\hat{y}$. Llamaremos a estos estados $|k_x\rangle$ y $|k_y\rangle$. Aunque existen infinitas direcciones posibles en el espacio, nuestro experimento restringe al fotón estrictamente a estas dos trayectorias guiadas por espejos, creando así un sistema de dos niveles efectivo.
+\end{nota}
+
+Matemáticamente, el primer divisor de haz actúa como la siguiente transformación sobre los estados de la trayectoria:
+\begin{equation}
+    |k_x\rangle \longrightarrow \frac{1}{\sqrt{2}}(|k_x\rangle + i|k_y\rangle), \quad |k_y\rangle \longrightarrow \frac{1}{\sqrt{2}}(|k_y\rangle + i|k_x\rangle) \label{eq:beam_splitter}
+\end{equation}
+La presencia del número imaginario $i$ es crucial para garantizar que la transformación sea unitaria (es decir, que conserve la ortogonalidad y las probabilidades físicas).
+
+\begin{ejercicio}{8.3}
+    Verifique que la transformación (\ref{eq:beam_splitter}) es efectivamente unitaria tal como está escrita, y que no lo sería si se eliminara el número imaginario $i$ del lado derecho.
+\end{ejercicio}
+
+\begin{solucion}{8.3}
+    Dos trayectorias distintas son mutuamente excluyentes, por lo que sus estados son ortogonales: $\langle k_x | k_y \rangle = 0$. Una transformación cuántica es unitaria si preserva este producto escalar después de aplicarse.
+    
+    \textbf{Con el número imaginario $i$:}
+    Llamemos $|k_x'\rangle$ y $|k_y'\rangle$ a los estados transformados. Evaluamos su producto escalar $\langle k_x' | k_y' \rangle$. Recordando conjugar la parte imaginaria del \textit{bra} (el lado izquierdo):
+    \begin{align*}
+        \langle k_x' | k_y' \rangle &= \left[ \frac{1}{\sqrt{2}}(\langle k_x| - i\langle k_y|) \right] \left[ \frac{1}{\sqrt{2}}(|k_y\rangle + i|k_x\rangle) \right] \\
+        &= \frac{1}{2} \Big( \langle k_x|k_y\rangle + i\langle k_x|k_x\rangle - i\langle k_y|k_y\rangle - i^2\langle k_y|k_x\rangle \Big) \\
+        &= \frac{1}{2} \Big( 0 + i(1) - i(1) - (-1)(0) \Big) \\
+        &= \frac{1}{2} (i - i) = 0
+    \end{align*}
+    El producto escalar se mantiene en $0$, garantizando que la transformación \textbf{sí es unitaria}.
+
+    \textbf{Sin el número imaginario $i$:}
+    Si la transformación careciera del factor imaginario, tendríamos $|k_x\rangle \to \frac{1}{\sqrt{2}}(|k_x\rangle + |k_y\rangle)$ y $|k_y\rangle \to \frac{1}{\sqrt{2}}(|k_y\rangle + |k_x\rangle)$. Notarás que ambos estados de entrada se mapearían a la misma mezcla idéntica. El producto escalar resultante sería:
+    \begin{equation*}
+        \left[ \frac{1}{\sqrt{2}}(\langle k_x| + \langle k_y|) \right] \left[ \frac{1}{\sqrt{2}}(|k_y\rangle + |k_x\rangle) \right] = \frac{1}{2}(0 + 1 + 1 + 0) = 1
+    \end{equation*}
+    Como el producto escalar pasó de $0$ a $1$, los estados ya no son ortogonales, lo que significa que la transformación destruiría la distinguibilidad del sistema. Por ende, \textbf{no sería unitaria}.
+\end{solucion}
+
+\textbf{Evolución en el interferómetro:}
+Si introducimos un dispositivo que añade un retraso de fase $\varphi$ en la trayectoria $\hat{x}$ (cuyo efecto matemático es $|k_x\rangle \to e^{i\varphi}|k_x\rangle$) y hacemos pasar el fotón por todo el sistema (divisor, espejos, divisor), podemos rastrear su evolución. 
+
+El estado inicial entra por $\hat{x}$ y sufre la siguiente serie de transformaciones secuenciales:
+\begin{align*}
+    |k_x\rangle &\xrightarrow{\text{BS}_1} \frac{1}{\sqrt{2}}(|k_x\rangle + i|k_y\rangle) \\
+    &\xrightarrow{\text{retraso } \varphi} \frac{1}{\sqrt{2}}(e^{i\varphi}|k_x\rangle + i|k_y\rangle) \\
+    &\xrightarrow{\text{espejos}} \frac{1}{\sqrt{2}}(e^{i\varphi}|k_y\rangle + i|k_x\rangle) \quad \text{(intercambian espacialmente } \hat{x} \text{ y } \hat{y} \text{)} \\
+    &\xrightarrow{\text{BS}_2} \frac{1}{\sqrt{2}} \left[ \frac{e^{i\varphi}}{\sqrt{2}}(|k_y\rangle + i|k_x\rangle) + \frac{i}{\sqrt{2}}(|k_x\rangle + i|k_y\rangle) \right] \\
+    &\quad= i\frac{e^{i\varphi}+1}{2}|k_x\rangle + \frac{e^{i\varphi}-1}{2}|k_y\rangle
+\end{align*}
+
+Para encontrar las probabilidades de que el fotón salga por cada trayectoria, proyectamos este estado final residual y calculamos la norma al cuadrado de su amplitud de probabilidad ($|z|^2 = z \cdot z^*$).
+
+Para la trayectoria $\hat{x}$, multiplicamos la amplitud por su conjugado complejo:
+\begin{align*}
+    P(k_x) &= \left| i\frac{e^{i\varphi}+1}{2} \right|^2 \\
+    &= \left( i\frac{e^{i\varphi}+1}{2} \right) \left( -i\frac{e^{-i\varphi}+1}{2} \right) \\
+    &= -i^2 \frac{(e^{i\varphi}+1)(e^{-i\varphi}+1)}{4}
+\end{align*}
+
+Sabiendo que $-i^2 = -(-1) = 1$ y desarrollando el producto de los binomios (donde $e^{i\varphi}e^{-i\varphi} = e^0 = 1$):
+\begin{equation*}
+    P(k_x) = \frac{1 + e^{i\varphi} + e^{-i\varphi} + 1}{4} = \frac{2 + (e^{i\varphi} + e^{-i\varphi})}{4}
+\end{equation*}
+
+Utilizando la fórmula de Euler, la suma de exponenciales complejas forma un coseno, $(e^{i\varphi} + e^{-i\varphi}) = 2\cos(\varphi)$:
+\begin{equation*}
+    P(k_x) = \frac{2 + 2\cos(\varphi)}{4} = \frac{1 + \cos(\varphi)}{2}
+\end{equation*}
+
+Finalmente, aplicando la identidad trigonométrica del ángulo mitad, obtenemos el resultado:
+\begin{equation}
+    P(k_x) = \cos^2\left(\frac{\varphi}{2}\right)
+\end{equation}
+
+Siguiendo un desarrollo algebraico idéntico para la trayectoria $\hat{y}$:
+\begin{align*}
+    P(k_y) &= \left| \frac{e^{i\varphi}-1}{2} \right|^2 \\
+    &= \left( \frac{e^{i\varphi}-1}{2} \right) \left( \frac{e^{-i\varphi}-1}{2} \right) \\
+    &= \frac{1 - e^{i\varphi} - e^{-i\varphi} + 1}{4} \\
+    &= \frac{2 - (e^{i\varphi} + e^{-i\varphi})}{4} \\
+    &= \frac{2 - 2\cos(\varphi)}{4} = \frac{1 - \cos(\varphi)}{2}
+\end{align*}
+
+Y aplicando la identidad correspondiente del ángulo mitad para el seno, llegamos a:
+\begin{equation}
+    P(k_y) = \sin^2\left(\frac{\varphi}{2}\right)
+\end{equation}
+
+\begin{nota}{Deslocalización Cuántica}
+    Observe la matemática: si $\varphi = 0$, todos los fotones salen por $\hat{x}$ ($P(k_x) = 1$). Si $\varphi = \pi$, todos salen por $\hat{y}$ ($P(k_y) = 1$). Modificar las condiciones de \textit{una sola} trayectoria afecta el comportamiento de todo el haz. Esto demuestra que el fotón no ''elige'' y viaja por un solo camino clásico; recaba información de ambas rutas simultáneamente. Es decir, el fotón está \textbf{deslocalizado}.
+\end{nota}
+
+\subsection{Dos niveles de energía}
+
+Los electrones ligados a un núcleo atómico solo pueden tomar valores discretos de energía. De todos esos niveles posibles, podemos acoplar dinámicamente solo dos utilizando un pulso de luz a una frecuencia resonante específica, ignorando el resto del espectro. 
+
+Típicamente, a estos dos estados relevantes se les llama $|g\rangle$ (\textit{ground} o estado fundamental, de menor energía) y $|e\rangle$ (\textit{excited} o estado excitado, de mayor energía). Al ser un sistema cuántico de dos niveles, cualquier superposición de la forma $c_g|g\rangle + c_e|e\rangle$ es válida. 
+
+Físicamente, esto representa un estado con una \textbf{energía indefinida}, un concepto puramente abstracto que desafía la intuición clásica (una partícula no tiene una cantidad fija de energía hasta que se mide), pero cuya existencia es el fundamento empírico detrás de las transiciones atómicas y los relojes atómicos.

@@ -1,0 +1,144 @@
+\chapter{Complemento: Grados de Libertad y Dinámica}
+
+
+A lo largo de estas notas nos enfocamos en sistemas de dos niveles por su simplicidad y claridad algebraica. Sin embargo, para tener una visión más equilibrada de la mecánica cuántica, quedaron pendientes dos conceptos fundamentales: los grados de libertad continuos (como la posición y el momento) y la dinámica de los sistemas. Este último capítulo tiene como objetivo cubrir brevemente esos temas faltantes. 
+
+\section{El Contenido de los Enfoques Tradicionales}
+
+En pocas palabras, los enfoques tradicionales difieren del nuestro en dos aspectos principales:
+
+\begin{enumerate}
+    \item \textbf{Elección del grado de libertad:} 
+    Nuestro enfoque se ha centrado en un ejemplo muy simple: la polarización. Como hemos visto, las mismas matemáticas se aplican a cualquier ''sistema de dos niveles''. Existen, por supuesto, sistemas con más de dos estados ortogonales, pero mientras haya una cantidad finita de ellos, las herramientas (álgebra matricial finita) son las mismas.
+    
+    Sin embargo, grados de libertad extremadamente importantes como la \textbf{posición} y el \textbf{momento} definen sistemas con \textit{infinitos} estados ortogonales. En estos casos, aunque se conserva la estructura matemática profunda (en particular, que el conjunto de estados sigue siendo un espacio vectorial), la manipulación requiere herramientas analíticas específicas. Las nociones de la \textit{función de onda} y las \textit{relaciones de incertidumbre de Heisenberg} aparecen aquí.
+
+    \item \textbf{Importancia de la dinámica:}
+    En nuestro texto nos hemos centrado en la \textit{preparación} y la \textit{medición} de sistemas cuánticos. Para desentrañar todo el potencial de la física cuántica, uno debe discutir la dinámica, es decir, la evolución en el tiempo de los sistemas físicos debido a su interacción mutua.
+    
+    Es en el estudio de la dinámica donde aparecen objetos como la constante de Planck y la ecuación de Schrödinger, y donde uno puede empezar a hablar de niveles de energía y probabilidades de transición.
+\end{enumerate}
+
+\section{Descripción de Sistemas con Posición y Momento}
+
+Hemos visto que cualquier medición de polarización produce solo dos resultados posibles, por lo que fuimos llevados a definir dos estados ortogonales $|H\rangle$ y $|V\rangle$. Podríamos intentar seguir el mismo procedimiento para una medición de la posición (por simplicidad, consideramos aquí un problema unidimensional). 
+
+Una medición de posición puede en principio dar como resultado cualquier $x \in \mathbb{R}$: deberíamos, por lo tanto, asociar un estado $|x\rangle$ a cada uno de estos posibles resultados de medición. La esencia de la idea está aquí, pero este camino simple conduce a problemas matemáticos (como tratar de normalizar una suma infinita y continua). La salida consiste en pasar a un nivel matemático ligeramente más elevado.
+
+\subsection{Posición y Funciones de Onda}
+
+En la polarización, vimos que cada estado está asociado a un vector con dos componentes (un vector columna de $\mathbb{C}^2$). Por lo tanto, mantengamos que ''ser un vector'' es la característica esencial: ¡ahora solo tenemos que encontrar vectores con infinitas componentes continuas!
+
+Esto suena muy extraño al principio, ya que uno no sabría cómo escribir un arreglo con entradas continuas. Pero los vectores no se definen como arreglos. Matemáticamente los vectores se definen como elementos de un conjunto (un espacio vectorial) en el que se definen dos operaciones: la suma entre vectores y la multiplicación por un escalar. 
+
+\begin{nota}{Las funciones como vectores}
+    Si $f(x)$ y $g(x)$ son dos funciones, el objeto $h(x) = f(x) + g(x)$ también es una función; si $\alpha$ es un escalar complejo, el objeto $\alpha f(x)$ también es una función. Así, el espacio de funciones cumple con los axiomas de un espacio vectorial complejo.
+\end{nota}
+
+Sabemos ahora que el estado $|\psi\rangle$ de un sistema cuántico que posee la posición como grado de libertad puede escribirse como una función $\psi(x)$, donde $\psi(x)$ es un número complejo.
+
+El producto escalar de estos vectores funcionales se define mediante una integral:
+\begin{equation}
+    \langle\phi|\psi\rangle = \int_{-\infty}^{\infty} \phi^*(x)\psi(x)dx \label{eq:producto_punto_integral}
+\end{equation}
+
+Note que esto no es diferente al producto escalar usual de vectores discretos, si piensa en la variable $x$ como el índice continuo de la componente: simplemente estamos multiplicando componente por componente y tomando la suma continua (integral) de esos números.
+
+Junto con la estructura vectorial, queremos mantener la interpretación probabilística: el valor $|\langle\phi|\psi\rangle|^2$ debe seguir siendo la probabilidad de encontrar al sistema en el estado $|\phi\rangle$ dado que fue preparado en el estado $|\psi\rangle$. 
+
+Pero las integrales sobre funciones arbitrarias pueden divergir a infinito, mientras que las probabilidades deben ser menores o iguales a 1. Este requisito físico restringe enormemente el espacio matemático. Es necesario y suficiente que estas funciones sean de cuadrado integrable, satisfaciendo la condición de normalización:
+\begin{equation}
+    \int_{-\infty}^{\infty} |\psi(x)|^2 dx = 1
+\end{equation}
+Este conjunto específico de funciones define el espacio de Hilbert $\mathcal{L}^2(\mathbb{R})$.
+
+\begin{nota}{El problema de la posición exacta}
+    El estado de una ''partícula exactamente en la posición $x_0$'' debería estar descrito por una función que sea cero en todas partes excepto en $x_0$. La llamada delta de Dirac $\delta(x - x_0)$ sería la única candidata. Sin embargo, falla en cumplir el requisito de normalización ya que su integral al cuadrado diverge a infinito.
+\end{nota}
+
+\subsection{Añadiendo el momento; relaciones de incertidumbre}
+
+Por el momento, hemos descrito un sistema que tiene el grado de libertad ''posición''. Podríamos haber hecho la misma construcción para el ''momento'' y habríamos obtenido funciones $\tilde{\psi}(p)$. Ahora, para describir ambos grados de libertad, uno estaría tentado a escribir $\psi(x,p)$. 
+
+La posición y el momento no pueden tratarse por separado: solo juntos definen los grados de libertad de un sistema físico. Por lo tanto, un sistema con posición y momento se describe por un solo estado $|\psi\rangle$. La elección de usar la representación $\psi(x)$ o la representación $\tilde{\psi}(p)$ es similar a la elección de una base para representar un vector; pero $\psi(x)$ y $\tilde{\psi}(p)$ describen el mismo estado, es decir, contienen la misma información sobre las propiedades del sistema. Al igual que, para los vectores ordinarios en el espacio, dos bases se relacionan mediante una rotación, estas dos representaciones se relacionan mediante una transformación llamada la transformada de Fourier.
+
+Esta situación matemática se traduce en el hecho físico de que la posición y el momento son cantidades incompatibles. No existe ningún estado de una partícula tal que tanto su posición como su momento estén definidos de manera precisa. Más cuantitativamente, sea $\Delta x$ la dispersión de la función de onda en $x$ y $\Delta p$ la dispersión de la función de onda en $p$, entonces:
+\begin{equation}
+    \Delta x \Delta p \ge \frac{\hbar}{2}
+\end{equation}
+donde $\hbar = h / 2\pi$ y $h$ es la constante de Planck.
+
+\begin{nota}{Transformada de Fourier e Incertidumbre}
+    Las representaciones $\psi(x)$ y $\tilde{\psi}(p)$ contienen la misma información y se relacionan matemáticamente mediante la transformada de Fourier:
+    \begin{equation}
+        \tilde{\psi}(p) = \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \psi(x) e^{-ipx/\hbar} dx
+    \end{equation}
+    Por las propiedades de esta integral, construir un estado muy bien localizado en la posición ($\Delta x$ pequeña) exige superponer una gran cantidad de frecuencias, lo que produce una gran dispersión en el momento ($\Delta p$ grande). Así, la incertidumbre no es una limitación experimental, sino una consecuencia fundamental del formalismo ondulatorio.
+\end{nota}
+
+
+\section{Dinámica de los Sistemas Cuánticos}
+
+En nuestro texto, hemos dicho muy poco sobre la dinámica. Mencionamos que se asume que la dinámica es reversible para sistemas aislados, al igual que en la física clásica.
+
+\subsection{Ecuación de Schrödinger: descripción}
+
+Como es usual, la dinámica se describe mediante una ecuación diferencial. La ecuación de evolución de la física cuántica es la célebre ecuación de Schrödinger:
+\begin{equation}
+    i\hbar\frac{d}{dt}|\psi(t)\rangle = H|\psi(t)\rangle
+\end{equation}
+
+El objeto crucial en la ecuación es el operador de Hamilton $H$, a veces llamado el "Hamiltoniano". Antes de centrar nuestra atención en él, destaquemos que la ecuación es una ecuación diferencial de primer orden en el tiempo. En textos muy elementales, a veces se subraya esto como fundamentalmente diferente de la ecuación de Newton, que es de segundo orden en el tiempo. Pero no hay diferencia, y de hecho la ecuación de evolución del estado debe ser de primer orden en el tiempo. 
+
+Si esta afirmación parece fuerte, solo recuerde la definición de ''estado'': el objeto matemático que describe todas las propiedades físicas del sistema en un tiempo dado. En particular, el estado en el tiempo $t=0$ debe contener todas las condiciones iniciales significativas. De hecho, el estado clásico de una partícula en el tiempo $t$ está dado por $S(t) = [x(t),p(t)]$, y es un ejercicio estándar mostrar que la ecuación de Newton se traduce como una ecuación de primer orden para $S(t)$.
+
+Ahora, si $H$ fuera un número ordinario, la solución de tal ecuación sería bien conocida:
+\begin{equation}
+    |\psi(t)\rangle = e^{-iHt/\hbar}|\psi(0)\rangle
+    \label{eq:sol_schrodinger}
+\end{equation}
+donde usamos $1/i = -i$. Pero $H$ no es un número. Para sistemas de dimensión finita, es decir, cuando $|\psi\rangle$ es un vector de $d$ componentes, $H$ sería una matriz de $d \times d$. Para el caso de posición y momento, es una versión generalizada de una matriz, llamada un operador.
+
+El operador de Hamilton no es típico de la física cuántica: la dinámica cuántica se construyó sobre el formalismo de la mecánica clásica desarrollada por Lagrange y Hamilton durante el siglo XIX. Para una partícula con posición y momento sometida a una fuerza conservativa, el operador de Hamilton es solo la suma de las energías cinética y potencial:
+\begin{equation}
+    H = \frac{p^2}{2m} + V(x)
+\end{equation}
+
+La misma forma se mantiene en la física cuántica; sin embargo, los objetos $p$ y $x$ ya no son números, sino operadores (matrices generalizadas) en sí mismos. Si uno elige trabajar en la representación de estados $\psi(x)$, por ejemplo, $x$ en sí mismo se convierte en un número, pero $p$ se convierte en $-i\hbar\frac{d}{dx}$ (la derivada es obviamente un operador, es decir, una operación que puede actuar sobre una función), así:
+\begin{equation}
+    p^2 = -\hbar^2\frac{d^2}{dx^2}
+\end{equation}
+
+Un comentario interesante: para muchos sistemas, el operador de Hamilton tiene la misma forma que la energía, como en el ejemplo anterior; por lo tanto, a veces se dice vagamente que el operador de Hamilton es la energía. Pero incluso cuando los dos objetos coinciden formalmente, su significado es muy diferente: la energía es una propiedad del sistema, mientras que el operador de Hamilton gobierna la evolución. Además, hay casos en los que el operador de Hamilton y la energía no coinciden.
+
+\subsection{Ecuación de Schrödinger: solución}
+
+Nos centraremos en operadores de Hamilton que no dependen del tiempo; si $H$ depende del tiempo, como es el caso en algunos problemas significativos (por ejemplo, un átomo excitado por un láser), lo que discutimos aquí no se aplica directamente.
+
+Las ideas principales son más fáciles de establecer teniendo en cuenta el caso de dimensión finita, donde $H$ es una matriz. Para resolver la ecuación diferencial, uno da un paso que aparentemente no tiene nada que ver con ella: diagonalizar $H$, es decir, encontrar sus eigenvalores y los correspondientes eigenvectores. Debido a algunas propiedades que $H$ debe satisfacer, los eigenvalores son números reales y los eigenvectores forman una base.
+
+\begin{nota}{El teorema espectral}
+    Resolver $H|\phi_k\rangle = E_k|\phi_k\rangle$ es un problema de valores propios que busca los estados estacionarios del sistema. Como $H$ es un operador Hermitiano ($H = H^\dagger$), el teorema espectral garantiza que sus eigenvalores $E_k$ son puramente reales y que sus eigenvectores $|\phi_k\rangle$ forman una base ortonormal completa del espacio de Hilbert.
+\end{nota}
+
+¿Por qué ayuda esto? Suponga que $|\phi_k\rangle$ es un eigenvector de $H$ para el eigenvalor $E_k$: formalmente, esto significa que $H|\phi_k\rangle = E_k|\phi_k\rangle$. Suponga que el estado inicial del sistema es precisamente $|\psi(0)\rangle = |\phi_k\rangle$. Entonces, podemos reemplazar el operador $H$ con el número $E_k$ en la ecuación de Schrödinger e inmediatamente tenemos la solución como en la Ecuación (\ref{eq:sol_schrodinger}):
+\begin{equation}
+    |\psi(t)\rangle = e^{-iE_kt/\hbar}|\phi_k\rangle
+\end{equation}
+
+Pero dijimos que los eigenvectores forman una base, por lo tanto, cualquier condición inicial puede escribirse como
+\begin{equation}
+    |\psi(0)\rangle = \sum_{k=1}^{d} c_k(0)|\phi_k\rangle
+\end{equation}
+para algunas componentes $c_k(0) = \langle\phi_k|\psi(0)\rangle$. Por la linealidad de la ecuación de Schrödinger, inmediatamente tenemos la evolución del estado más general:
+\begin{equation}
+    |\psi(t)\rangle = \sum_{k=1}^{d} c_k(t)|\phi_k\rangle \quad \text{con} \quad c_k(t) = c_k(0)e^{-iE_kt/\hbar}
+\end{equation}
+Este procedimiento se generaliza al caso de dimensión infinita.
+
+Ahora, esto puede sonar sospechosamente simple: estamos afirmando que tenemos la solución general de la ecuación de Schrödinger, mientras que en todos los libros de texto se enfatiza que esta ecuación es muy difícil, si no a veces imposible, de resolver. Pero no hay contradicción entre las dos afirmaciones: hemos asumido que conocemos los eigenvalores y eigenvectores de $H$, es decir, que hemos resuelto
+\begin{equation}
+    H|\phi\rangle = E|\phi\rangle
+\end{equation}
+
+Esta es la parte difícil, para la cual de hecho no hay una receta general en el caso de dimensión infinita. Si logra resolver este problema de álgebra lineal, la solución de la ecuación diferencial viene de hecho gratis según el esquema esbozado aquí. Esta es la razón por la que ''diagonalizar Hamiltonianos'' es el ejercicio más típico (y temido) en la teoría cuántica.

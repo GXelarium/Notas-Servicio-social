@@ -1,0 +1,153 @@
+\documentclass[11pt, letterpaper, oneside]{book}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{3d, arrows.meta, calc, babel, matrix}
+
+% --- CONFIGURACIÓN DE COLORES Y CAJAS ---
+\definecolor{primary}{HTML}{2C3E50}
+\definecolor{secondary}{HTML}{3498DB}
+\definecolor{accent}{HTML}{E74C3C}
+\definecolor{background}{HTML}{ECF0F1}
+
+\tcbset{
+    colback=background!95!white,
+    colframe=secondary,
+    fonttitle=\bfseries,
+    coltitle=white,
+    colbacktitle=secondary,
+    arc=3mm,
+    boxrule=1pt,
+    titlerule=0pt,
+}
+
+% --- ENTORNOS PERSONALIZADOS ---
+\newtcolorbox{definicion}[1]{
+    title=Definición: #1, 
+    enhanced, 
+    attach boxed title to top left={xshift=5mm, yshift=-2mm},
+    fontupper=\itshape
+}
+\newtcolorbox{teorema}[1]{
+    title=Teorema: #1, 
+    colframe=accent, 
+    colbacktitle=accent
+}
+\newtcolorbox{ejercicio}[1]{
+    title=Ejercicio #1, 
+    colframe=DarkGreen, 
+    colbacktitle=DarkGreen
+}
+\newtcolorbox{solucion}[1]{
+    title=Solución #1, 
+    colframe=DarkGreen, 
+    colbacktitle=DarkGreen
+}
+\newtcolorbox{ejemplo}[1]{
+    title=Ejemplo: #1,
+    colframe=DarkGoldenrod, 
+    colbacktitle=DarkGoldenrod
+}
+\newtcolorbox{nota}[1]{
+    title={Nota: #1}, 
+    colframe=DarkOrchid,
+    colbacktitle=DarkOrchid,
+    enhanced,
+    fontupper=\small 
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \pagecolor{primary} % Fondo azul oscuro usando tu color primary
+    \color{white} % Texto general en blanco
+    
+    % Gráfico cuántico de fondo (Esfera de Bloch estilizada)
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[opacity=0.15] at (current page.center) {
+            \begin{tikzpicture}[scale=4]
+                % Esfera exterior
+                \draw[white, thick] (0,0) circle (2);
+                % Ejes / ecuador
+                \draw[white, dashed, thick] (0,0) ellipse (2 and 0.5);
+                \draw[white, dashed, thick] (0,0) ellipse (0.5 and 2);
+                % Vector de estado cuántico
+                \draw[->, accent, line width=3pt] (0,0) -- (1.2, 1.5) node[above right, font=\Huge] {$|\psi\rangle$};
+                \filldraw[secondary] (1.2, 1.5) circle (4pt);
+            \end{tikzpicture}
+        };
+        
+        % Detalles decorativos en las esquinas
+        \draw[secondary, line width=2pt] ($(current page.north west) + (2cm,-2cm)$) -- ($(current page.north west) + (5cm,-2cm)$);
+        \draw[secondary, line width=2pt] ($(current page.north west) + (2cm,-2cm)$) -- ($(current page.north west) + (2cm,-5cm)$);
+        
+        \draw[accent, line width=2pt] ($(current page.south east) + (-2cm,2cm)$) -- ($(current page.south east) + (-5cm,2cm)$);
+        \draw[accent, line width=2pt] ($(current page.south east) + (-2cm,2cm)$) -- ($(current page.south east) + (-2cm,5cm)$);
+    \end{tikzpicture}
+    
+    \centering
+    \vspace*{1.5cm}
+    
+    {\scshape\Huge Universidad Nacional Autónoma de México \par}
+    \vspace{0.7cm}
+    {\scshape\Large Instituto de Ciencias Nucleares \par}
+    \vspace{0.5cm}
+    
+    \vspace{3.5cm}
+    
+    \begin{tcolorbox}[
+        colback=white!5!primary, 
+        colframe=secondary, 
+        arc=3mm, 
+        boxrule=1.5pt, 
+        width=0.9\textwidth, 
+        halign=center,
+        boxsep=10pt
+    ]
+        {\Huge \bfseries Notas de Introducción a la Mecánica Cuántica \par}
+        \vspace{0.6cm}
+        {\Large \itshape \textcolor{secondary}{Basadas en el libro ``Six Quantum Pieces''} \par}
+    \end{tcolorbox}
+    
+    \vspace{2.5cm}
+    
+    {\Large \textbf{Elaborado por:}} \\
+    {\Large Andrés Alejandro López Medina \par}
+    \vspace{0.3cm}
+    {\Large \textbf{Bajo el asesoramiento de:}} \\
+    {\Large Dr. Jorge Gustavo Hirsch Ganievich \par}
+
+    
+    \vfill
+    {\large \today \par}
+\end{titlepage}
+
+\nopagecolor
+
+
+\frontmatter 
+\tableofcontents 
+
+\mainmatter 
+
+% --- INCLUSIÓN DE CAPÍTULOS ---
+\include{cap1_polarizacion}
+\include{cap2_criptografia}
+\include{cap3_clonacion}
+\include{cap4_teleportacion}
+\include{cap5_correlación}
+\include{cap6_argumentoghz}
+\include{cap7_medicion}
+\include{cap8_spin}
+\include{cap9_shrö}
+
+\end{document}

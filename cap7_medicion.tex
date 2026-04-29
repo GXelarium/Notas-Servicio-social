@@ -1,0 +1,600 @@
+\chapter{Medición y Decoherencia}
+
+En la física clásica, las mediciones siempre han jugado un papel pasivo. Asumimos que todo lo que nos rodea tiene propiedades bien definidas, independientemente de si están siendo observadas o medidas.
+
+En la física cuántica, ¿podemos decir lo mismo sobre la medición? ¿Acaso todo tiene ya un estado predefinido antes de que lo midamos? Si medimos la polarización de un fotón y resulta ser horizontal, ¿podemos decir que ya era horizontal antes de medirlo? Sabemos que esto es problemático debido a la violación de la desigualdad de Bell.
+
+
+\section{Medición y Entrelazamiento}
+
+Muy a menudo, en las mediciones reales, no medimos la propiedad deseada directamente. En su lugar, la acoplamos a un \textit{puntero} (o aguja), que es otra propiedad que realmente será medida. Por ejemplo, cuando usamos un amperímetro analógico para medir la corriente, lo que medimos es la desviación de una aguja (el puntero) cuando la corriente pasa por el circuito, y no la corriente en sí misma. En la física cuántica ocurre lo mismo, pero el acoplamiento de dos sistemas cuánticos conduce al entrelazamiento.
+
+Primero consideramos el uso de un divisor de haz polarizador para medir la polarización de un fotón. Este divisor de haz permite que los fotones con una polarización horizontal $|H\rangle$ se transmitan, correspondiendo a la trayectoria $x$, mientras que los fotones con una polarización vertical $|V\rangle$ son reflejados, correspondiendo a la trayectoria $y$. Por lo tanto, podemos deducir la polarización del fotón midiendo la trayectoria que toma.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[>=stealth, thick]
+        % Ejes de coordenadas (X, y)
+        \draw[->] (-3.5, -0.5) -- (-2, -0.5) node[right] {\Large X};
+        \draw[->] (-3.5, -0.5) -- (-3.5, -2) node[right] {\Large y};
+        
+        % Fotón incidente
+        \draw[->] (-3.5, 1) -- (-1, 1);
+        
+        % Cubo divisor de haz (PBS)
+        \draw (-1, 0.2) rectangle (0.6, 1.8);
+        \draw (-1, 1.8) -- (0.6, 0.2); % Línea diagonal
+        
+        % Trayectoria transmitida (H)
+        \draw[->] (0.6, 1) -- (2.5, 1);
+        \node at (1.8, 1.4) {\Huge H};
+        % Detector H (semicírculo)
+        \draw[fill=gray!50] (2.5, 1.6) arc (90:-90:0.6) -- cycle;
+        
+        % Trayectoria reflejada (V)
+        \draw[->] (-0.2, 0.2) -- (-0.2, -1.5);
+        \node at (0.4, -0.8) {\Huge V};
+        % Detector V (semicírculo)
+        \draw[fill=gray!50] (-0.8, -1.5) arc (180:360:0.6) -- cycle;
+    \end{tikzpicture}
+    \caption{Cómo se mide la polarización de un fotón.}
+    \label{fig:medicion_polarizacion}
+\end{figure}
+
+Matemáticamente, este proceso se puede escribir como:
+\begin{equation}
+    (\cos\theta|H\rangle + \sin\theta|V\rangle)|x\rangle \longrightarrow \cos\theta|H\rangle|x\rangle + \sin\theta|V\rangle|y\rangle \label{eq:premedicion}
+\end{equation}
+
+Aquí vemos que el divisor de haz entrelaza la polarización del fotón (el sistema) con su trayectoria (el puntero). A partir de esto, es posible predecir las probabilidades de medir cada polarización en cada una de las trayectorias.
+
+\begin{ejercicio}{7.1}
+    Complete la siguiente tabla de probabilidades para los posibles resultados de medición sobre el estado final de la Ecuación (\ref{eq:premedicion}):
+    
+    \begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|l|c|}
+        \hline
+        \textbf{Resultado de la medición} & \textbf{Probabilidad} \\
+        \hline
+        Polarización $|H\rangle$ en la trayectoria $|x\rangle$ & \\
+        \hline
+        Polarización $|V\rangle$ en la trayectoria $|x\rangle$ & \\
+        \hline
+        Polarización $|H\rangle$ en la trayectoria $|y\rangle$ & \\
+        \hline
+        Polarización $|V\rangle$ en la trayectoria $|y\rangle$ & \\
+        \hline
+    \end{tabular}
+    \end{center}
+\end{ejercicio}
+
+\begin{solucion}{7.1}
+    Para calcular la probabilidad de cada resultado, proyectamos el estado final del sistema $|\Psi_{out}\rangle = \cos\theta|H\rangle|x\rangle + \sin\theta|V\rangle|y\rangle$ sobre los estados de medición deseados y elevamos la amplitud de probabilidad al cuadrado.
+    
+    Recordemos que los estados de trayectoria ($|x\rangle, |y\rangle$) y de polarización ($|H\rangle, |V\rangle$) forman bases ortonormales de sus respectivos espacios.
+    
+    \textbf{1. Polarización $|H\rangle$ en la trayectoria $|x\rangle$:}
+    El estado a proyectar es $\langle H, x|$.
+    \begin{align*}
+        \mathcal{A}_{H,x} &= \langle H, x | (\cos\theta|H,x\rangle + \sin\theta|V,y\rangle) \\
+        &= \cos\theta\langle H,x|H,x\rangle + \sin\theta\langle H,x|V,y\rangle \\
+        &= \cos\theta(1) + \sin\theta(0) = \cos\theta
+    \end{align*}
+    La probabilidad es $P(H,x) = |\cos\theta|^2 = \mathbf{\cos^2\theta}$.
+
+    \textbf{2. Polarización $|V\rangle$ en la trayectoria $|x\rangle$:}
+    El estado a proyectar es $\langle V, x|$.
+    \begin{align*}
+        \mathcal{A}_{V,x} &= \langle V, x | (\cos\theta|H,x\rangle + \sin\theta|V,y\rangle) \\
+        &= \cos\theta\langle V,x|H,x\rangle + \sin\theta\langle V,x|V,y\rangle \\
+        &= 0 + 0 = 0
+    \end{align*}
+    La probabilidad es $P(V,x) = |0|^2 = \mathbf{0}$.
+
+\end{solucion}
+
+\begin{solucion}{7.1}
+    \textbf{3. Polarización $|H\rangle$ en la trayectoria $|y\rangle$:}
+    El estado a proyectar es $\langle H, y|$.
+    \begin{align*}
+        \mathcal{A}_{H,y} &= \langle H, y | (\cos\theta|H,x\rangle + \sin\theta|V,y\rangle) \\
+        &= \cos\theta\langle H,y|H,x\rangle + \sin\theta\langle H,y|V,y\rangle \\
+        &= 0 + 0 = 0
+    \end{align*}
+    La probabildiad es $P(H,y) = |0|^2 = \mathbf{0}$.
+
+    \textbf{4. Polarización $|V\rangle$ en la trayectoria $|y\rangle$:}
+    El estado a proyectar es $\langle V, y|$.
+    \begin{align*}
+        \mathcal{A}_{V,y} &= \langle V, y | (\cos\theta|H,x\rangle + \sin\theta|V,y\rangle) \\
+        &= \cos\theta\langle V,y|H,x\rangle + \sin\theta\langle V,y|V,y\rangle \\
+        &= 0 + \sin\theta(1) = \sin\theta
+    \end{align*}
+    La probabilidad es $P(V,y) = |\sin\theta|^2 = \mathbf{\sin^2\theta}$.
+
+\end{solucion}
+
+Es importante notar que la transformación (\ref{eq:premedicion}) es reversible: en esta etapa, aún no se ha llevado a cabo ninguna medición. Por esta razón, este paso a veces se denomina \textbf{pre-medición}: un acoplamiento entre el sistema y el puntero tal que:
+\begin{align*}
+    |H\rangle|x\rangle &\longrightarrow |H\rangle|x\rangle \\
+    |V\rangle|x\rangle &\longrightarrow |V\rangle|y\rangle
+\end{align*}
+
+Dado que $|H\rangle$ y $|V\rangle$ son ortogonales, también queremos que las trayectorias $|x\rangle$ y $|y\rangle$ sean ortogonales, porque queremos que sean perfectamente distinguibles. Esto nos permitiría deducir si el fotón era $|H\rangle$ o $|V\rangle$ observando la trayectoria $|x\rangle$ o $|y\rangle$ con absoluta certeza. 
+
+Nótese que en esta configuración, los estados a medir ($|H\rangle$ y $|V\rangle$) tienen que ser ortogonales. Dos estados no ortogonales (y, por lo tanto, no distinguibles perfectamente) no pueden acoplarse a dos estados ortogonales del puntero.
+
+\begin{ejercicio}{7.2}
+    Suponga que la siguiente pre-medición es posible:
+    \begin{align*}
+        |H\rangle|x\rangle &\longrightarrow |H\rangle|x\rangle \\
+        |+\rangle|x\rangle &\longrightarrow |+\rangle|y\rangle
+    \end{align*}
+    donde $|+\rangle = \frac{1}{\sqrt{2}}(|H\rangle + |V\rangle)$. En este caso, al medir el puntero (la trayectoria), seríamos capaces de distinguir perfectamente $|H\rangle$ de $|+\rangle$, a pesar de que estos dos estados no son ortogonales.
+    
+    A partir de lo que hemos discutido hasta ahora, convénzase de que tal transformación no puede ser posible. Demuestre esto matemáticamente probando que esta transformación no es unitaria y, por lo tanto, está prohibida.
+    
+    \textit{Pista:} Calcule el producto escalar del estado en la primera línea con el estado en la segunda línea, tanto antes como después de la transformación. Si son diferentes, entonces la transformación no es unitaria.
+\end{ejercicio}
+
+\begin{solucion}{7.2}
+    Una propiedad fundamental de las transformaciones unitarias $U$ en mecánica cuántica es que deben preservar el producto escalar entre dos estados cualesquiera. Es decir, para dos estados $|\psi_1\rangle$ y $|\psi_2\rangle$, se debe cumplir que $\langle\psi_1|\psi_2\rangle_{antes} = \langle\psi_1|\psi_2\rangle_{despues}$.
+
+    \textbf{Paso 1: Producto escalar antes de la transformación.} \\
+    Sean nuestros estados iniciales:
+    \[ |\psi_1\rangle_{in} = |H\rangle|x\rangle \quad \text{y} \quad |\psi_2\rangle_{in} = |+\rangle|x\rangle = \frac{1}{\sqrt{2}}(|H\rangle|x\rangle + |V\rangle|x\rangle) \]
+    Calculamos su producto escalar:
+    \begin{align*}
+        _{in}\langle\psi_1|\psi_2\rangle_{in} &= \langle H,x | \left[ \frac{1}{\sqrt{2}}(|H,x\rangle + |V,x\rangle) \right] \\
+        &= \frac{1}{\sqrt{2}} \langle H,x|H,x\rangle + \frac{1}{\sqrt{2}} \langle H,x|V,x\rangle \\
+        &= \frac{1}{\sqrt{2}}(1) + 0 = \mathbf{\frac{1}{\sqrt{2}}}
+    \end{align*}
+
+    \textbf{Paso 2: Producto escalar después de la transformación.} \\
+    Según la regla propuesta, los estados finales serían:
+    \[ |\psi_1\rangle_{out} = |H\rangle|x\rangle \quad \text{y} \quad |\psi_2\rangle_{out} = |+\rangle|y\rangle = \frac{1}{\sqrt{2}}(|H\rangle|y\rangle + |V\rangle|y\rangle) \]
+    Calculamos su producto escalar:
+    \begin{align*}
+        _{out}\langle\psi_1|\psi_2\rangle_{out} &= \langle H,x | \left[ \frac{1}{\sqrt{2}}(|H,y\rangle + |V,y\rangle) \right] \\
+        &= \frac{1}{\sqrt{2}} \langle H,x|H,y\rangle + \frac{1}{\sqrt{2}} \langle H,x|V,y\rangle
+    \end{align*}
+    Dado que las trayectorias $|x\rangle$ y $|y\rangle$ son ortogonales ($\langle x|y\rangle = 0$), ambos términos se anulan:
+    \[ _{out}\langle\psi_1|\psi_2\rangle_{out} = 0 + 0 = \mathbf{0} \]
+\end{solucion}
+
+\section{Decoherencia}
+
+En la sección anterior, hemos discutido la pre-medición usando un divisor de haz polarizador. En realidad, la pre-medición siempre está ocurriendo a nuestro alrededor, ¡a través del entorno! Este proceso se llama decoherencia.
+
+Un grado de libertad nunca está desacoplado de todo lo demás: incluso si podemos preparar un estado puro, con el tiempo interactuará con el entorno. En otras palabras, parte de la información contenida inicialmente en el sistema se difundirá en el entorno. También podemos decir que el entorno adquiere información sobre el sistema.
+
+Usando el formalismo de la pre-medición, identificamos al entorno como el puntero. Consideramos la siguiente evolución en el tiempo:
+\begin{align}
+    |H\rangle|E\rangle &\longrightarrow |H\rangle|E_H(t)\rangle \\
+    |V\rangle|E\rangle &\longrightarrow |V\rangle|E_V(t)\rangle
+\end{align}
+
+donde $|E_H(t)\rangle$ y $|E_V(t)\rangle$ son dos estados del entorno, que en general no son ortogonales. Expresamos estos dos estados usando una base ortonormal $\{|E_1\rangle, |E_2\rangle\}$, reescribiéndolos como:
+\begin{align}
+    |E_H(t)\rangle &= \sqrt{\lambda(t)}|E_1\rangle + \sqrt{1-\lambda(t)}|E_2\rangle \\
+    |E_V(t)\rangle &= \sqrt{\lambda(t)}|E_2\rangle + \sqrt{1-\lambda(t)}|E_1\rangle
+\end{align}
+
+Para simplificar la notación, no escribiremos explícitamente la dependencia del tiempo $t$ de $|E_H\rangle$, $|E_V\rangle$ y $\lambda$.
+
+Ahora, te preguntarás, ¿qué significa el parámetro $\lambda$? ¿Cómo cambian $|E_H\rangle$ y $|E_V\rangle$ con el tiempo? Estas son las preguntas que vamos a estudiar. Es conveniente denotar el producto escalar entre los estados del entorno como $\chi = \langle E_H|E_V\rangle$; esta cantidad juega un papel importante en lo que sigue.
+
+\begin{ejercicio}{7.3}
+    Encuentre una expresión para $\chi$ en función de $\lambda$.
+\end{ejercicio}
+
+\begin{solucion}{7.3}
+    Por definición, $\chi$ es el producto escalar $\langle E_H|E_V\rangle$. Para calcularlo, proyectamos el \textit{bra} $\langle E_H|$ sobre el \textit{ket} $|E_V\rangle$. 
+    
+    Primero, construimos el \textit{bra} a partir de la definición de $|E_H\rangle$:
+    \begin{equation*}
+        \langle E_H| = \sqrt{\lambda}\langle E_1| + \sqrt{1-\lambda}\langle E_2|
+    \end{equation*}
+    
+    Ahora, realizamos el producto interno con $|E_V\rangle = \sqrt{\lambda}|E_2\rangle + \sqrt{1-\lambda}|E_1\rangle$:
+    \begin{align*}
+        \chi &= \langle E_H|E_V\rangle \\
+             &= \left( \sqrt{\lambda}\langle E_1| + \sqrt{1-\lambda}\langle E_2| \right) \left( \sqrt{\lambda}|E_2\rangle + \sqrt{1-\lambda}|E_1\rangle \right)
+    \end{align*}
+    
+    Dado que $|E_1\rangle$ y $|E_2\rangle$ forman una base ortonormal ($\langle E_1|E_2\rangle = 0$ y $\langle E_1|E_1\rangle = \langle E_2|E_2\rangle = 1$), al expandir el producto solo sobreviven los términos cruzados donde los subíndices coinciden:
+    \begin{align*}
+        \chi &= (\sqrt{\lambda})(\sqrt{1-\lambda})\langle E_1|E_1\rangle + (\sqrt{1-\lambda})(\sqrt{\lambda})\langle E_2|E_2\rangle \\
+             &= \sqrt{\lambda(1-\lambda)} + \sqrt{\lambda(1-\lambda)} \\
+             &= 2\sqrt{\lambda(1-\lambda)}
+    \end{align*}
+\end{solucion}
+
+Sabemos que inicialmente, en $t=0$, el entorno está en el estado original $|E\rangle$. Por lo tanto, podemos escribir que $|E_H\rangle = |E_V\rangle = |E\rangle$ en $t=0$.
+
+\begin{ejercicio}{7.4}
+    Encuentre $\lambda$ y, por lo tanto, $\chi$ en $t=0$, y exprese $|E\rangle$ en la base $\{|E_1\rangle, |E_2\rangle\}$.
+\end{ejercicio}
+
+\begin{solucion}{7.4}
+    En el tiempo inicial $t=0$, sabemos que $|E_H\rangle = |E_V\rangle$. Por lo tanto, sus expresiones en la base ortonormal deben ser idénticas:
+    \begin{equation*}
+        \sqrt{\lambda}|E_1\rangle + \sqrt{1-\lambda}|E_2\rangle = \sqrt{\lambda}|E_2\rangle + \sqrt{1-\lambda}|E_1\rangle
+    \end{equation*}
+    
+    Para que esto sea cierto, los coeficientes que acompañan a cada vector base deben ser iguales:
+    \begin{equation*}
+        \sqrt{\lambda} = \sqrt{1-\lambda}
+    \end{equation*}
+    
+    Elevando al cuadrado ambos lados obtenemos:
+    \begin{align*}
+        \lambda &= 1 - \lambda \\
+        2\lambda &= 1 \\
+        \lambda &= \frac{1}{2}
+    \end{align*}
+    
+    Usando este valor de $\lambda(t=0) = 1/2$, calculamos $\chi$:
+    \begin{equation*}
+        \chi = 2\sqrt{\frac{1}{2}\left(1-\frac{1}{2}\right)} = 2\sqrt{\frac{1}{4}} = 2\left(\frac{1}{2}\right) = 1
+    \end{equation*}
+    
+    Finalmente, sustituyendo $\lambda = 1/2$ en la definición de cualquiera de los dos estados, obtenemos:
+    \begin{equation*}
+        |E\rangle = \sqrt{\frac{1}{2}}|E_1\rangle + \sqrt{1-\frac{1}{2}}|E_2\rangle = \frac{1}{\sqrt{2}}(|E_1\rangle + |E_2\rangle)
+    \end{equation*}
+    Nótese que el entorno tiene la misma probabilidad de estar en cualquiera de los dos estados ortogonales $|E_1\rangle$ y $|E_2\rangle$.
+\end{solucion}
+
+A medida que avanza el tiempo, los estados del entorno, $|E_H\rangle$ y $|E_V\rangle$, evolucionarán desde estar en el mismo estado hasta volverse cada vez más diferentes a medida que interactúan más con el sistema. Por lo tanto, intuitivamente, sabemos que después de un tiempo muy largo, $|E_H\rangle$ y $|E_V\rangle$ se volverán ortogonales.
+
+\begin{ejercicio}{7.5}
+    Encuentre $\lambda$ y $\chi$ para este caso.
+\end{ejercicio}
+
+\begin{solucion}{7.5}
+    Si después de un tiempo muy largo los estados $|E_H\rangle$ y $|E_V\rangle$ se vuelven ortogonales, esto significa por definición que su producto escalar debe ser nulo. Por lo tanto:
+    \begin{equation*}
+        \chi = \langle E_H|E_V\rangle = 0
+    \end{equation*}
+    
+    Utilizando la expresión que derivamos en el Ejercicio 7.3, igualamos $\chi$ a cero para encontrar $\lambda$:
+    \begin{equation*}
+        2\sqrt{\lambda(1-\lambda)} = 0
+    \end{equation*}
+    
+    Para que esta igualdad se cumpla, el término dentro de la raíz cuadrada debe ser cero:
+    \begin{equation*}
+        \lambda(1-\lambda) = 0
+    \end{equation*}
+    
+    Esto nos da dos posibles soluciones matemáticas ($\lambda = 0$ o $\lambda = 1$). Por convención en el modelo, este límite de ortogonalidad corresponde a $\lambda = 1$.
+\end{solucion}
+
+Ahora definimos una función de $\chi$ con respecto al tiempo, $\chi(t) = e^{-t/\tau}$, donde $\tau$ se llama el ''tiempo de decoherencia''. Intuitivamente, si la interacción con el entorno es fuerte, $\chi$ debería disminuir rápidamente con el tiempo, lo que significa que $\tau$ debería ser corto.
+
+\begin{ejercicio}{7.6}
+    Grafique esta función. Verifique que los valores de $\chi$ en $t=0$ y cuando $t \rightarrow \infty$ correspondan a los obtenidos en los dos ejercicios anteriores.
+\end{ejercicio}
+
+\begin{solucion}{7.6}
+    A continuación se muestra la gráfica de decaimiento exponencial para la función de decoherencia $\chi(t) = e^{-t/\tau}$:
+    
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[>=stealth, thick, scale=1.2]
+            % Ejes
+            \draw[->] (-0.2, 0) -- (6, 0) node[below] {$t$};
+            \draw[->] (0, -0.2) -- (0, 3.5) node[left] {$\chi$};
+            
+            % Marcas en los ejes
+            \draw (-0.1, 3) -- (0.1, 3) node[left=4pt] {$1$};
+            \node[below left] at (0,0) {$0$};
+            
+            % Curva exponencial e^{-x}
+            \draw[domain=0:5.5, smooth, variable=\x, very thick] plot ({\x}, {3*exp(-1.2*\x)});
+        \end{tikzpicture}
+        \caption{Gráfica de $\chi$ con respecto al tiempo $t$.}
+        \label{fig:grafica_chi}
+    \end{figure}
+
+    A partir de la gráfica y de la función matemática, podemos verificar los límites:
+    \begin{itemize}
+        \item En el tiempo inicial $t=0$, evaluamos $\chi(0) = e^{-0/\tau} = e^0 = 1$. Esto concuerda con el resultado del Ejercicio 7.4.
+        \item En el límite cuando $t \rightarrow \infty$, evaluamos $\chi(\infty) = \lim_{t \to \infty} e^{-t/\tau} = 0$. Esto concuerda con el resultado del Ejercicio 7.5, indicando que los estados del entorno se vuelven completamente ortogonales después de un tiempo muy largo.
+    \end{itemize}
+\end{solucion}
+
+Ahora tenemos una idea de cómo varía el entorno a medida que interactúa con el sistema. También hemos visto que $\chi$ está relacionada con el grado de interacción del sistema con el entorno. A continuación, investigaremos cómo la decoherencia afecta los resultados de las mediciones realizadas sobre el sistema. 
+
+Suponga que el estado inicial del sistema conjunto es $|\psi\rangle|E\rangle = (\cos\theta|H\rangle + \sin\theta|V\rangle)|E\rangle$. A través de la interacción con el entorno, en el tiempo $t$, este estado ha evolucionado a:
+\begin{align}
+    |\Psi\rangle_{out} &= (\sqrt{\lambda}\cos\theta|H\rangle + \sqrt{1-\lambda}\sin\theta|V\rangle)|E_1\rangle \nonumber \\
+    &\quad + (\sqrt{1-\lambda}\cos\theta|H\rangle + \sqrt{\lambda}\sin\theta|V\rangle)|E_2\rangle \nonumber \\
+    &\equiv |\psi_1\rangle|E_1\rangle + |\psi_2\rangle|E_2\rangle \label{eq:estado_evolucionado}
+\end{align}
+
+\begin{ejercicio}{7.7}
+    Verifique la Ecuación (\ref{eq:estado_evolucionado}).
+\end{ejercicio}
+
+\begin{solucion}{7.7}
+    Partimos del estado inicial conjunto del sistema y el entorno:
+    \begin{equation*}
+        |\Psi\rangle_{in} = (\cos\theta|H\rangle + \sin\theta|V\rangle)|E\rangle
+    \end{equation*}
+    
+    Aplicamos la evolución temporal dictada por la pre-medición, donde el componente $|H\rangle|E\rangle \longrightarrow |H\rangle|E_H\rangle$ y el componente $|V\rangle|E\rangle \longrightarrow |V\rangle|E_V\rangle$:
+    \begin{equation*}
+        |\Psi\rangle_{out} = \cos\theta|H\rangle|E_H\rangle + \sin\theta|V\rangle|E_V\rangle
+    \end{equation*}
+    
+    Ahora, sustituimos los estados del entorno $|E_H\rangle$ y $|E_V\rangle$ por sus definiciones en la base ortonormal $\{|E_1\rangle, |E_2\rangle\}$:
+    \begin{align*}
+        |\Psi\rangle_{out} &= \cos\theta|H\rangle \left( \sqrt{\lambda}|E_1\rangle + \sqrt{1-\lambda}|E_2\rangle \right) \\
+        &\quad + \sin\theta|V\rangle \left( \sqrt{\lambda}|E_2\rangle + \sqrt{1-\lambda}|E_1\rangle \right)
+    \end{align*}
+    
+    Distribuimos los términos multiplicando cada estado del sistema por los estados del entorno:
+    \begin{align*}
+        |\Psi\rangle_{out} &= \sqrt{\lambda}\cos\theta|H\rangle|E_1\rangle + \sqrt{1-\lambda}\cos\theta|H\rangle|E_2\rangle \\
+        &\quad + \sqrt{\lambda}\sin\theta|V\rangle|E_2\rangle + \sqrt{1-\lambda}\sin\theta|V\rangle|E_1\rangle
+    \end{align*}
+    
+    Para llegar a la forma deseada, factorizamos y agrupamos los términos que acompañan a cada estado base del entorno ($|E_1\rangle$ y $|E_2\rangle$):
+    \begin{align*}
+        |\Psi\rangle_{out} &= \left( \sqrt{\lambda}\cos\theta|H\rangle + \sqrt{1-\lambda}\sin\theta|V\rangle \right)|E_1\rangle \\
+        &\quad + \left( \sqrt{1-\lambda}\cos\theta|H\rangle + \sqrt{\lambda}\sin\theta|V\rangle \right)|E_2\rangle
+    \end{align*}
+    
+    Si definimos los componentes resultantes como:
+    \begin{align*}
+        |\psi_1\rangle &= \sqrt{\lambda}\cos\theta|H\rangle + \sqrt{1-\lambda}\sin\theta|V\rangle \\
+        |\psi_2\rangle &= \sqrt{1-\lambda}\cos\theta|H\rangle + \sqrt{\lambda}\sin\theta|V\rangle
+    \end{align*}
+    
+    Podemos escribir el estado final de forma compacta como $|\Psi\rangle_{out} = |\psi_1\rangle|E_1\rangle + |\psi_2\rangle|E_2\rangle$, lo que verifica completamente la Ecuación (\ref{eq:estado_evolucionado}).
+\end{solucion}
+
+Suponga que en el tiempo $t$, elegimos medir la polarización usando la base $|+\alpha\rangle = \cos\alpha|H\rangle + \sin\alpha|V\rangle$ y $|-\alpha\rangle = \cos\alpha|V\rangle - \sin\alpha|H\rangle$. Usando la Ecuación (\ref{eq:estado_evolucionado}), se puede demostrar que las probabilidades de obtener cada resultado son:
+\begin{align}
+    P(+\alpha|\theta,\lambda) &= \frac{1}{2}(1 + \cos 2\theta \cos 2\alpha + \chi \sin 2\theta \sin 2\alpha) \\
+    P(-\alpha|\theta,\lambda) &= \frac{1}{2}(1 - \cos 2\theta \cos 2\alpha - \chi \sin 2\theta \sin 2\alpha)
+\end{align}
+
+Por lo tanto, podemos derivar las probabilidades de cada resultado como funciones de $\theta$, $\alpha$ y $\chi$.
+
+\begin{ejercicio}{7.8}
+    \begin{enumerate}
+        \item Verifique que las estadísticas son:
+        \begin{equation*}
+            P(\pm\alpha|\theta,\lambda) = P(\pm\alpha|\psi_1) + P(\pm\alpha|\psi_2) = |\langle\pm\alpha|\psi_1\rangle|^2 + |\langle\pm\alpha|\psi_2\rangle|^2
+        \end{equation*}
+        \item Calcule explícitamente $P(+\alpha|\theta,\lambda)$ usando las identidades trigonométricas $\cos^2 x = \frac{1}{2}(1+\cos 2x)$ y $2\sin x \cos x = \sin 2x$. Note que el único término que depende del entorno es $\chi$.
+        \item Encuentre una expresión similar para $P(-\alpha|\theta,\lambda)$ y verifique que $P(-\alpha|\theta,\lambda) = 1 - P(+\alpha|\theta,\lambda)$.
+        \item Escriba explícitamente $P(+\alpha|\theta,\lambda)$ y $P(-\alpha|\theta,\lambda)$ para $\alpha = \frac{\pi}{4}$, y grafique estas probabilidades como funciones de $\theta$ para $\chi=1$, $\chi=1/2$ y $\chi=0$.
+    \end{enumerate}
+\end{ejercicio}
+
+\begin{solucion}{7.8}
+    \textbf{Parte 1:} A medida que el sistema interactúa con el entorno, el estado original evoluciona a un estado que tiene probabilidades de estar ya sea en $|\psi_1\rangle$ o en $|\psi_2\rangle$. Matemáticamente, esto proviene directamente de la Ecuación (\ref{eq:estado_evolucionado}), donde el estado se separa en estas dos ramas ortogonales del entorno:
+    \begin{equation*}
+        |\Psi\rangle_{out} = |\psi_1\rangle|E_1\rangle + |\psi_2\rangle|E_2\rangle
+    \end{equation*}
+    
+    Por lo tanto, para encontrar $P(\pm\alpha|\theta,\lambda)$, simplemente encontramos las probabilidades individuales para los casos en los que el estado es $|\psi_1\rangle$ y $|\psi_2\rangle$. Calculamos la probabilidad para cada rama proyectando sobre $|\pm\alpha\rangle$:
+    \begin{align*}
+        P(\pm\alpha|\psi_1) &= |\langle\pm\alpha|\psi_1\rangle|^2 \\
+        P(\pm\alpha|\psi_2) &= |\langle\pm\alpha|\psi_2\rangle|^2
+    \end{align*}
+    
+    La probabilidad total se obtiene sumando estas probabilidades individuales:
+    \begin{equation*}
+        P(\pm\alpha|\theta,\lambda) = P(\pm\alpha|\psi_1) + P(\pm\alpha|\psi_2) = |\langle\pm\alpha|\psi_1\rangle|^2 + |\langle\pm\alpha|\psi_2\rangle|^2
+    \end{equation*}
+
+    \textbf{Parte 2:} Expandimos la expresión calculando los productos internos. Recordamos que $\langle+\alpha| = \cos\alpha\langle H| + \sin\alpha\langle V|$.
+    \begin{align*}
+        P(+\alpha|\theta,\lambda) &= |\langle+\alpha|\psi_1\rangle|^2 + |\langle+\alpha|\psi_2\rangle|^2 \\
+        &= |\sqrt{\lambda}\cos\theta\cos\alpha + \sqrt{1-\lambda}\sin\theta\sin\alpha|^2 \\
+        &\quad + |\sqrt{1-\lambda}\cos\theta\cos\alpha + \sqrt{\lambda}\sin\theta\sin\alpha|^2
+    \end{align*}
+    Desarrollamos los binomios al cuadrado:
+    \begin{align*}
+        P(+\alpha|\theta,\lambda) &= \lambda\cos^2\theta\cos^2\alpha + (1-\lambda)\sin^2\theta\sin^2\alpha \\
+        &\quad + (1-\lambda)\cos^2\theta\cos^2\alpha + \lambda\sin^2\theta\sin^2\alpha \\
+        &\quad + 4\sqrt{\lambda(1-\lambda)}\sin\theta\cos\theta\sin\alpha\cos\alpha
+    \end{align*}
+    Agrupamos los términos semejantes (notando que $\lambda + (1-\lambda) = 1$) y recordamos que $2\sqrt{\lambda(1-\lambda)} = \chi$:
+    \begin{align*}
+        P(+\alpha|\theta,\lambda) &= \cos^2\theta\cos^2\alpha + \sin^2\theta\sin^2\alpha + 2\chi(\sin\theta\cos\theta)(\sin\alpha\cos\alpha)
+    \end{align*}
+    Usamos las identidades dadas en el ejercicio:
+    \begin{align*}
+        P(+\alpha|\theta,\lambda) &= \frac{1}{4}(1+\cos 2\theta)(1+\cos 2\alpha) + \frac{1}{4}(1-\cos 2\theta)(1-\cos 2\alpha) \\
+        &\quad + \frac{1}{2}\chi\sin 2\theta\sin 2\alpha
+    \end{align*}
+    Al expandir los productos de los paréntesis, los términos cruzados se cancelan y obtenemos el resultado final:
+    \begin{equation*}
+        P(+\alpha|\theta,\lambda) = \frac{1}{2}(1 + \cos 2\theta\cos 2\alpha + \chi\sin 2\theta\sin 2\alpha)
+    \end{equation*}
+\end{solucion}
+
+\begin{solucion}{7.8}
+    \textbf{Parte 3:} Usamos el mismo método, pero ahora el estado a proyectar es $\langle-\alpha| = \cos\alpha\langle V| - \sin\alpha\langle H|$.
+    \begin{align*}
+        P(-\alpha|\theta,\lambda) &= |\langle-\alpha|\psi_1\rangle|^2 + |\langle-\alpha|\psi_2\rangle|^2 \\
+        &= |\sqrt{1-\lambda}\sin\theta\cos\alpha - \sqrt{\lambda}\cos\theta\sin\alpha|^2 \\
+        &\quad + |\sqrt{\lambda}\sin\theta\cos\alpha - \sqrt{1-\lambda}\cos\theta\sin\alpha|^2
+    \end{align*}
+    Al desarrollar los binomios y agrupar como en el paso anterior, el término cruzado ahora tiene un signo negativo:
+    \begin{equation*}
+        P(-\alpha|\theta,\lambda) = \frac{1}{2}(1 - \cos 2\theta\cos 2\alpha - \chi\sin 2\theta\sin 2\alpha)
+    \end{equation*}
+    Es evidente que al sumar ambas probabilidades:
+    \begin{equation*}
+        P(+\alpha|\theta,\lambda) + P(-\alpha|\theta,\lambda) = \frac{1}{2}(2) = 1 \implies P(-\alpha|\theta,\lambda) = 1 - P(+\alpha|\theta,\lambda)
+    \end{equation*}
+
+    \textbf{Parte 4:} Sustituyendo $\alpha = \pi/4$, tenemos que $\cos(2\pi/4) = 0$ y $\sin(2\pi/4) = 1$. Las probabilidades se reducen a:
+    \begin{align*}
+        P(+\pi/4|\theta,\lambda) &= \frac{1}{2}(1 + \chi\sin 2\theta) \\
+        P(-\pi/4|\theta,\lambda) &= \frac{1}{2}(1 - \chi\sin 2\theta)
+    \end{align*}
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[>=stealth, thick, xscale=1.5, yscale=2.5]
+            % Ejes
+            \draw[->] (0, 0) -- (6.5, 0) node[below] {$\theta$};
+            \draw[->] (0, 0) -- (0, 1.2) node[left] {$P$};
+            
+            % Etiquetas Y
+            \node[left] at (0, 1) {$1$};
+            \node[left] at (0, 0.5) {$1/2$};
+            \node[left] at (0, 0) {$0$};
+            \draw[dashed, gray] (0, 0.5) -- (6.28, 0.5);
+            
+            % Etiquetas X
+            \node[below] at (1.57, 0) {$\pi/2$};
+            \node[below] at (3.14, 0) {$\pi$};
+            \node[below] at (4.71, 0) {$3\pi/2$};
+            \node[below] at (6.28, 0) {$2\pi$};
+            
+            % Curvas para P(+)
+            \draw[domain=0:6.28, smooth, variable=\x, very thick] plot ({\x}, {0.5*(1 + sin(2*\x r))}); % chi=1
+            \draw[domain=0:6.28, smooth, variable=\x, thick, dashed] plot ({\x}, {0.5*(1 + 0.5*sin(2*\x r))}); % chi=1/2
+            \draw[domain=0:6.28, smooth, variable=\x, thick, dotted] plot ({\x}, {0.5}); % chi=0
+            
+            % Leyenda
+            \matrix [draw, fill=white, anchor=north east] at (6.2, 1.1) {
+              \draw[very thick] (0,0) -- (0.5,0); & \node {$\chi = 1$}; \\
+              \draw[thick, dashed] (0,0) -- (0.5,0); & \node {$\chi = 1/2$}; \\
+              \draw[thick, dotted] (0,0) -- (0.5,0); & \node {$\chi = 0$}; \\
+            };
+        \end{tikzpicture}
+        \caption{Gráficas de $P(+\alpha|\theta,\lambda)$ para $\alpha = \pi/4$, mostrando la pérdida de interferencia a medida que $\chi \to 0$.}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[>=stealth, thick, xscale=1.5, yscale=2.5]
+            % Ejes
+            \draw[->] (0, 0) -- (6.5, 0) node[below] {$\theta$};
+            \draw[->] (0, 0) -- (0, 1.2) node[left] {$P$};
+            
+            % Etiquetas Y
+            \node[left] at (0, 1) {$1$};
+            \node[left] at (0, 0.5) {$1/2$};
+            \node[left] at (0, 0) {$0$};
+            \draw[dashed, gray] (0, 0.5) -- (6.28, 0.5);
+            
+            % Etiquetas X
+            \node[below] at (1.57, 0) {$\pi/2$};
+            \node[below] at (3.14, 0) {$\pi$};
+            \node[below] at (4.71, 0) {$3\pi/2$};
+            \node[below] at (6.28, 0) {$2\pi$};
+            
+            % Curvas para P(-)
+            \draw[domain=0:6.28, smooth, variable=\x, very thick] plot ({\x}, {0.5*(1 - sin(2*\x r))}); % chi=1
+            \draw[domain=0:6.28, smooth, variable=\x, thick, dashed] plot ({\x}, {0.5*(1 - 0.5*sin(2*\x r))}); % chi=1/2
+            \draw[domain=0:6.28, smooth, variable=\x, thick, dotted] plot ({\x}, {0.5}); % chi=0
+            
+            % Leyenda
+            \matrix [draw, fill=white, anchor=north east] at (6.2, 1.1) {
+              \draw[very thick] (0,0) -- (0.5,0); & \node {$\chi = 1$}; \\
+              \draw[thick, dashed] (0,0) -- (0.5,0); & \node {$\chi = 1/2$}; \\
+              \draw[thick, dotted] (0,0) -- (0.5,0); & \node {$\chi = 0$}; \\
+            };
+        \end{tikzpicture}
+        \caption{Gráficas de $P(-\alpha|\theta,\lambda)$ para $\alpha = \pi/4$. Observe que está invertida (desfasada) respecto a la probabilidad positiva.}
+    \end{figure}
+\end{solucion}
+
+Si uno grafica las probabilidades de las mediciones de polarización como función de $\theta$, se obtienen funciones sinusoidales con amplitudes variables dependiendo de $\chi$. 
+
+Cuando $\chi = 1$, sabemos que esto corresponde al estado inicial del sistema, sin ninguna decoherencia. Este caso corresponde a la amplitud máxima, lo que significa que los efectos de interferencia son más observables. En el otro extremo, $\chi = 0$ corresponde a probabilidades constantes ($1/2$) y, por lo tanto, a la ausencia de efectos de interferencia. Así, $\chi$ está relacionada con cuán observables son los efectos de interferencia.
+
+La \textbf{visibilidad} de las franjas de interferencia se define como:
+\begin{equation}
+    V = \frac{P_{max} - P_{min}}{P_{max} + P_{min}}
+\end{equation}
+
+Aquí, $P_{max}$ es la probabilidad máxima para todos los valores de $\theta$; la escribimos como $P_{max} = \max_{\theta}[P(\pm\alpha|\theta,\lambda)]$. De manera similar para $P_{min}$. En nuestro caso, se puede demostrar que la visibilidad es exactamente igual al parámetro del entorno: $V = \chi$.
+
+\begin{ejercicio}{7.9}
+    \begin{enumerate}
+        \item Verifique que $V = \chi$.
+        \item A partir de las gráficas de probabilidad anteriores, la visibilidad también tiene un significado gráfico. Verifique que $P_{max} = \frac{1+V}{2}$ y $P_{min} = \frac{1-V}{2}$. ¿Cómo lee la visibilidad a partir de las gráficas?
+    \end{enumerate}
+\end{ejercicio}
+
+\begin{solucion}{7.9}
+    \textbf{Parte 1:} Sabemos que los valores máximo y mínimo de la función seno son $+1$ y $-1$ respectivamente.
+    Por lo tanto:
+    \begin{align*}
+        P_{max} &= \frac{1}{2}(1 + \chi(1)) = \frac{1+\chi}{2} \\
+        P_{min} &= \frac{1}{2}(1 + \chi(-1)) = \frac{1-\chi}{2}
+    \end{align*}
+    Sustituyendo estos valores en la definición de visibilidad:
+    \begin{equation*}
+        V = \frac{\frac{1+\chi}{2} - \frac{1-\chi}{2}}{\frac{1+\chi}{2} + \frac{1-\chi}{2}} = \frac{\frac{2\chi}{2}}{\frac{2}{2}} = \chi
+    \end{equation*}
+
+    \textbf{Parte 2:} Es fácil verificar que la suma de las probabilidades extremas es la unidad:
+    \begin{equation*}
+        P_{max} + P_{min} = \frac{1+\chi}{2} + \frac{1-\chi}{2} = 1
+    \end{equation*}
+    Podemos sustituir esto en el denominador de la expresión para $V$:
+    \begin{equation*}
+        V = \frac{P_{max} - P_{min}}{1} \implies P_{max} - P_{min} = V
+    \end{equation*}
+    Resolviendo el sistema de ecuaciones ($P_{max} + P_{min} = 1$ y $P_{max} - P_{min} = V$), sumando y restando ambas ecuaciones obtenemos directamente:
+    \begin{align*}
+        P_{max} &= \frac{1+V}{2} \\
+        P_{min} &= \frac{1-V}{2}
+    \end{align*}
+    Gráficamente, para leer la visibilidad desde los gráficos, simplemente tomamos la diferencia entre el pico más alto y el valle más bajo de la curva ($P_{max} - P_{min} = V$). Así vemos que $V$ es simplemente el doble de la amplitud de las gráficas de probabilidad oscilantes.
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[>=stealth, thick, xscale=1.8, yscale=3.5]
+            % Ejes
+            \draw[->] (0, 0) -- (6.5, 0) node[below] {$\theta$};
+            \draw[->] (0, 0) -- (0, 1.1) node[left] {$P$};
+            
+            % Etiquetas fijas Y
+            \node[left] at (0, 1) {$1$};
+            \node[left] at (0, 0.5) {$1/2$};
+            \node[left] at (0, 0) {$0$};
+            
+            % Línea central 1/2
+            \draw[gray, very thin] (0, 0.5) -- (6.28, 0.5);
+            
+            % Marcas en X
+            \node[below] at (1.57, 0) {$\pi/2$};
+            \node[below] at (3.14, 0) {$\pi$};
+            \node[below] at (4.71, 0) {$3\pi/2$};
+            \node[below] at (6.28, 0) {$2\pi$};
+            
+            % Curva genérica con V = 0.6
+            \def\V{0.6}
+            \draw[domain=0:6.28, smooth, variable=\x, very thick] plot ({\x}, {0.5 + 0.5*\V*sin(2*\x r)});
+            
+            % Flechas y etiquetas para V, Pmax, Pmin
+            % Flecha para (1+V)/2 (Pmax)
+            \draw[<->, gray] (0.785, 0) -- (0.785, 0.8);
+            \node[right] at (0.785, 0.4) {$\frac{1+V}{2}$};
+            
+            % Flecha para (1-V)/2 (Pmin)
+            \draw[<->, gray] (2.355, 0) -- (2.355, 0.2);
+            \node[right] at (2.355, 0.1) {$\frac{1-V}{2}$};
+            
+            % Flecha para V (amplitud total, del valle a la cresta)
+            \draw[<->, gray] (2.355, 0.2) -- (2.355, 0.8);
+            \node[right] at (2.355, 0.5) {$V$};
+            
+        \end{tikzpicture}
+        \caption{Determinación gráfica de la visibilidad $V$. Notamos que $V$ es exactamente el doble de la amplitud de la curva oscilante.}
+    \end{figure}
+\end{solucion}

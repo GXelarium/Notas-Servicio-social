@@ -1,0 +1,737 @@
+\chapter{Clonación Cuántica}
+
+En el capítulo anterior vimos que la seguridad de la criptografía cuántica (como el protocolo BB84) radica en que cualquier intento de Eva de medir los fotones introduce errores detectables. Para Eva, la estrategia ideal sería realizar copias perfectas de los fotones interceptados: mediría una copia para obtener la información y enviaría la otra copia intacta a Beto. Si esto fuera posible, la criptografía cuántica no sería segura.
+
+Afortunadamente para Alicia y Beto, la mecánica cuántica impone una restricción fundamental: la imposibilidad de crear copias idénticas de un estado cuántico arbitrario desconocido.
+
+\section{El Teorema de No Clonación}
+
+Supongamos que queremos construir una ''máquina de clonado''. Esta máquina tomaría un fotón en un estado arbitrario $|\psi\rangle$ y un fotón en un estado de referencia o ''en blanco'' $|R\rangle$. El objetivo es que, tras el proceso, ambos fotones terminen en el estado $|\psi\rangle$.
+
+Matemáticamente, buscamos una transformación unitaria $U$ tal que:
+\begin{equation}
+    U(|\psi\rangle \otimes |R\rangle) = |\psi\rangle \otimes |\psi\rangle
+\end{equation}
+
+\begin{teorema}{Teorema de No Clonación}
+    No existe ninguna transformación unitaria lineal que pueda clonar perfectamente un estado cuántico arbitrario $|\psi\rangle$. Es decir, la clonación perfecta de estados desconocidos es imposible.
+\end{teorema}
+
+Para demostrarlo, utilizaremos la propiedad fundamental de la linealidad de la mecánica cuántica y la reducción al absurdo.
+
+\begin{ejercicio}{3.1: Imposibilidad de la Clonación Perfecta}
+    \textbf{Parte 1}: Supongamos que nuestra máquina funciona correctamente para los estados de la base ortonormal $|H\rangle$ y $|V\rangle$. Es decir:
+    \begin{align}
+        U(|H\rangle \otimes |R\rangle) &= |H\rangle \otimes |H\rangle = |HH\rangle \label{eq:cloneH} \\
+        U(|V\rangle \otimes |R\rangle) &= |V\rangle \otimes |V\rangle = |VV\rangle \label{eq:cloneV}
+    \end{align}
+    Utilizando la linealidad, determine cómo se transforma el estado de superposición $|+\rangle = \frac{1}{\sqrt{2}}(|H\rangle + |V\rangle)$ y demuestre que el resultado difiere de una clonación perfecta.
+
+    \vspace{5pt}
+    \textbf{Parte 2:} Demuestre que la clonación perfecta es imposible incluso si añadimos un sistema ''máquina'' $|M\rangle$ que pueda cambiar su estado dependiendo de la entrada. Es decir, una transformación:
+    \[ |\psi\rangle|R\rangle|M\rangle \longrightarrow |\psi\rangle|\psi\rangle|M(\psi)\rangle \]
+\end{ejercicio}
+
+\begin{solucion}{3.1}
+    \textbf{Parte 1:}
+    Aplicamos $U$ al estado de entrada $|+\rangle \otimes |R\rangle$:
+    \begin{align*}
+        U(|+\rangle \otimes |R\rangle) &= U\left[ \frac{1}{\sqrt{2}}(|H\rangle + |V\rangle) \otimes |R\rangle \right] \\
+        &= \frac{1}{\sqrt{2}} \left[ U(|H\rangle \otimes |R\rangle) + U(|V\rangle \otimes |R\rangle) \right] \quad \text{(por linealidad)}
+    \end{align*}
+    Sustituyendo $U(|H\rangle \otimes |R\rangle) = |HH\rangle$ y $U(|V\rangle \otimes |R\rangle) = |VV\rangle$, obtenemos:
+    \begin{equation}
+        |\Psi_{\text{lineal}}\rangle = \frac{1}{\sqrt{2}} (|HH\rangle + |VV\rangle)
+    \end{equation}
+    
+    Por otro lado, si la clonación fuera perfecta, esperaríamos dos copias independientes de $|+\rangle$:
+    \begin{align*}
+        |\Psi_{\text{clon}}\rangle &= |+\rangle \otimes |+\rangle \\
+        &= \frac{1}{2}(|H\rangle + |V\rangle) \otimes (|H\rangle + |V\rangle) \\
+        &= \frac{1}{2} (|HH\rangle + |HV\rangle + |VH\rangle + |VV\rangle)
+    \end{align*}
+    Como $|\Psi_{\text{lineal}}\rangle \neq |\Psi_{\text{clon}}\rangle$ (faltan los términos cruzados $|HV\rangle$ y $|VH\rangle$), la clonación perfecta es imposible.
+
+    \vspace{10pt}
+    \textbf{Parte 2:}
+    Supongamos que la clonación es posible con una máquina auxiliar:
+    \begin{align*}
+        U(|H\rangle|R\rangle|M\rangle) &= |H\rangle|H\rangle|M(H)\rangle \\
+        U(|V\rangle|R\rangle|M\rangle) &= |V\rangle|V\rangle|M(V)\rangle
+    \end{align*}
+    Ahora clonamos $|+\rangle$:
+    \[ U(|+\rangle|R\rangle|M\rangle) = |+\rangle|+\rangle|M(+)\rangle \]
+    Desarrollamos el lado izquierdo por linealidad:
+    \[ \frac{1}{\sqrt{2}} \left( |HH\rangle|M(H)\rangle + |VV\rangle|M(V)\rangle \right) \]
+    Y desarrollamos el lado derecho (el resultado deseado):
+    \[ \frac{1}{2} (|HH\rangle + |HV\rangle + |VH\rangle + |VV\rangle) \otimes |M(+)\rangle \]
+    Para que ambas expresiones sean iguales, los términos $|HV\rangle$ y $|VH\rangle$ del lado derecho deben ser cero, lo cual es imposible a menos que $|M(+)\rangle = 0$, lo que no es un estado físico válido.
+\end{solucion}
+
+\newpage
+\section{Clonación Trivial y Fidelidad}
+
+Imaginemos que queremos construir una máquina de clonación. Como el Teorema de No-Clonación nos prohíbe copiar perfectamente, intentemos la estrategia más intuitiva posible, a la que llamaremos \textbf{Estrategia de Medición y Preparación}:
+
+\begin{enumerate}
+    \item Alicia nos envía un fotón en un estado desconocido $|\psi\rangle$.
+    \item Nosotros (la máquina) \textbf{elegimos una base de medición} al azar.
+    \item Medimos el fotón en esa base. Al hacerlo, el estado colapsa a uno de los vectores propios de esa base.
+    \item Preparamos copias que tengan exactamente ese estado que obtuvimos en la medición.
+\end{enumerate}
+
+Intuitivamente sabemos que esta copia no es perfecta porque al medir hemos ''destruido'' la información cuántica original, forzándola a alinearse con nuestra base elegida. Pero, \textbf{¿qué tan buena (o mala) es esta copia?} 
+
+\subsection{La Matriz de Densidad}
+
+Hasta ahora hemos descrito los sistemas cuánticos utilizando vectores de estado o "kets" ($|\psi\rangle$). Esta descripción es válida solo cuando tenemos \textbf{información completa} sobre el sistema.
+
+Sin embargo, en nuestro experimento de clonación, la máquina mide en una base aleatoria que desconocemos. Tenemos una \textbf{mezcla estadística}: el sistema puede estar en el estado $|\psi_1\rangle$ con probabilidad $p_1$, o en $|\psi_2\rangle$ con probabilidad $p_2$.
+
+
+Los kets no pueden representar ''ignorancia clásica''. Para ello, utilizamos un operador llamado \textbf{Matriz de Densidad}.
+
+\begin{definicion}{Matriz de Densidad}
+    La matriz de densidad $\rho$ es un operador que describe el estado estadístico de un sistema cuántico. Se define como la suma ponderada de los proyectores de los posibles estados:
+    \begin{equation}
+        \rho = \sum_{i} p_i |\psi_i\rangle\langle\psi_i|
+    \end{equation}
+    Donde:
+    \begin{itemize}
+        \item $p_i$ es la probabilidad clásica de encontrar el sistema en el estado $|\psi_i\rangle$.
+        \item $\sum p_i = 1$ (las probabilidades suman 1).
+        \item $\text{Tr}(\rho) = 1$ (la traza siempre es 1).
+    \end{itemize}
+\end{definicion}
+
+La matriz de densidad nos da información importante del sistema cuántico , analicemos el caso más general:
+\begin{equation}
+    |\psi\rangle = \alpha|0\rangle + \beta|1\rangle
+\end{equation}
+Si construimos su matriz de densidad calculando el producto exterior, obtenemos:
+\begin{equation}
+    \rho = \begin{pmatrix} \alpha \\ \beta \end{pmatrix} \begin{pmatrix} \alpha^* & \beta^* \end{pmatrix} 
+    = \begin{pmatrix} |\alpha|^2 & \alpha\beta^* \\ \beta\alpha^* & |\beta|^2 \end{pmatrix}
+\end{equation}
+
+Esta expansión nos revela la estructura interna de la información cuántica:
+
+\begin{itemize}
+    \item \textbf{La Diagonal:} Los términos $\rho_{00} = |\alpha|^2$ y $\rho_{11} = |\beta|^2$ son números reales positivos. Representan la \textbf{probabilidad clásica} de medir el sistema en el estado $|0\rangle$ o $|1\rangle$.
+    
+    \item \textbf{Fuera de la Diagonal:} Los términos cruzados $\rho_{01} = \alpha\beta^*$ existen únicamente porque $\alpha$ y $\beta$ coexisten en una superposición. Representan la \textbf{interferencia cuántica}.
+\end{itemize}
+
+Si los términos fuera de la diagonal son \textbf{cero}, el sistema pierde sus propiedades de superposición y se comporta como una mezcla clásica.
+
+\begin{ejemplo}{Comparación}
+    Analicemos dos situaciones que estadísticamente parecen iguales (50\% de probabilidad de medir 0 o 1) pero cuya física es totalmente distinta.
+
+    \textbf{Caso 1: Superposición}
+    El sistema está en el estado $|+\rangle = \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)$. Calculamos su matriz multiplicando el vector columna por el fila:
+    \[ \rho_{puro} = \begin{pmatrix} 1/\sqrt{2} \\ 1/\sqrt{2} \end{pmatrix} \begin{pmatrix} 1/\sqrt{2} & 1/\sqrt{2} \end{pmatrix} = \begin{pmatrix} 0.5 & \mathbf{0.5} \\ \mathbf{0.5} & 0.5 \end{pmatrix} \]
+    Los términos $\mathbf{0.5}$ fuera de la diagonal indican que hay coherencia; el sistema "sabe" que es una superposición.
+
+    \textbf{Caso 2: Mezcla Estadística (Ignorancia)}
+    Lanzamos una moneda: 50\% de las veces preparamos $|0\rangle$ y 50\% de las veces $|1\rangle$. Aquí sumamos las matrices de cada caso ponderadas por su probabilidad:
+    \[ \rho_{mixto} = 0.5 |0\rangle\langle0| + 0.5 |1\rangle\langle1| \]
+    \[ \rho_{mixto} = 0.5 \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + 0.5 \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0.5 & \mathbf{0} \\ \mathbf{0} & 0.5 \end{pmatrix} \]
+    Aunque la diagonal es idéntica al Caso 1, los ceros fuera de la diagonal indican que \textbf{no hay interferencia}. Es incertidumbre clásica.
+\end{ejemplo}
+
+\newpage
+\subsection{La Esfera de Bloch}
+
+Dado que el espacio de estados de un sistema cuántico binario es isomorfo a $\mathbb{C}^2$, podemos construir una representación geométrica para la matriz de densidad.
+
+El conjunto de matrices hermíticas de $2 \times 2$ forma un espacio vectorial real de dimensión 4. Una base conveniente para este espacio está constituida por la matriz identidad $I$ y las tres matrices de Pauli.
+
+\begin{definicion}{Matrices de Pauli}
+    Las matrices de Pauli son tres matrices unitarias y hermíticas que, junto con la identidad ($I$), forman una base para el espacio de operadores de un sistema cuántico binario. Se definen como:
+    \begin{equation}
+        \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad
+        \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad
+        \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+    \end{equation}
+    Algunas propiedades son:
+    \begin{itemize}
+        \item Trazas nulas: $\text{Tr}(\sigma_i) = 0$.
+        \item Producto: $(\vec{a}\cdot\vec{\sigma})(\vec{b}\cdot\vec{\sigma}) = (\vec{a}\cdot\vec{b})I + i(\vec{a}\times\vec{b})\cdot\vec{\sigma}$.
+    \end{itemize}
+\end{definicion}
+
+Cualquier matriz hermíticas de $2 \times 2$ puede expresarse como una superposición de la identidad y las matrices de Paulli. Esto nos permite mapear los operadores abstractos a vectores reales en $\mathbb{R}^3$.
+
+\begin{teorema}{}
+    Cualquier estado representado por una matriz de densidad $\rho$ se puede escribir como una combinación lineal de estas matrices:
+\begin{equation}
+    \rho = \frac{1}{2} \left( I + \vec{r} \cdot \vec{\sigma} \right)
+\end{equation}
+Donde el vector $\vec{r} = (r_x, r_y, r_z)$ se conoce como el \textbf{Vector de Bloch}. Este vector nos permite visualizar el estado en una esfera unitaria.
+\end{teorema}
+
+
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=1.8, line cap=round, line join=round, >=Stealth]
+        % --- VARIABLES ---
+        \def\R{1.5} 
+        
+        % --- ESFERA ---
+        \fill[secondary, opacity=0.1] (0,0) circle (\R);
+        \draw[gray!60] (0,0) circle (\R);
+        \draw[gray, dashed] (\R,0) arc (0:180:\R cm and 0.4cm);
+        \draw[gray] (\R,0) arc (0:-180:\R cm and 0.4cm);
+
+        % --- EJES ---
+        \draw[->, primary] (0,0) -- (0,\R+0.4) node[above] {$|0\rangle$};
+        \draw[->, primary] (0,0) -- (0,-\R-0.4) node[below] {$|1\rangle$};
+        \draw[->, primary] (0,0) -- (\R+0.4, 0) node[right] {$y$};
+        \draw[dashed, primary] (0,0) -- (-\R*0.7, -\R*0.3);
+        \draw[->, primary] (0,0) -- (\R*0.7, \R*0.3) node[right] {$x$};
+
+        % --- VECTOR ---
+        \draw[->, accent, thick] (0,0) -- (0.8, 1.1) node[midway, left] {$\vec{r}$};
+        \fill[accent] (0.8, 1.1) circle (1.5pt);
+        \node[accent, right] at (0.8, 1.1) {$|\psi\rangle$};
+        
+        % --- ÁNGULO THETA ---
+        \draw[->, darkgray] (0, 0.6) arc (90:55:0.6);
+        \node[darkgray] at (0.2, 0.75) {$\theta$};
+    \end{tikzpicture}
+\end{figure}
+
+\newpage
+
+\begin{ejemplo}{Visualización del Estado $|+\rangle$}
+    Retomemos el mismo estado de superposición que analizamos en la sección de Matriz de Densidad:
+    \begin{equation}
+        |+\rangle = \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)
+    \end{equation}
+    Ya sabemos que su matriz de densidad es $\rho = \begin{pmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{pmatrix}$. Ahora veamos cómo se traduce esto a coordenadas en la Esfera de Bloch.
+
+    \textbf{Paso 1: Calcular las componentes del vector $\vec{r}$}
+    Las coordenadas $(r_x, r_y, r_z)$ son los valores esperados de las matrices de Pauli: $r_i = \langle + | \sigma_i | + \rangle$.
+    
+    \textit{1. Componente $Z$ (Eje vertical):}
+    \[ r_z = \langle + | \sigma_z | + \rangle = \frac{1}{2} (1 \quad 1) \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \begin{pmatrix} 1 \\ 1 \end{pmatrix} \]
+    \[ r_z = \frac{1}{2} (1 \quad 1) \begin{pmatrix} 1 \\ -1 \end{pmatrix} = \frac{1}{2} (1 - 1) = \mathbf{0} \]
+    
+    \textit{2. Componente $X$ (Eje frontal):}
+    \[ r_x = \langle + | \sigma_x | + \rangle = \frac{1}{2} (1 \quad 1) \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 \\ 1 \end{pmatrix} \]
+    \[ r_x = \frac{1}{2} (1 \quad 1) \begin{pmatrix} 1 \\ 1 \end{pmatrix} = \frac{1}{2} (1 + 1) = \mathbf{1} \]
+    
+    \textit{3. Componente $Y$ (Eje lateral):}
+    \[ r_y = \langle + | \sigma_y | + \rangle = \frac{1}{2} (1 \quad 1) \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} \begin{pmatrix} 1 \\ 1 \end{pmatrix} = \mathbf{0} \]
+    
+    El vector es $\vec{r} = (1, 0, 0)$. Geométricamente, el estado está sobre el ecuador, apuntando al eje $+x$.
+
+    \textbf{Paso 2: Confirmación}
+    Verificamos reconstruyendo la matriz con la fórmula de Bloch $\rho = \frac{1}{2}(I + \vec{r}\cdot\vec{\sigma})$:
+    \[ \rho_{\text{bloch}} = \frac{1}{2}(I + 1\cdot\sigma_x) = \frac{1}{2}\left[ \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} + \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \right] \]
+    \[ \rho_{\text{bloch}} = \begin{pmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{pmatrix} \]
+    
+    Obtenemos exactamente la misma matriz que calculamos con el producto exterior. 
+\end{ejemplo}
+
+\subsection{Fidelidad ($F$)}
+
+La fidelidad es una medida de la distinguibilidad entre dos estados cuánticos. Si imaginamos un test que intenta verificar si el estado copia es igual al original, la fidelidad es la probabilidad de que la copia pase este test exitosamente.
+
+\begin{definicion}{Fidelidad}
+    Dados dos estados descritos por las matrices de densidad $\rho_a$ (original) y $\rho_b$ (copia), definimos la fidelidad como:
+    \begin{equation}
+        F(\rho_a, \rho_b) = \text{Tr}(\rho_a \rho_b)
+    \end{equation}
+    \begin{itemize}
+        \item Si $F=1$, los estados son idénticos.
+        \item Si $F=0$, los estados son totalmente distinguibles.
+    \end{itemize}
+\end{definicion}
+
+\subsection{Fórmula Geométrica}
+
+La definición basada en la traza es difícil de visualizar. Sin embargo, usando la representación de Bloch, podemos convertirla en una fórmula puramente geométrica.
+
+\noindent
+\begin{minipage}{0.55\textwidth} % Columna Izquierda: Teorema
+    \begin{teorema}{Fidelidad en la Esfera de Bloch}
+        Si $\vec{a}$ y $\vec{b}$ son los vectores de Bloch correspondientes a los estados $\rho_a$ y $\rho_b$, la fidelidad está dada por:
+        \begin{equation}
+            F = \frac{1 + \vec{a} \cdot \vec{b}}{2} = \frac{1 + \cos\theta}{2}
+        \end{equation}
+        Donde $\theta$ es el ángulo entre ambos vectores.
+    \end{teorema}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.40\textwidth} % Columna Derecha: Gráfica + Texto
+    \centering
+    % --- GRÁFICA ---
+    \begin{tikzpicture}[scale=1.3, line cap=round, line join=round, >=Stealth]
+        \def\R{0.9} 
+        \draw[gray!30, thick] (0,0) circle (\R);
+        \draw[->, accent, thick] (0,0) -- (90:\R) node[above, scale=0.8] {$\vec{a}$};
+        \draw[->, secondary, thick] (0,0) -- (45:\R) node[right, scale=0.8] {$\vec{b}$};
+        \draw[<->, darkgray] (0, 0.4) arc (90:45:0.4);
+        \node[darkgray, scale=0.7] at (67.5:0.55) {$\theta$};
+    \end{tikzpicture}
+    
+    % --- DESCRIPCIÓN ---
+    \vspace{0.2cm} % Espacio vertical
+    \raggedright % Alinear texto a la izquierda
+    \small % Letra un poco más chica
+    El valor de $F$ cambia con $\theta$:
+    \begin{itemize}[leftmargin=*] \itemsep0em
+        \item $\theta=0^\circ \Rightarrow F=1$ (Copia Perfecta)
+        \item $\theta=90^\circ \Rightarrow F=0.5$ (Ortogonal)
+        \item $\theta=180^\circ \Rightarrow F=0$ (Opuesta)
+    \end{itemize}
+\end{minipage}
+
+\textbf{Demostración:}
+
+Sustituimos la expresión de Bloch $\rho = \frac{1}{2}(I + \vec{r}\cdot\vec{\sigma})$ en la definición de la traza:
+
+\begin{align*}
+    F &= \text{Tr}\left( \left[ \frac{1}{2}(I + \vec{a}\cdot\vec{\sigma}) \right] \cdot \left[ \frac{1}{2}(I + \vec{b}\cdot\vec{\sigma}) \right] \right) \\
+      &= \frac{1}{4} \text{Tr}\left( I + (\vec{a}\cdot\vec{\sigma}) + (\vec{b}\cdot\vec{\sigma}) + (\vec{a}\cdot\vec{\sigma})(\vec{b}\cdot\vec{\sigma}) \right)
+\end{align*}
+
+Analizamos la traza término a término usando las propiedades de las matrices de Pauli:
+\begin{enumerate}
+    \item $\text{Tr}(I) = 2$ (en dimensión 2).
+    \item $\text{Tr}(\vec{a}\cdot\vec{\sigma}) = 0$. (Las matrices de Pauli tienen traza cero).
+    \item Para el último término, usamos la identidad del producto:
+    $(\vec{a}\cdot\vec{\sigma})(\vec{b}\cdot\vec{\sigma}) = (\vec{a}\cdot\vec{b})I + i(\vec{a}\times\vec{b})\cdot\vec{\sigma}$.
+    Al aplicar la traza, la parte del producto cruz se anula (es una Pauli) y solo queda la parte escalar:
+    \[ \text{Tr}\left( (\vec{a}\cdot\vec{b})I \right) = (\vec{a}\cdot\vec{b}) \text{Tr}(I) = 2(\vec{a}\cdot\vec{b}) \]
+\end{enumerate}
+
+Reagrupando todo:
+\[ F = \frac{1}{4} \left[ 2 + 0 + 0 + 2(\vec{a}\cdot\vec{b}) \right] = \frac{2(1 + \vec{a}\cdot\vec{b})}{4} = \frac{1 + \vec{a}\cdot\vec{b}}{2} \quad \blacksquare \]
+
+
+
+\newpage
+
+\subsection{Fidelidad Promedio}
+
+Para evaluar nuestra máquina de "Medición y Preparación", no basta con ver un solo caso. Debemos calcular su desempeño promedio considerando todas las posibles orientaciones.
+
+El proceso es el siguiente:
+\begin{enumerate}
+    \item Recibimos el estado original $\vec{a}$.
+    \item La máquina elige un \textbf{eje de medición} aleatorio $\vec{n}$.
+    \item Al medir, el sistema colapsa a $+\vec{n}$ o a $-\vec{n}$ con probabilidades $p_\pm = (1 \pm \vec{a}\cdot\vec{n})/2$.
+    \item La máquina prepara copias del estado colapsado.
+\end{enumerate}
+
+Para calcular la fidelidad esperada, ponderamos la fidelidad de cada resultado posible por su probabilidad ($F_{\text{eje}} = p_+ F_+ + p_- F_-$). Dado que $p_\pm = F_\pm$, obtenemos una suma de cuadrados:
+
+\begin{align*}
+    F_{\text{eje}} &= \left( \frac{1 + \vec{a}\cdot\vec{n}}{2} \right)^2 + \left( \frac{1 - \vec{a}\cdot\vec{n}}{2} \right)^2 \\[1em]
+                   &= \frac{1}{4} \left[ (1 + 2\vec{a}\cdot\vec{n} + (\vec{a}\cdot\vec{n})^2) + (1 - 2\vec{a}\cdot\vec{n} + (\vec{a}\cdot\vec{n})^2) \right] \\[1em]
+                   &= \frac{1}{4} \left[ 2 + 2(\vec{a}\cdot\vec{n})^2 \right] \\[1em]
+                   &= \frac{1 + (\vec{a}\cdot\vec{n})^2}{2}
+\end{align*}
+
+Para simplificar el cálculo, alineamos (sin pérdida de generalidad) el vector original $\vec{a}$ con el eje $Z$. Así, el producto punto es simplemente el coseno del ángulo polar: $\vec{a}\cdot\vec{n} = \cos\theta$.
+
+
+Para obtener el promedio global $\bar{F}$, integramos $F_{\text{eje}}$ sobre todas las direcciones posibles de la esfera unitaria y dividimos por el área total ($4\pi$).
+
+Usamos el diferencial de ángulo sólido $d\Omega = \sin\theta d\theta d\phi$
+
+\begin{align}
+    \bar{F} &= \frac{1}{4\pi} \int_{\text{Esfera}} \left( \frac{1 + \cos^2\theta}{2} \right) \, d\Omega \nonumber \\
+            &= \frac{1}{4\pi} \int_{0}^{2\pi} d\phi \int_{0}^{\pi} \left( \frac{1 + \cos^2\theta}{2} \right) \sin\theta \, d\theta
+\end{align}
+
+La integral respecto a $\phi$ es trivial, por lo que $\int_0^{2\pi} d\phi = 2\pi$. Simplificamos las constantes ($2\pi/8\pi = 1/4$):
+
+\begin{equation}
+    \bar{F} = \frac{1}{4} \left[ \underbrace{\int_{0}^{\pi} \sin\theta \, d\theta}_{I_1} + \underbrace{\int_{0}^{\pi} \cos^2\theta \sin\theta \, d\theta}_{I_2} \right]
+\end{equation}
+
+Resolvemos las dos integrales por separado:
+\begin{itemize}
+    \item \textbf{Integral $I_1$:} Es el área bajo el seno.
+    \[ I_1 = [-\cos\theta]_0^\pi = -(-1) - (-1) = 2 \]
+    
+    \item \textbf{Integral $I_2$:} Usamos cambio de variable $u = \cos\theta$, entonces $du = -\sin\theta d\theta$.
+    \[ I_2 = \int_{1}^{-1} u^2 (-du) = \int_{-1}^{1} u^2 du = \left[ \frac{u^3}{3} \right]_{-1}^{1} = \frac{2}{3} \]
+\end{itemize}
+
+Sustituimos estos valores en la ecuación general:
+\begin{align*}
+    \bar{F} &= \frac{1}{4} \left( 2 + \frac{2}{3} \right) = \frac{1}{4} \left( \frac{6}{3} + \frac{2}{3} \right) \\[0.5em]
+            &= \frac{1}{4} \left( \frac{8}{3} \right) = \frac{2}{3}
+\end{align*}
+
+\begin{solucion}{}
+    \begin{equation}
+        \bar{F}_{\text{clásica}} = \frac{2}{3} \approx 66.7\%
+    \end{equation}
+    Este resultado es fundamental. Nos dice que ninguna máquina que funcione bajo la lógica clásica de "medir para saber qué copiar" puede superar el 66.7\% de fidelidad. 
+\end{solucion}
+
+\section{Amplificación Trivial Cuántica}
+
+¿Qué pasaría si decidimos \textbf{no medir} nada? Si asumimos que medir es lo que destruye la información, podríamos intentar una estrategia más pasiva: simplemente agregar otro fotón al sistema sin mirar qué estado tiene.
+
+El algoritmo es el siguiente:
+
+\begin{enumerate}
+    \item \textbf{Paso 1:} La máquina genera un segundo fotón en un estado totalmente aleatorio $|\phi\rangle$ (ruido).
+    \item \textbf{Paso 2:} Tomamos el fotón original de Alicia ($|\psi\rangle$) y este nuevo fotón aleatorio, y los metemos en una ''caja negra'' que los revuelve.
+    \item \textbf{Paso 3:} La máquina nos entrega uno de los dos fotones al azar. No sabemos si es el original o el ruido.
+\end{enumerate}
+
+\begin{nota}{}
+    Es necesario mezclar los fotones para borrar la etiqueta de ''original''. Si no lo hiciéramos, el usuario podría distinguir perfectamente la copia buena de la mala, y eso no sería una clonación válida (la cual exige que las copias sean indistinguibles entre sí).
+\end{nota} 
+
+El estado de salida $\rho_{out}$ es una mezcla estadística de los dos escenarios posibles:
+\begin{equation}
+    \rho_{out} = \frac{1}{2} \underbrace{|\psi\rangle\langle\psi|}_{\text{Original}} + \frac{1}{2} \underbrace{\rho_{random}}_{\text{Ruido}}
+\end{equation}
+
+Como el segundo fotón puede ser cualquiera con igual probabilidad, integramos el proyector $|\phi\rangle\langle\phi|$ sobre toda la esfera:
+
+\begin{equation}
+    \rho_{random} = \frac{1}{4\pi} \int_{\text{Esfera}} |\phi\rangle\langle\phi| \, d\Omega
+\end{equation}
+
+Para resolverla, recordamos que $|\phi\rangle\langle\phi| = \frac{1}{2}(I + \vec{n}\cdot\vec{\sigma})$. Al integrar, el término vectorial se anula por simetría ($\int \vec{n} \, d\Omega = \vec{0}$), quedando solo la identidad:
+
+\[ \rho_{random} = \frac{1}{4\pi} \left[ \frac{1}{2}(4\pi I) \right] = \frac{I}{2} \]
+
+\begin{nota}{} Este resultado ($\rho_{random} = I/2$) nos dice que dado un fotón en un estado cuántico fijo, la probabilidad de encontrar ese mismo estado en otro fotón totalmente aleatorio es de $1/2$. Dicho de otra manera: la probabilidad de que \textbf{ambos} fotones del par sean iguales es del $50\%$.
+\end{nota}
+Sustituimos el resultado del ruido en la ecuación de mezcla inicial:
+
+\[ \rho_{out} = \frac{1}{2} |\psi\rangle\langle\psi| + \frac{1}{2} \left( \frac{I}{2} \right) \]
+\[ \rho_{out} = \frac{1}{2} |\psi\rangle\langle\psi| + \frac{I}{4} \]
+
+Ahora calculamos la fidelidad promedio respecto al estado original $|\psi\rangle$:
+\[ F = \langle \psi | \rho_{out} | \psi \rangle = \frac{1}{2} \underbrace{\langle \psi | \psi \rangle \langle \psi | \psi \rangle}_{1} + \frac{1}{4} \underbrace{\langle \psi | I | \psi \rangle}_{1} \]
+
+\[ F = \frac{1}{2} + \frac{1}{4} = \frac{3}{4} \]
+
+\begin{solucion}{}
+    \begin{equation}
+        F = \frac{3}{4} = 75\%
+    \end{equation}
+    Esta estrategia supera el límite clásico de medición ($66.7\%$). Al renunciar a medir, preservamos la coherencia intacta la mitad de las veces, lo que sube el promedio general. Sin embargo este procedimiento es tan trivial que no implica una verdadera duplicación de la información.
+\end{solucion}
+
+\section{Clonación Cuántica Óptima}
+
+Hemos visto que la clonación trivial (mezclar ruido) nos da un límite del $75\%$. \textbf{¿Se puede mejorar este límite usando las leyes de la mecánica cuántica?}
+
+En 1996, Vladimír Bužek y Mark Hillery descubrieron la transformación teórica óptima, conocida como la \textbf{Máquina de Clonación Cuántica Universal} (UQCM).
+
+A diferencia de la estrategia anterior, esta máquina no utiliza ruido aleatorio. En su lugar, realiza una operación unitaria global que hace interactuar al fotón original $|\psi\rangle$, al fotón de copia $|H\rangle$ (inicializado en un estado de referencia) y al estado interno de la máquina (bit auxiliar) $|X\rangle$. La clave es generar un estado entrelazado específico que distribuya la información de manera simétrica.
+
+\subsection{La Transformación de Bužek-Hillery}
+
+Para que la clonación sea ''universal'' (funcione igual de bien para cualquier estado), la transformación debe tener una simetría muy particular. Las ecuaciones que definen cómo actúa esta máquina sobre los estados de la base de polarización ($|H\rangle$ y $|V\rangle$) son:
+
+\begin{align}
+    U |H\rangle_A |H\rangle_B |X\rangle &= \sqrt{\frac{2}{3}} |HH\rangle |H\rangle_X + \sqrt{\frac{1}{6}} (|HV\rangle + |VH\rangle) |V\rangle_X \\
+    U |V\rangle_A |H\rangle_B |X\rangle &= \sqrt{\frac{2}{3}} |VV\rangle |V\rangle_X + \sqrt{\frac{1}{6}} (|HV\rangle + |VH\rangle) |H\rangle_X
+\end{align}
+
+Donde:
+\begin{itemize}
+    \item Los subíndices $A$ y $B$ son los fotones (original y copia).
+    \item El subíndice $X$ representa el estado de la máquina (bit auxiliar), que termina en un estado ortogonal dependiendo de la operación realizada.
+\end{itemize}
+
+Se puede demostrar que esta transformación es universal (funciona igual para cualquier estado) y que la fidelidad de este procedimiento es $\frac{5}{6} \approx 83.3\%$, superando así el límite de la clonación clásica.
+
+\begin{ejercicio}{3.2:}
+    \textbf{Parte 1:} Escribe el resultado de la transformación sobre el estado general $|\psi\rangle|H\rangle|H\rangle$ usando la linealidad de las ecuaciones anteriores, donde $|\psi\rangle = \cos\theta|H\rangle + \sin\theta|V\rangle$.
+    
+    \vspace{5pt}
+    \textbf{Parte 2:} La forma general de la transformación de Bužek-Hillery para un estado arbitrario es:
+    \begin{equation}
+        |\psi\rangle|H\rangle|H\rangle \rightarrow \sqrt{\frac{2}{3}}|\psi\rangle|\psi\rangle|\psi\rangle + \sqrt{\frac{1}{6}}(|\psi\rangle|\psi^{\perp}\rangle + |\psi^{\perp}\rangle|\psi\rangle)|\psi^{\perp}\rangle
+    \end{equation}
+    Sustituye $|\psi\rangle = \cos\theta|H\rangle + \sin\theta|V\rangle$ y su ortogonal $|\psi^{\perp}\rangle = \sin\theta|H\rangle - \cos\theta|V\rangle$, desarrolla la expresión completa y verifica algebraicamente que obtienes el mismo resultado que en la Parte 1.
+
+    \vspace{5pt}
+    \textbf{Parte 3:} Supongamos que intentamos clonar el estado $|\psi\rangle = |H\rangle$. Después de la transformación, medimos los tres fotones en la base $|H\rangle, |V\rangle$. Completa la tabla de probabilidades para todos los resultados posibles.
+
+    \vspace{5pt}
+    \textbf{Parte 4:} Calcula la probabilidad total de encontrar el \textbf{primer} fotón (Original) en el estado correcto $|H\rangle$.
+    
+    \vspace{5pt}
+    \textbf{Parte 5:} Calcula la probabilidad total de encontrar el \textbf{segundo} fotón (Copia) en el estado correcto $|H\rangle$.
+\end{ejercicio}
+
+\begin{solucion}{Parte 1 (Expansión por Linealidad)}
+    Queremos encontrar cómo transforma la máquina al estado de entrada general:
+    \[ |\Psi_{in}\rangle = |\psi\rangle|H\rangle|H\rangle = (\cos\theta|H\rangle + \sin\theta|V\rangle)|H\rangle|H\rangle \]
+    
+    Distribuimos el producto tensorial para trabajar con los estados base:
+    \[ |\Psi_{in}\rangle = \cos\theta|HHH\rangle + \sin\theta|VHH\rangle \]
+    
+    Aplicamos la transformación $U$ a cada término individualmente usando las ecuaciones:
+    
+    \textbf{1. Transformación del primer término ($|HHH\rangle$):}
+    \[ U|HHH\rangle = \sqrt{\frac{2}{3}}|HHH\rangle + \sqrt{\frac{1}{6}}|HVV\rangle + \sqrt{\frac{1}{6}}|VHV\rangle \]
+    Multiplicamos por su coeficiente $\cos\theta$:
+    \[ \text{Término 1} = \sqrt{\frac{2}{3}}\cos\theta|HHH\rangle + \sqrt{\frac{1}{6}}\cos\theta(|HVV\rangle + |VHV\rangle) \]
+    
+    \textbf{2. Transformación del segundo término ($|VHH\rangle$):}
+    \[ U|VHH\rangle = \sqrt{\frac{2}{3}}|VVV\rangle + \sqrt{\frac{1}{6}}|VHH\rangle + \sqrt{\frac{1}{6}}|HVH\rangle \]
+    Multiplicamos por su coeficiente $\sin\theta$:
+    \[ \text{Término 2} = \sqrt{\frac{2}{3}}\sin\theta|VVV\rangle + \sqrt{\frac{1}{6}}\sin\theta(|VHH\rangle + |HVH\rangle) \]
+    
+    \textbf{Resultado Final:}
+    Sumamos ambas contribuciones para obtener el estado de salida completo:
+    \begin{align}
+        |\Psi_{out}\rangle &= \cos\theta \left[ \sqrt{\frac{2}{3}}|HHH\rangle + \sqrt{\frac{1}{6}}(|HVV\rangle + |VHV\rangle) \right] \nonumber \\
+        &\quad + \sin\theta \left[ \sqrt{\frac{2}{3}}|VVV\rangle + \sqrt{\frac{1}{6}}(|VHH\rangle + |HVH\rangle) \right] \label{eq:sol_linealidad}
+    \end{align}
+\end{solucion}
+
+\begin{solucion}{Parte 2 (Expansión Componente a Componente)}
+    Para verificar la fórmula general, sustituimos explícitamente $|\psi\rangle = c|H\rangle + s|V\rangle$ y $|\psi^\perp\rangle = s|H\rangle - c|V\rangle$ (con $c=\cos\theta, s=\sin\theta$) en la expresión:
+    
+    \[ |\Psi_{gen}\rangle = \sqrt{\frac{2}{3}}|\psi\rangle^3 + \sqrt{\frac{1}{6}}|\psi\rangle|\psi^\perp\rangle^2 + \sqrt{\frac{1}{6}}|\psi^\perp\rangle|\psi\rangle|\psi^\perp\rangle \]
+    
+    Calculamos el coeficiente resultante para cada vector de la base sumando directamente las contribuciones de los tres términos:
+
+    \textbf{1. Coeficiente de $|HHH\rangle$:}
+    \[ \sqrt{\frac{2}{3}}c^3 + \sqrt{\frac{1}{6}}cs^2 + \sqrt{\frac{1}{6}}cs^2 = \sqrt{\frac{1}{6}}c(2c^2 + s^2 + s^2) = \sqrt{\frac{1}{6}}c(2) = \mathbf{\sqrt{\frac{2}{3}}c} \quad  \]
+
+    \textbf{2. Coeficiente de $|HHV\rangle$:}
+    \[ \sqrt{\frac{2}{3}}c^2s + \sqrt{\frac{1}{6}}c(-sc) + \sqrt{\frac{1}{6}}s(-c^2) = \sqrt{\frac{1}{6}}c^2s(2 - 1 - 1) = \mathbf{0} \quad  \]
+
+    \textbf{3. Coeficiente de $|HVH\rangle$:}
+    \[ \sqrt{\frac{2}{3}}c^2s + \sqrt{\frac{1}{6}}c(s)(-c) + \sqrt{\frac{1}{6}}(s)(s)(s) = \sqrt{\frac{1}{6}}s(2c^2 - c^2 + s^2) = \sqrt{\frac{1}{6}}s(c^2+s^2) = \mathbf{\sqrt{\frac{1}{6}}s} \quad  \]
+
+    \textbf{4. Coeficiente de $|HVV\rangle$:}
+    \[ \sqrt{\frac{2}{3}}cs^2 + \sqrt{\frac{1}{6}}c(-c)(-c) + \sqrt{\frac{1}{6}}s(s)(-c) = \sqrt{\frac{1}{6}}c(2s^2 + c^2 - s^2) = \sqrt{\frac{1}{6}}c(s^2+c^2) = \mathbf{\sqrt{\frac{1}{6}}c} \quad  \]
+
+    \textbf{5. Coeficiente de $|VHH\rangle$:}
+    \[ \sqrt{\frac{2}{3}}c^2s + \sqrt{\frac{1}{6}}s(s^2) + \sqrt{\frac{1}{6}}(-c)(c)(s) = \sqrt{\frac{1}{6}}s(2c^2 + s^2 - c^2) = \sqrt{\frac{1}{6}}s(c^2+s^2) = \mathbf{\sqrt{\frac{1}{6}}s} \quad  \]
+
+    \textbf{6. Coeficiente de $|VHV\rangle$:}
+    \[ \sqrt{\frac{2}{3}}cs^2 + \sqrt{\frac{1}{6}}s(-sc) + \sqrt{\frac{1}{6}}(-c)(-c)(-c) = \sqrt{\frac{1}{6}}c(2s^2 - s^2 + c^2) = \mathbf{\sqrt{\frac{1}{6}}c} \quad  \]
+
+    \textbf{7. Coeficiente de $|VVH\rangle$:}
+    \[ \sqrt{\frac{2}{3}}s^2c + \sqrt{\frac{1}{6}}s(-c)(s) + \sqrt{\frac{1}{6}}(-c)(s)(s) = \sqrt{\frac{1}{6}}s^2c(2 - 1 - 1) = \mathbf{0} \quad  \]
+
+    \textbf{8. Coeficiente de $|VVV\rangle$:}
+    \[ \sqrt{\frac{2}{3}}s^3 + \sqrt{\frac{1}{6}}s(-c)(-c) + \sqrt{\frac{1}{6}}(-c)(s)(-c) = \sqrt{\frac{1}{6}}s(2s^2 + c^2 + c^2) = \sqrt{\frac{1}{6}}s(2) = \mathbf{\sqrt{\frac{2}{3}}s} \quad  \]
+
+    Al reagrupar los coeficientes no nulos, recuperamos exactamente la expresión lineal obtenida en la Parte 1.
+\end{solucion}
+
+\begin{solucion}{Parte 3 (Tabla de Probabilidades)}
+    Para el caso específico $|\psi\rangle = |H\rangle$, usamos los coeficientes de la transformación:
+    \[ |HHH\rangle \xrightarrow{U} \sqrt{2/3}|HHH\rangle + \sqrt{1/6}|HVV\rangle + \sqrt{1/6}|VHV\rangle \]
+    
+    Elevando las amplitudes al cuadrado obtenemos las probabilidades:
+    
+    \begin{center}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Número} & \textbf{Resultado (Medición)} & \textbf{Probabilidad} \\
+        \hline
+        1 & $|H\rangle|H\rangle|H\rangle$ & $2/3$ \\
+        \hline
+        2 & $|H\rangle|H\rangle|V\rangle$ & $0$ \\
+        \hline
+        3 & $|H\rangle|V\rangle|H\rangle$ & $0$ \\
+        \hline
+        4 & $|H\rangle|V\rangle|V\rangle$ & $1/6$ \\
+        \hline
+        5 & $|V\rangle|H\rangle|H\rangle$ & $0$ \\
+        \hline
+        6 & $|V\rangle|H\rangle|V\rangle$ & $1/6$ \\
+        \hline
+        7 & $|V\rangle|V\rangle|H\rangle$ & $0$ \\
+        \hline
+        8 & $|V\rangle|V\rangle|V\rangle$ & $0$ \\
+        \hline
+    \end{tabular}
+    \end{center}
+\end{solucion}
+
+\begin{solucion}{Parte 4 (Probabilidad Original)}
+    Buscamos la probabilidad de que el \textbf{primer fotón} siga siendo $|H\rangle$. Sumamos las probabilidades de la columna derecha de la tabla anterior (donde el estado empieza con H):
+    
+    \[ P(1^{\text{er}}=H) = P(HHH) + P(HHV) + P(HVH) + P(HVV) \]
+    \[ P(1^{\text{er}}=H) = \frac{2}{3} + 0 + 0 + \frac{1}{6} = \frac{4}{6} + \frac{1}{6} = \frac{5}{6} \]
+    
+    Esto indica que el estado original ha sido ligeramente perturbado (de 1 a 0.833).
+\end{solucion}
+
+\begin{solucion}{Parte 5 (Fidelidad del Clon)}
+    Buscamos la probabilidad de que el \textbf{segundo fotón} (la copia) sea $|H\rangle$. Sumamos los renglones correspondientes de la tabla:
+    
+    \[ P(2^{\text{do}}=H) = P(HHH) + P(HHV) + P(VHH) + P(VHV) \]
+    \[ P(2^{\text{do}}=H) = \frac{2}{3} + 0 + 0 + \frac{1}{6} = \frac{5}{6} \]
+    
+    La fidelidad es idéntica a la del original ($5/6$), confirmando que la clonación es simétrica y óptima.
+\end{solucion}
+
+\begin{nota}{}
+   En la estrategia óptima, la probabilidad de que \textbf{ambos} clones salgan perfectos simultáneamente (estado $|HH\rangle$) es de $2/3$.
+    Es decir, la probabilidad de tener un éxito total en el par coincide con la fidelidad de la estrategia clásica. La gran ventaja cuántica es que, incluso cuando el par no es perfecto, el error está distribuido de tal forma (entrelazamiento) que la calidad individual de cada copia sube hasta el $83.3\%$.
+\end{nota}
+
+\section{Otros Procedimientos de Clonación Cuántica}
+
+La máquina de Bužek-Hillery ($1 \to 2$) es solo un caso particular. Existen generalizaciones importantes.
+
+\subsection{Clonación Simétrica y Asimétrica}
+
+Podemos clasificar los procedimientos según la fidelidad de las copias resultantes:
+
+\begin{itemize}
+    \item \textbf{Clonación Simétrica:} La máquina está diseñada para que todas las copias de salida ($M$ copias) tengan exactamente la misma fidelidad $F$. No hay distinción entre el original y las copias.
+    \item \textbf{Clonación Asimétrica:} Se permite que las copias tengan fidelidades distintas.
+    \begin{itemize}
+        \item Ejemplo   : No hacer nada. Una copia tiene $F=1$ (el original) y la otra tiene $F=0.5$ (ruido).
+        \item Aplicación: En criptografía, Eva podría querer generar una copia para ella con cierta información, pero manteniendo la copia que va hacia Bob con una fidelidad muy alta para evitar ser detectada.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Clonación Universal Simétrica $N \rightarrow M$}
+
+Si nos restringimos al caso simétrico, podemos generalizar el problema para tomar $N$ copias idénticas de entrada y producir $M$ copias de salida (con $M > N$).
+
+Se ha demostrado que la fidelidad óptima teórica para clonar qubits de manera universal (igual para todo estado) está dada por:
+
+\begin{equation}
+    F_{N\rightarrow M} = \frac{MN + M + N}{M(N+2)}
+\end{equation}
+
+Esta fórmula resume los límites fundamentales de la manipulación de información cuántica.
+
+\begin{ejercicio}{3.3: Verificación y Límites Asintóticos}
+    Utilizando la fórmula general, realice los siguientes cálculos:
+    
+    \textbf{1. Caso Base:} Verifique que para $N=1$ y $M=2$ se recupera el valor de la clonación de Bužek-Hillery.
+    
+    \textbf{2. Límite ($N \rightarrow \infty$):} Calcule el límite de la fidelidad cuando se tiene un número infinito de copias de entrada y se produce solo una copia extra ($M = N+1$). ¿Es este resultado esperado?
+    
+    \textbf{3. Límite de Duplicación:} Calcule el límite cuando $N \rightarrow \infty$ para el caso en que duplicamos el número total de copias ($M = 2N$).
+\end{ejercicio}
+
+\begin{solucion}{3.3}
+    \textbf{Parte 1: Caso Base ($N=1, M=2$)}
+    
+    Sustituimos directamente los valores en la fórmula general y simplificamos:
+    \[ F_{1\rightarrow 2} = \frac{(2)(1) + 2 + 1}{2(1+2)} = \frac{2 + 2 + 1}{2(3)} = \frac{5}{6} \]
+    Esto confirma que la fórmula general es consistente con la máquina de Bužek-Hillery.
+
+    \vspace{10pt}
+    \textbf{Parte 2: Límite ($M = N+1$ cuando $N \rightarrow \infty$)}
+    
+    Sustituimos $M = N+1$ y desarrollamos:
+    \begin{align*}
+        F_{N \to N+1} &= \frac{(N+1)N + (N+1) + N}{(N+1)(N+2)} \\
+        &= \frac{N^2 + N + N + 1 + N}{N^2 + 2N + N + 2} \\
+        &= \frac{N^2 + 3N + 1}{N^2 + 3N + 2}
+    \end{align*}
+    
+    Para calcular el límite cuando $N \to \infty$, dividimos por la potencia mayor ($N^2$):
+    \[ \lim_{N\to\infty} \frac{N^2 + 3N + 1}{N^2 + 3N + 2} = \lim_{N\to\infty} \frac{1 + \frac{3}{N} + \frac{1}{N^2}}{1 + \frac{3}{N} + \frac{2}{N^2}} = 1 \]
+    
+    Si tenemos infinitas copias de entrada, podemos determinar el estado con precisión perfecta y preparar una nueva copia perfecta.
+
+    \vspace{10pt}
+    \textbf{Parte 3: Límite de Duplicación ($M = 2N$ cuando $N \rightarrow \infty$)}
+    
+    Sustituimos $M = 2N$ y simplificamos:
+    \begin{align*}
+        F_{N \to 2N} &= \frac{(2N)N + (2N) + N}{(2N)(N+2)} \\
+        &= \frac{2N^2 + 3N}{2N^2 + 4N}
+    \end{align*}
+    
+    Tomamos el límite dividiendo por la potencia mayor ($N^2$):
+    \[ \lim_{N\to\infty} \frac{2N^2 + 3N}{2N^2 + 4N} = \lim_{N\to\infty} \frac{2 + \frac{3}{N}}{2 + \frac{4}{N}} = \frac{2}{2} = 1 \]
+    
+    Incluso si queremos duplicar el número de sistemas, si la cantidad de entrada es macroscópica, la fidelidad tiende a 1.
+\end{solucion}
+
+\section{Emisión Estimulada y Clonación Cuántica}
+
+Hasta ahora hemos hablado de máquinas teóricas de clonación. Sin embargo, la naturaleza posee un mecanismo físico real que implementa la clonación óptima: la \textbf{emisión estimulada}.
+
+Consideremos un átomo en un estado excitado. Eventualmente, este átomo decaerá al estado base emitiendo un fotón.
+\begin{itemize}
+    \item \textbf{Emisión Spontánea:} Si no hay otros fotones cerca, el átomo emite el fotón en una polarización aleatoria. Digamos que la probabilidad de emitir $|H\rangle$ es $p$ y la de emitir $|V\rangle$ es también $p$.
+    \item \textbf{Emisión Estimulada:} Si ya existe un fotón presente en el estado $|H\rangle$ pasando cerca del átomo, la probabilidad de que el átomo emita su fotón también en el estado $|H\rangle$ aumenta.
+\end{itemize}
+
+Einstein predijo que la presencia de un fotón $|H\rangle$ duplica la probabilidad de emisión en ese mismo estado, mientras que la probabilidad de emitir en el estado ortogonal $|V\rangle$ permanece inalterada.
+
+Este proceso es la base del funcionamiento del LASER (Light Amplification by Stimulated Emission of Radiation) y, efectivamente, actúa como una máquina de clonación óptima con fidelidad $5/6$.
+
+\begin{ejercicio}{El Láser como Clonadora}
+    Supongamos un modelo simplificado donde enviamos un fotón en estado $|H\rangle$ a un átomo excitado.
+    
+    Sabemos que:
+    \begin{itemize}
+        \item La probabilidad base (espontánea) de emitir $|V\rangle$ es $p$.
+        \item La probabilidad de emitir $|H\rangle$ se ve estimulada y aumenta a $2p$.
+    \end{itemize}
+    
+    Considerando solo los casos en los que el átomo efectivamente emite un fotón (tenemos 2 fotones al final):
+    
+    \textbf{Parte 1:} Calcule la probabilidad de que los dos fotones estén en el estado $|H\rangle$ y la probabilidad de tener uno $|H\rangle$ y uno $|V\rangle$.
+    
+    \textbf{Parte 2:} Si seleccionamos uno de los dos fotones resultantes al azar y medimos su polarización, verifique que la probabilidad de encontrarlo en el estado original $|H\rangle$ (fidelidad) es $5/6$.
+\end{ejercicio}
+
+\begin{solucion}{3.4}
+    \textbf{Parte 1: Probabilidades de los Pares}
+    
+    Según el planteamiento físico, la emisión espontánea base tiene probabilidad $p$. Al estimular con un fotón $|H\rangle$:
+    \begin{itemize}
+        \item La probabilidad de emitir $|H\rangle$ aumenta a $2p$ (estimulación).
+        \item La probabilidad de emitir $|V\rangle$ permanece en $p$ (espontánea).
+    \end{itemize}
+    
+    \textit{Nota de Normalización:} La suma de estos pesos es $2p + p = 3p$. Para trabajar con probabilidades reales (que sumen 1), debemos normalizar dividiendo cada peso por el total. Esto elimina la dependencia de $p$:
+    
+    \begin{itemize}
+        \item \textbf{Probabilidad del par $|HH\rangle$:}
+        \[ P(HH) = \frac{\text{Peso de } H}{\text{Peso Total}} = \frac{2p}{3p} = \mathbf{\frac{2}{3}} \]
+        
+        \item \textbf{Probabilidad del par $|HV\rangle$:}
+        \[ P(HV) = \frac{\text{Peso de } V}{\text{Peso Total}} = \frac{p}{3p} = \mathbf{\frac{1}{3}} \]
+    \end{itemize}
+
+    \vspace{10pt}
+    \textbf{Parte 2: Fidelidad (Un solo fotón)}
+    
+    Seleccionamos un fotón al azar de la pareja resultante. Queremos la probabilidad de que este fotón sea $|H\rangle$. Usamos la probabilidad total condicionada a los dos casos anteriores:
+    
+    \[ P(\text{medir } H) = P(\text{medir } H | HH)P(HH) + P(\text{medir } H | HV)P(HV) \]
+    
+    Analizamos las probabilidades condicionales:
+    \begin{enumerate}
+        \item Si el par es $|HH\rangle$ (ocurre $2/3$ de las veces), cualquier fotón que tome será $|H\rangle$ con seguridad ($100\%$).
+        \item Si el par es $|HV\rangle$ (ocurre $1/3$ de las veces), al tomar uno al azar tengo $50\%$ de probabilidad de que sea el $|H\rangle$ y $50\%$ de que sea el $|V\rangle$.
+    \end{enumerate}
+    
+    Sustituimos los valores:
+    \begin{align*}
+        P(\text{medir } H) &= (1) \cdot \left( \frac{2}{3} \right) + \left( \frac{1}{2} \right) \cdot \left( \frac{1}{3} \right) \\
+        &= \frac{2}{3} + \frac{1}{6} \\
+        &= \frac{4}{6} + \frac{1}{6} \\
+        &= \mathbf{\frac{5}{6}}
+    \end{align*}
+    
+    \textbf{Conclusión:} La emisión estimulada produce una fidelidad de $5/6$, coincidiendo exactamente con el límite teórico de la máquina de clonación óptima.
+\end{solucion}

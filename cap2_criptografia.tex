@@ -1,0 +1,388 @@
+\chapter{Criptografía Cuántica}
+
+\section{Algoritmos clásicos}
+La criptografía es el arte de enviar mensajes crípticos para una comunicación segura. Su objetivo es prevenir que un tercero (un espía, \textbf{Eve}) intercepte un mensaje entre un emisor (\textbf{Alicia}) y un receptor (\textbf{Beto}). El proceso sistemático de codificar y decodificar mensajes se llama \textbf{protocolo criptográfico}.
+
+Existen dos clases principales de protocolos:
+
+\begin{itemize}
+    \item \textbf{Protocolos de clave pública:} Usados para transmitir de un emisor a muchos receptores. Usualmente emplean el algoritmo \textbf{RSA}, que basa su seguridad en la dificultad computacional de factorizar números grandes en números primos.
+    \item \textbf{Protocolos de clave privada:} Usados para comunicación entre dos partes que comparten una \textbf{clave secreta}. Estos protocolos son seguros sin suposiciones sobre el poder computacional de Eve, pero tienen el desafío de cómo distribuir esa clave secreta sin que sea interceptada.
+\end{itemize}
+
+Aquí es donde entra la física cuántica, abriendo un nuevo campo llamado \textbf{distribución de clave cuántica} (Quantum Key Distribution, QKD).
+
+\subsection{El Algoritmo RSA}
+
+El algoritmo RSA es la base de la criptografía de clave pública. Su funcionamiento se basa en la dificultad de la factorización de números enteros.
+
+\begin{teorema}{RSA (Rivest Shamir Adleman)}
+    El proceso general es el siguiente:
+    \begin{enumerate}
+        \item El receptor, \textbf{Beto}, elige dos números primos grandes, $p$ y $q$.
+        \item Beto calcula $N = p \cdot q$ y un exponente público $e$ (que no tiene divisores comunes con $(p-1)(q-1)$).
+        \item Beto publica su clave pública $(N, e)$.
+        \item La emisora, \textbf{Alicia}, usa $N$ y $e$ para codificar el mensaje que quiere enviar.
+        \item Para decodificar el mensaje, se debe conocer $p$ y $q$.
+    \end{enumerate}
+\end{teorema}
+
+\subsubsection{Ejemplo Práctico de RSA: Enviando "Hi"}
+
+Supongamos que Alicia quiere enviar el mensaje ''Hi'' a Beto usando RSA. Usaremos números pequeños para ilustrar el proceso.
+
+\textbf{1. Generación de Claves (Beto):}
+\begin{itemize}
+    \item Beto elige dos primos: $p = 11$ y $q = 3$.
+    \item Calcula el módulo: $N = p \cdot q = 11 \cdot 3 = 33$.
+    \item Calcula la función Phi de Euler: $\phi(N) = (p-1)(q-1) = 10 \cdot 2 = 20$.
+    \item Elige un exponente público $e$: Debe ser coprimo con 20. Elige $e = 3$.
+    \item Calcula su exponente privado $d$: Debe cumplir $d \cdot e \equiv 1 \pmod{20}$.
+    \[ 7 \cdot 3 = 21 \equiv 1 \pmod{20} \implies d = 7 \]
+    \item \textbf{Clave Pública de Beto:} $(N=33, e=3)$.
+    \item \textbf{Clave Privada de Beto:} $(d=7)$.
+\end{itemize}
+
+\textbf{2. Encriptación (Alicia):}
+Alicia convierte su mensaje ''Hi'' a números. Digamos que usa un esquema simple donde H=8 e i=9.
+\begin{itemize}
+\item Para la letra 'H' ($m_1 = 8$):
+   \[ 
+   c_1 \equiv m_1^e \pmod{N} \quad \rightarrow \quad 8^3 \bmod 33 = 512 \bmod 33 = 17 
+   \]
+    \item Para la letra 'i' ($m_2 = 9$):
+    \[ c_2 \equiv m_2^e \pmod{N} \quad \rightarrow \quad 9^3 \bmod{33} = 729 \bmod{33} = 3 \]
+\end{itemize}
+Alicia envía el mensaje cifrado: \textbf{17, 3}.
+
+\textbf{3. Decriptación (Beto):}
+Beto recibe ''17, 3'' y usa su clave privada $d=7$.
+\begin{itemize}
+    \item Recupera la primera letra ($c_1 = 17$):
+    \[ m_1 \equiv c_1^d \pmod{N} \equiv 17^7 \pmod{33} \]
+    Calculando $17^7 = 410,338,673$. Al dividir por 33, el residuo es \textbf{8} (que corresponde a 'H').
+    \item Recupera la segunda letra ($c_2 = 3$):
+    \[ m_2 \equiv c_2^d \pmod{N} \equiv 3^7 \pmod{33} \]
+    Calculando $3^7 = 2,187$. Al dividir por 33, el residuo es \textbf{9} (que corresponde a 'i').
+\end{itemize}
+¡Beto ha recuperado el mensaje ''Hi''!
+
+La seguridad del algoritmo RSA radica en la dificultad de una computadora en factorizar números enteros con cadenas largas de dígitos, dependiendo de la seguridad se utilizan claves con 1024 bits, 2048 bits o 3072 bits lo que equivaldría a tener que descomponer números de aproximadamente 309, 617 y 925 dígitos. Para una computadora convencional, factorizar una clave con 2048 bits es una tarea imposible que \textbf{tomaría más tiempo que la edad del universo}.
+
+Para romper una clave RSA-2048, el número de operaciones básicas requeridas ($N_{ops}$) se estima en aproximadamente $2^{112}$.
+
+Usando una supercomputadora capaz de realizar $10^{18}$ operaciones por segundo (un trillón de cálculos por segundo equivalente a 1 ExaFLOP).
+
+\[
+\begin{aligned}
+    N_{ops} &\approx 2^{112} \approx 5.19 \times 10^{33} \text{ operaciones} \\
+    v_{proc} &\approx 10^{18} \text{ ops/s}
+\end{aligned}
+\]
+
+El tiempo $\tau$ para completar la tarea sería:
+
+\[
+\tau = \frac{N_{ops}}{v_{proc}} = \frac{5.19 \times 10^{33}}{10^{18}} \approx 5.19 \times 10^{15} \text{ s}
+\]
+
+Convirtiendo a años (considerando $1 \text{ año} \approx 3.15 \times 10^7 \text{ s}$):
+
+\[
+\tau \approx \frac{5.19 \times 10^{15}}{3.15 \times 10^7} \approx 1.6 \times 10^8 \text{ años}
+\]
+
+Incluso con esta capacidad de cómputo extrema, factorizar el número tomaría más de \textbf{160 millones de años}.
+
+
+\subsection{One-Time Pad (OTP)}
+Se puede probar que si Alicia y Beto comparten una clave secreta, pueden comunicarse de forma segura. El protocolo \textbf{One-Time Pad} (libreta de un solo uso) funciona así:
+
+\begin{enumerate}
+    \item \textbf{Conversión a bits:} Alicia convierte su mensaje (ej. ''Hi'') en una cadena de $N$ bits, $\mathcal{M}$, usando un esquema como ASCII (8 bits por letra).
+    \item \textbf{Codificación (XOR):} Alicia toma su mensaje $\mathcal{M}$ y la clave secreta $\mathcal{K}$ (de longitud $N$) y los suma bit a bit usando un sistema binario donde $1+1=0$. Esto crea el mensaje críptico $\mathcal{X}$.
+    \begin{equation}
+        \mathcal{X} = \mathcal{M} \oplus \mathcal{K}
+    \end{equation}
+    \item \textbf{Envío:} Alicia envía $\mathcal{X}$ a Beto.
+\end{enumerate}
+
+\begin{ejercicio}{2.1: Seguridad del One-Time Pad}
+    Demuestre que:
+    \begin{enumerate}
+        \item Beto puede recuperar el mensaje $\mathcal{M}$ operando $\mathcal{X} \oplus \mathcal{K}$.
+        \item La cadena $\mathcal{X}$ es aleatoria y no contiene información sobre $\mathcal{M}$ si $\mathcal{K}$ es desconocida.
+    \end{enumerate}
+\end{ejercicio}
+
+\begin{solucion}{2.1}
+    \begin{enumerate}
+        \item Usando las propiedades de la operación XOR ($\oplus$), donde $A \oplus A = 0$ y $A \oplus 0 = A$:
+        \[
+            \mathcal{X} \oplus \mathcal{K} = (\mathcal{M} \oplus \mathcal{K}) \oplus \mathcal{K} = \mathcal{M} \oplus (\mathcal{K} \oplus \mathcal{K}) = \mathcal{M} \oplus 0 = \mathcal{M}
+        \]
+        Por lo tanto, Beto recupera el mensaje original $\mathcal{M}$.
+        \item Si $\mathcal{K}$ es una clave aleatoria desconocida, para cualquier bit $m_i$ de $\mathcal{M}$, el bit $x_i$ de $\mathcal{X}$ tiene la misma probabilidad de ser 0 o 1, independientemente del valor de $m_i$. Por lo tanto, $\mathcal{X}$ no contiene ninguna información sobre $\mathcal{M}$ si $\mathcal{K}$ es desconocida.
+    \end{enumerate}
+\end{solucion}
+
+Este método es \textbf{incondicionalmente seguro}: incluso si Eve tiene una computadora infinitamente rápida, ella no tiene nada que calcular.
+
+\begin{definicion}{One-Time Pad}
+    El protocolo se llama ''one-time pad'' porque la clave $\mathcal{K}$ solo puede usarse \textbf{una vez}. Si la clave se recicla, Eve puede encontrar patrones y deducir la clave, como ocurrió durante la Segunda Guerra Mundial con el Proyecto Venona. El protocolo es seguro solo si se genera una nueva clave para cada comunicación.
+\end{definicion}
+
+\subsection{Distribución de Clave Cuántica (QKD)}
+El problema central de la criptografía de clave privada es cómo distribuir la clave $\mathcal{K}$ de forma segura, ya que los métodos clásicos no permiten saber si Eve está espiando.
+
+La solución cuántica se basa en el hecho de que \textbf{medir un estado cuántico lo altera}. Si Alicia envía fotones polarizados y Eve intenta medirlos, su intervención modificará los estados, introduciendo errores que Alicia y Beto pueden detectar al comprobar si el resultado de Beto corresponde al estado enviado por Alicia. Si no se observa error, la clave es secreta.
+
+La física cuántica ayuda a \textbf{distribuir la clave}. El mensaje en sí se envía usando el protocolo clásico de one-time pad.
+
+\section{El Protocolo BB84}
+El protocolo BB84, propuesto por Bennett y Brassard en 1984, fue el primer protocolo de QKD.
+
+\subsubsection{Pasos del protocolo}
+El protocolo BB84 consta de los siguientes pasos:
+
+\begin{enumerate}
+    \item \textbf{Comunicación Cuántica}:
+    Alicia envía fotones polarizados a Beto, eligiendo aleatoriamente una de dos bases para la polarización.
+    \begin{itemize}
+        \item \textbf{Base Z (Rectilínea):} $|0_z\rangle = |H\rangle$, $|1_z\rangle = |V\rangle$.
+        \item \textbf{Base X (Diagonal):} $|0_x\rangle = |+\rangle$, $|1_x\rangle = |-\rangle$.
+    \end{itemize}
+    Beto, sin saber la base de Alicia, elige aleatoriamente una base (Z o X) para medir cada fotón.
+    
+    \item \textbf{Reconciliación de Bases}:
+    Alicia y Beto revelan públicamente la base que usaron para cada bit. \textbf{Descartan} los bits donde sus bases fueron diferentes (donde no había correlación). Los bits restantes forman la \textbf{''clave en bruto''} (raw key).
+    
+    \item \textbf{Post-procesamiento Clásico}:
+    Se aplica Corrección de Errores (EC) para eliminar discrepancias entre sus listas. Esto les da la cantidad de error (QBER). Si el error es pequeño, aplican Amplificación de Privacidad (PA) para hacer despreciable la información de Eve. Si el error es demasiado grande, se \textbf{descarta la clave}. El protocolo garantiza que si se produce una clave, esta es segura.
+\end{enumerate}
+
+\subsubsection{Estadísticas de Medición y Detección de Eve}
+
+\begin{ejercicio}{2.2: Caso Ideal (Sin Eve)}
+    Hay un total de 16 combinaciones de bases de Alicia y Beto. Verifique que después de la reconciliación de bases, Alicia y Beto comparten una clave secreta idéntica.
+\end{ejercicio}
+
+\begin{solucion}{2.2}
+    La tabla completa de probabilidades (donde H $\equiv |0_z\rangle$, V $\equiv |1_z\rangle$, + $\equiv |0_x\rangle$, - $\equiv |1_x\rangle$) es:
+    \begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Alicia envía} & \textbf{Beto mide... y encuentra...} & \textbf{Probabilidad} \\ \hline
+        $|0_z\rangle$ & $Z \to |0_z\rangle$ & 1 \\
+        $|0_z\rangle$ & $Z \to |1_z\rangle$ & 0 \\
+        $|0_z\rangle$ & $X \to |0_x\rangle$ & 1/2 \\
+        $|0_z\rangle$ & $X \to |1_x\rangle$ & 1/2 \\ \hline
+        $|1_z\rangle$ & $Z \to |0_z\rangle$ & 0 \\
+        $|1_z\rangle$ & $Z \to |1_z\rangle$ & 1 \\
+        $|1_z\rangle$ & $X \to |0_x\rangle$ & 1/2 \\
+        $|1_z\rangle$ & $X \to |1_x\rangle$ & 1/2 \\ \hline
+        $|0_x\rangle$ & $Z \to |0_z\rangle$ & 1/2 \\
+        $|0_x\rangle$ & $Z \to |1_z\rangle$ & 1/2 \\
+        $|0_x\rangle$ & $X \to |0_x\rangle$ & 1 \\
+        $|0_x\rangle$ & $X \to |1_x\rangle$ & 0 \\ \hline
+        $|1_x\rangle$ & $Z \to |0_z\rangle$ & 1/2 \\
+        $|1_x\rangle$ & $Z \to |1_z\rangle$ & 1/2 \\
+        $|1_x\rangle$ & $X \to |0_x\rangle$ & 0 \\
+        $|1_x\rangle$ & $X \to |1_x\rangle$ & 1 \\ \hline
+    \end{tabular}
+    \end{center}
+    En la reconciliación de bases, se descartan todas las mediciones donde la probabilidad era $1/2$. En los 8 casos restantes (bases coincidentes), la probabilidad es 1 o 0, lo que significa que Beto mide perfectamente el bit que Alicia envió, y su clave en bruto es idéntica.
+\end{solucion}
+
+Ahora, consideramos un ataque específico de Eve: el ataque de \textbf{interceptar-reenviar} (intercept-resend).
+
+\begin{definicion}{Ataque Interceptar-Reenviar}
+    Eve intercepta el fotón de Alicia, mide en una base aleatoria (Z o X), y luego envía un \textbf{nuevo} fotón a Beto, preparado en el estado que ella midió.
+\end{definicion}
+
+\begin{ejercicio}{2.3: Estadísticas del Ataque Interceptar-Reenviar}
+    Complete la tabla anterior tomando en cuenta la presencia de Eve y responda las siguientes preguntas:
+    \begin{enumerate}
+        \item ¿Por qué es necesario usar dos bases?
+        \item ¿Cómo detectan Alicia y Beto la presencia de Eve?
+    \end{enumerate}
+\end{ejercicio}
+
+\begin{solucion}{2.3}
+    \textbf{Tabla de probabilidades del ataque Interceptar-Reenviar} (Solo cuando Alicia y Beto coinciden en la Base Z):
+    $P_{\text{final}} = P_{\text{Eve}} \times P_{\text{Beto}}$
+    \begin{center}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        \textbf{No.} & \textbf{Alicia envía} & \textbf{Eve} & $\mathbf{P_{\text{Eve}}}$ & \textbf{Beto} & $\mathbf{P_{\text{Beto}}}$ & $\mathbf{P_{\text{final}}}$ \\ \hline
+        1 & $|0_z\rangle$ & $Z \to |0_z\rangle$ & 1 & $Z \to |0_z\rangle$ & 1 & 1 \\
+        2 & $|0_z\rangle$ & $Z \to |0_z\rangle$ & 1 & $Z \to |1_z\rangle$ & 0 & 0 \\
+        3 & $|0_z\rangle$ & $Z \to |1_z\rangle$ & 0 & $Z \to |0_z\rangle$ & 1 & 0 \\
+        4 & $|0_z\rangle$ & $Z \to |1_z\rangle$ & 0 & $Z \to |1_z\rangle$ & 0 & 0 \\ \hline
+        5 & $|0_z\rangle$ & $X \to |0_x\rangle$ & 1/2 & $Z \to |0_z\rangle$ & 1/2 & 1/4 \\
+        6 & $|0_z\rangle$ & $X \to |0_x\rangle$ & 1/2 & $Z \to |1_z\rangle$ & 1/2 & 1/4 \\
+        7 & $|0_z\rangle$ & $X \to |1_x\rangle$ & 1/2 & $Z \to |0_z\rangle$ & 1/2 & 1/4 \\
+        8 & $|0_z\rangle$ & $X \to |1_x\rangle$ & 1/2 & $Z \to |1_z\rangle$ & 1/2 & 1/4 \\ \hline
+        9 & $|1_z\rangle$ & $Z \to |0_z\rangle$ & 0 & $Z \to |0_z\rangle$ & 0 & 0 \\
+        10 & $|1_z\rangle$ & $Z \to |0_z\rangle$ & 0 & $Z \to |1_z\rangle$ & 1 & 0 \\
+        11 & $|1_z\rangle$ & $Z \to |1_z\rangle$ & 1 & $Z \to |0_z\rangle$ & 0 & 0 \\
+        12 & $|1_z\rangle$ & $Z \to |1_z\rangle$ & 1 & $Z \to |1_z\rangle$ & 1 & 1 \\ \hline
+        13 & $|1_z\rangle$ & $X \to |0_x\rangle$ & 1/2 & $Z \to |0_z\rangle$ & 1/2 & 1/4 \\
+        14 & $|1_z\rangle$ & $X \to |0_x\rangle$ & 1/2 & $Z \to |1_z\rangle$ & 1/2 & 1/4 \\
+        15 & $|1_z\rangle$ & $X \to |1_x\rangle$ & 1/2 & $Z \to |0_z\rangle$ & 1/2 & 1/4 \\
+        16 & $|1_z\rangle$ & $X \to |1_x\rangle$ & 1/2 & $Z \to |1_z\rangle$ & 1/2 & 1/4 \\ \hline
+    \end{tabular}
+    \end{center}
+    \textbf{Respuestas:}
+    \begin{enumerate}
+        \item \textbf{Necesidad de dos bases:} Si solo se usara una base, Eve podría usar siempre esa misma base para medir y determinaría todos los bits sin introducir errores. Al usar dos bases, Eve solo usa la base correcta la mitad del tiempo en promedio, por lo que solo puede determinar con precisión la mitad de la clave.
+        
+        \item \textbf{Detección de Eve:} Alicia y Beto detectan a Eve comparando públicamente una parte de sus bits de la clave en bruto. Si los bits son diferentes a pesar de haber usado la misma base, hay una alta probabilidad de que Eve haya interceptado y enviado un bit incorrecto. El error introducido por el ataque de Eve (QBER) es la señal de su presencia.
+    \end{enumerate}
+\end{solucion}
+
+\subsubsection{Extracción de la Clave Secreta y Entropía de Shannon}
+
+Para saber si nuestra clave es segura, necesitamos medir cuánta ''información'' ha robado Eve. Pero, ¿cómo medimos la información físicamente?.
+
+\begin{definicion}{Entropía de Shannon}
+    Imagina que lanzas una moneda trucada que siempre cae en ''Cara''. ¿Cuánta información ganas al ver el resultado? Ninguna, ya sabías qué iba a pasar.
+    
+    Ahora imagina una moneda justa. El resultado es totalmente incierto. Al verla, ganas máxima información.
+    
+    Shannon definió la \textbf{Entropía} ($H$) como una medida de esa incertidumbre previa (o la ''sorpresa'' media al ver el resultado).
+    \begin{equation}
+        H(X) = - \sum p_i \log_2(p_i)
+    \end{equation}
+\end{definicion}
+
+
+
+\textbf{¿Por qué logaritmos y por qué base 2?}
+\begin{itemize}
+    \item \textbf{¿Por qué logaritmos?} La información debe ser aditiva. Si tienes dos eventos independientes (como lanzar dos monedas), la cantidad total de posibilidades se multiplica ($2 \times 2 = 4$), pero la ''información'' intuitivamente debería sumarse (tienes 2 bits de datos). La única función que transforma productos en sumas es el logaritmo: $\log(ab) = \log a + \log b$.
+    \item \textbf{¿Por qué base 2?} Porque la unidad más simple de información es una elección entre dos opciones (Sí/No, 0/1). Al usar base 2, medimos la información en \textbf{bits}. $\log_2(2) = 1$ bit.
+\end{itemize}
+
+Para nuestro caso binario (probabilidad de error $Q$ y de acierto $1-Q$), la entropía es:
+\begin{equation}
+    h(Q) = -Q \log_2 Q - (1-Q) \log_2 (1-Q)
+\end{equation}
+
+La seguridad del protocolo se basa en una carrera de información. Definimos la \textbf{Información Mutua} $I(A; B)$ como cuántos bits de clave comparten Alicia y Beto realmente.
+\begin{equation}
+    I(A; B) = 1 - h(Q)
+\end{equation}
+Si el error $Q$ es 0, $h(0)=0$ y comparten 1 bit completo. Si $Q=0.5$ (ruido total), $h(0.5)=1$ y comparten $1-1=0$ bits.
+
+Para que la clave sea segura, la información que comparte Beto con Alicia debe ser mayor que la que Eve ha logrado robar ($I(A; E)$).
+\[ I(A; B) > I(A; E) \]
+
+\begin{ejercicio}{2.4: El Límite de Seguridad}
+    En el ataque de interceptar-reenviar, Eve introduce un error (QBER) en la clave de Beto, pero a cambio obtiene información.
+    \begin{enumerate}
+        \item Calcule cuánta información obtiene Eve, $I(A; E)$, en promedio por cada bit.
+        \item Calcule el QBER ($Q$) que este ataque produce.
+        \item Usando la desigualdad $I(A; B) > I(A; E)$, determine si Alicia y Beto pueden generar una clave segura bajo este ataque constante.
+    \end{enumerate}
+\end{ejercicio}
+
+\begin{solucion}{2.4}
+    
+    \begin{enumerate}
+        \item \textbf{Información de Eve:}
+        Eve mide el fotón.
+        \begin{itemize}
+            \item 50\% de las veces acierta la base $\to$ Sabe el bit perfectamente ($I=1$).
+            \item 50\% de las veces falla la base $\to$ Tiene un resultado aleatorio no correlacionado con Alicia ($I=0$).
+        \end{itemize}
+        Promedio: $I(A; E) = 0.5 \times 1 + 0.5 \times 0 = \mathbf{0.5 \text{ bits}}$.
+        
+        \item \textbf{Error Producido ($Q$):}
+        El error ocurre solo si Eve elige la base incorrecta (50\%) Y ADEMÁS Beto mide en la base correcta pero obtiene el resultado opuesto debido al cambio de estado (50\%).
+        \[ Q = 0.5 \times 0.5 = 0.25 \quad (25\%) \]
+        
+        \item \textbf{Balance de Seguridad:}
+        Calculamos la información restante entre Alicia y Beto con un error del 25\%:
+        \[ I(A; B) = 1 - h(0.25) \]
+        Usando la fórmula de entropía: $h(0.25) \approx 0.81$ bits.
+        \[ I(A; B) \approx 0.19 \text{ bits} \]
+        
+        Comparando:
+        \[ I(A; B) (0.19) < I(A; E) (0.5) \]
+        
+        \textbf{Conclusión:} Eve sabe más sobre la clave que Beto. En esta situación, es imposible destilar una clave segura. El protocolo se detiene.
+        
+    \end{enumerate}
+\end{solucion}
+
+\subsection{Post-Procesamiento: Corrección de Errores}
+
+Si el error es bajo (digamos, $Q < 11\%$), Alicia y Beto tienen ventaja, pero sus claves aún no son idénticas. Necesitan corregir los errores sin revelarle la clave a Eve.
+El método estándar es comparar la \textbf{paridad} de bloques de bits.
+
+\begin{ejercicio}{2.5: Aumentando la coincidencia}
+    Alicia y Beto toman dos bits de sus claves ($a_1, a_2$ y $b_1, b_2$). Anuncian públicamente la paridad $a_1 \oplus a_2$ y $b_1 \oplus b_2$ (es decir, si la suma es par o impar).
+    Si las paridades coinciden, conservan el primer bit y descartan el segundo. Si no coinciden, descartan ambos.
+    
+    Sea $p$ la probabilidad de que un bit sea correcto ($p = 1-Q$). Demuestre que la probabilidad de que el bit conservado sea correcto ($p'$) es mayor que la original ($p$).
+\end{ejercicio}
+
+\begin{solucion}{2.5}
+    Analicemos los casos donde las paridades coinciden (que es cuando aceptamos el bloque):
+    \begin{itemize}
+        \item \textbf{Caso Bueno:} Ambos bits eran correctos. Probabilidad: $p \times p = p^2$.
+        \item \textbf{Caso Malo:} Ambos bits eran erróneos (error + error = paridad correcta). Probabilidad: $(1-p)(1-p)$.
+    \end{itemize}
+    
+    La probabilidad de que el bloque haya sido aceptado es la suma total: $P_{total} = p^2 + (1-p)^2$.
+    
+    De esos casos aceptados, la fracción que realmente es "buena" (Caso Bueno) es:
+    \begin{equation}
+        p' = \frac{\text{Probabilidad Caso Bueno}}{\text{Probabilidad Total}} = \frac{p^2}{p^2 + (1-p)^2}
+    \end{equation}
+    
+    Si probamos con un ejemplo numérico, digamos que la coincidencia inicial es $p=0.9$ (90\%):
+    \[ p' = \frac{0.9^2}{0.9^2 + 0.1^2} = \frac{0.81}{0.81 + 0.01} = \frac{0.81}{0.82} \approx 0.988 \]
+    Hemos pasado del 90\% de exactitud al 98.8\%. Repitiendo esto, la coincidencia tiende rápidamente al 100\%.
+\end{solucion}
+
+\subsection{Amplificación de Privacidad}
+
+Después de corregir errores, Alicia y Beto tienen claves idénticas, pero Eve aún podría saber algunos fragmentos (recuerda que $I(A;E)$ no era cero).
+El paso final es reducir el conocimiento de Eve. Usamos la propiedad "mezcladora" de la operación XOR.
+
+
+
+Si sumas (XOR) un bit que conoces con certeza con un bit que es totalmente aleatorio, el resultado es totalmente aleatorio.
+
+\begin{ejercicio}{2.6: La destrucción de la información de Eve}
+    Supongamos que Eve sabe el valor de un bit con probabilidad $q_n$. Alicia y Beto generan un nuevo bit haciendo XOR de dos bits anteriores: $k_{new} = k_1 \oplus k_2$.
+    
+    Demuestre que el conocimiento de Eve sobre este nuevo bit ($q_{n+1}$) disminuye, acercándose a 0.5 (pura adivinanza).
+\end{ejercicio}
+
+\begin{solucion}{2.6}
+    Para que Eve sepa correctamente el valor de $k_{new}$, necesita saber la paridad de los bits originales. Ella acierta si:
+    \begin{enumerate}
+        \item Acierta el valor de ambos bits $k_1$ y $k_2$. Probabilidad: $q_n \times q_n = q_n^2$.
+        \item Se equivoca en ambos bits (dos errores se cancelan en XOR). Probabilidad: $(1-q_n)(1-q_n)$.
+    \end{enumerate}
+    
+    Su nueva probabilidad de acierto es:
+    \begin{equation}
+        q_{n+1} = q_n^2 + (1-q_n)^2
+    \end{equation}
+    
+    Analicemos qué pasa si Eve sabe ''algo'' pero no todo, por ejemplo $q_n = 0.9$ (sabe el 90\%):
+    \[ q_{n+1} = (0.9)^2 + (0.1)^2 = 0.81 + 0.01 = 0.82 \]
+    Su conocimiento bajó del 90\% al 82\%.
+    
+    Si repetimos el proceso ($q_n = 0.82$):
+    \[ q_{n+2} = (0.82)^2 + (0.18)^2 \approx 0.67 + 0.03 = 0.70 \]
+    Bajó al 70\%.
+    
+    Con cada iteración, la probabilidad de Eve cae drásticamente hacia 0.5. Cuando la probabilidad es 0.5, significa que Eve está adivinando al azar: su información es cero. La clave es ahora segura.
+\end{solucion}

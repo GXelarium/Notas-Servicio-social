@@ -1,0 +1,512 @@
+\chapter{Polarización}
+\section{Polarización de un haz de luz}
+
+\subsection{Definición y Medición Básica}
+
+\begin{definicion}{Polarización}
+    La luz es una onda electromagnética, y la \textbf{polarización} describe la dirección en la que oscila su campo eléctrico, siempre de forma perpendicular a la dirección de propagación. Para medirla, utilizamos un \textbf{polarizador}, un material que actúa como un filtro, permitiendo el paso preferencial de la luz polarizada a lo largo de un eje específico.
+\end{definicion}
+
+Si un haz de luz de intensidad $I$ y polarización a un ángulo $\alpha$ respecto al eje de un polarizador incide sobre él, la intensidad se descompone en una componente transmitida ($I_T$) y una reflejada o absorbida ($I_R$).
+
+\begin{teorema}{Ley de Malus}
+    Por conservación de la energía, $I = I_T + I_R$. La intensidad de la luz transmitida a través de un polarizador está dada por:
+    \begin{equation}
+        I_T = I \cos^2\alpha
+    \end{equation}
+    Y la intensidad reflejada (o absorbida) es:
+    \begin{equation}
+        I_R = I \sin^2\alpha
+    \end{equation}
+    Se puede verificar que $I_T + I_R = I(\cos^2\alpha + \sin^2\alpha) = I$.
+\end{teorema}
+
+\subsection{Serie de Polarizadores}
+
+Si se coloca una serie de dos polarizadores, el resultado depende de su orientación relativa. Si ambos polarizadores tienen sus ejes alineados, la luz transmitida por el primero también será transmitida por el segundo, de modo que $I_{T2} = I_{T1}$. En cambio, si sus ejes son perpendiculares (por ejemplo, uno horizontal y el otro vertical), la luz que atraviesa el primer polarizador será completamente bloqueada por el segundo, resultando en una intensidad final de cero.
+
+Surge un fenómeno contraintuitivo y sorprendente cuando se inserta un tercer polarizador entre los dos polarizadores perpendiculares. Si el primer polarizador es horizontal y el tercero es vertical, al colocar un segundo polarizador con su eje orientado a $\frac{\pi}{4}$ (45°) con respecto a la horizontal, la luz que antes era bloqueada ahora puede pasar. El proceso es el siguiente:
+\begin{enumerate}
+    \item La luz emerge del primer polarizador (horizontal) con una intensidad $I_{T1}$.
+    \item Esta luz incide en el polarizador intermedio, orientado a $\frac{\pi}{4}$. La intensidad transmitida por este segundo polarizador será la mitad de la intensidad que recibió, es decir, $I_{T2} = \frac{1}{2}I_{T1}$. La luz que emerge ahora tiene una polarización de $\frac{\pi}{4}$.
+    \item Finalmente, esta luz incide en el tercer polarizador (vertical). El ángulo relativo entre el segundo y el tercer polarizador es también de $\frac{\pi}{4}$. Por lo tanto, la intensidad transmitida por el tercer polarizador es la mitad de la que recibió del segundo: $I_{T3} = \frac{1}{2}I_{T2}$
+    \item Al sustituir los valores, la intensidad final es $I_{T3} = \frac{1}{4}I_{T1}$. Este resultado demuestra que añadir un filtro adicional puede, de hecho, incrementar la intensidad de la luz transmitida en la salida final.
+\end{enumerate}
+
+\begin{ejercicio}{1.1: Efecto Zenón}
+    \textbf{Problema:} Un haz de luz de polarización horizontal y de intensidad $I$ incide sobre un sistema de $N$ polarizadores, donde $N$ es un número muy grande. El primer polarizador está orientado a un ángulo $\epsilon=\frac{\pi}{2N}$ con respecto a la horizontal; cada polarizador subsiguiente está girado un ángulo $\epsilon$ con respecto al anterior, hasta que el último polarizador queda en una posición exactamente vertical. La pregunta es: ¿cuál es la intensidad y la polarización de la luz a la salida del último polarizador?
+\end{ejercicio}
+
+\begin{solucion}{1.1}
+El ángulo relativo entre cada polarizador y la luz que le llega del anterior es siempre $\epsilon$. Por lo tanto, en cada paso, la intensidad se multiplica por un factor de $\cos^2\epsilon$. Después de $N$ polarizadores, la intensidad final $I_f$ es:
+    \begin{equation}
+        I_f = I (\cos^2\epsilon)^N = I (\cos\epsilon)^{2N}
+    \end{equation}
+    Sustituimos $N = \frac{\pi}{2\epsilon}$:
+    \begin{equation}
+        I_f = I (\cos\epsilon)^{\pi/\epsilon}
+    \end{equation}
+    Debemos evaluar el límite cuando $N \to \infty$, que es equivalente a $\epsilon \to 0$.
+
+\vspace{5pt}
+---
+\vspace{5pt}
+
+\textbf{Evaluación del límite por expansión en series.}
+
+Para $\epsilon$ pequeño, usamos la expansión de Taylor del coseno:
+\[
+    \cos\epsilon = 1 - \frac{\epsilon^2}{2} + \mathcal{O}(\epsilon^4).
+\]
+Por tanto,
+\[
+    (\cos\epsilon)^{\pi/\epsilon} = \left(1 - \frac{\epsilon^2}{2} + \mathcal{O}(\epsilon^4)\right)^{\pi/\epsilon}.
+\]
+
+Aplicamos logaritmos para simplificar el exponente:
+\[
+    \ln\!\left[(\cos\epsilon)^{\pi/\epsilon}\right]
+    = \frac{\pi}{\epsilon}\ln(1 - \tfrac{\epsilon^2}{2} + \mathcal{O}(\epsilon^4)).
+\]
+Usando $\ln(1 - x) = -x - \frac{x^2}{2} - \cdots$, obtenemos:
+\[
+    \ln\!\left[(\cos\epsilon)^{\pi/\epsilon}\right]
+    = \frac{\pi}{\epsilon}\left(-\frac{\epsilon^2}{2} + \mathcal{O}(\epsilon^4)\right)
+    = -\frac{\pi\epsilon}{2} + \mathcal{O}(\epsilon^3).
+\]
+
+Al tomar el límite $\epsilon \to 0$:
+\[
+    \ln\!\left[(\cos\epsilon)^{\pi/\epsilon}\right] \to 0
+    \quad \Longrightarrow \quad
+    (\cos\epsilon)^{\pi/\epsilon} \to e^0 = 1.
+\]
+
+\vspace{5pt}
+---
+\vspace{5pt}
+
+\textbf{Conclusión.}
+\[
+    \boxed{I_f = I.}
+\]
+
+La intensidad final es igual a la inicial.  
+La luz sale del último polarizador con \textbf{polarización vertical}, es decir, hemos rotado la polarización $90^\circ$ sin pérdida de intensidad en el límite $N \to \infty$.
+\end{solucion}
+
+
+
+
+\subsection{Polarización en notación vectorial}
+
+Para describir la polarización, es conveniente definir un sistema de coordenadas con dos direcciones ortogonales: \textbf{horizontal} (H) y \textbf{vertical} (V). Cualquier estado de polarización puede describirse como una combinación de vectores unitarios en estas dos direcciones.
+
+\begin{definicion}{Vectores de Polarización}
+    Se definen los \textbf{vectores base ortogonales} $\hat{e}_H$ para la polarización horizontal y $\hat{e}_V$ para la vertical.
+    Un estado de polarización lineal que forma un ángulo $\alpha$ con la horizontal se representa por el vector:
+    \begin{equation}
+        \hat{e}_{\alpha} = \cos\alpha\hat{e}_H + \sin\alpha\hat{e}_V
+    \end{equation}
+    El \textbf{estado de polarización ortogonal a}  $\hat{e}_{\alpha}$ (el que sería completamente reflejado por un polarizador que transmite $\hat{e}_{\alpha}$) se define como:
+    \begin{equation}
+        \hat{e}_{\alpha^{\perp}} = -\sin\alpha\hat{e}_H + \cos\alpha\hat{e}_V
+    \end{equation}
+\end{definicion}
+
+La polarización es definida por la línea de oscilación, no por la dirección instantánea del campo. Por lo tanto, el vector $-\hat{e}_H$ describe la misma polarización que $\hat{e}_H$. Sin embargo, los signos relativos sí son importantes, ya que $\cos\alpha\hat{e}_H + \sin\alpha\hat{e}_V$ y $\cos\alpha\hat{e}_H - \sin\alpha\hat{e}_V$ representan polarizaciones distintas.
+
+\subsection{Divisores de haz polarizantes como dispositivos de medición}
+
+Además del polarizador simple, existe otro dispositivo útil para medir la polarización: el \textbf{divisor de haz polarizante} (PBS, por sus siglas en inglés). A diferencia de un polarizador que absorbe o refleja hacia atrás una componente de la polarización, un PBS divide el haz de luz en dos haces separados y ortogonales. Por ejemplo, puede transmitir la polarización horizontal y desviar la polarización vertical en un ángulo de 90°. Esto permite monitorear ambas componentes de la polarización simultáneamente.
+
+Para medir la polarización a lo largo de un eje arbitrario $\alpha$, se combina un PBS con un \textbf{rotador de polarización}. Este dispositivo, típicamente una lámina de un material birrefringente, rota el estado de polarización de la luz. Se configura el rotador para que transforme la base de interés ($\hat{e}_{\alpha}, \hat{e}_{\alpha^{\perp}}$) a la base del PBS ($ \hat{e}_H, \hat{e}_V $). De esta forma, si la luz es transmitida, se infiere que su polarización original era $\hat{e}_{\alpha}$; si es reflejada, era $\hat{e}_{\alpha^{\perp}}$.
+
+\subsubsection{Reconstrucción de la polarización: Tomografía}
+
+\begin{definicion}{Tomografía de Polarización}
+    Es un proceso de medición que permite reconstruir completamente el estado de polarización de un haz de luz. En física clásica, esto se logra dividiendo el haz original en varios haces (usando espejos semitransparentes) y midiendo la polarización de cada uno a lo largo de un eje diferente. Para una polarización lineal, dos mediciones en ejes distintos son suficientes para determinar el estado original.
+\end{definicion}
+
+\begin{ejercicio}{1.2: Discriminación de estados}
+    Un haz de intensidad $2I$ se divide en dos haces de intensidad $I$. En uno de ellos se mide la polarización en la base H/V, obteniendo $I_H = I \cos^2\theta$ y $I_V = I \sin^2\theta$. De esto se deduce que la polarización es $\hat{e}_{\theta} = \cos\theta\hat{e}_H + \sin\theta\hat{e}_V$ o $\hat{e}_{-\theta} = \cos\theta\hat{e}_H - \sin\theta\hat{e}_V$. Demuestre que estas dos alternativas pueden ser distinguidas midiendo la polarización del otro haz en una dirección diferente, por ejemplo, a un ángulo $\alpha$.
+\end{ejercicio}
+
+\begin{solucion}{1.2}
+    Para la segunda medición en la dirección $\alpha$, calculamos las intensidades esperadas para cada caso.
+    \begin{enumerate}
+        \item \textbf{Si la polarización es $\hat{e}_{\theta}$}: El ángulo relativo es $(\theta - \alpha)$. Las intensidades medidas serán:
+        \begin{align}
+            I_{\alpha} &= I \cos^2(\theta - \alpha) \\
+            I_{\alpha^{\perp}} &= I \sin^2(\theta - \alpha)
+        \end{align}
+        \item \textbf{Si la polarización es $\hat{e}_{-\theta}$}: El estado puede escribirse como $\hat{e}_{-\theta}$, por lo que el ángulo relativo es $(-\theta - \alpha) = -(\theta + \alpha)$. Las intensidades serán:
+        \begin{align}
+            I_{\alpha} &= I \cos^2(-(\theta + \alpha)) = I \cos^2(\theta + \alpha) \\
+            I_{\alpha^{\perp}} &= I \sin^2(-(\theta + \alpha)) = I \sin^2(\theta + \alpha)
+        \end{align}
+    \end{enumerate}
+    Como $\cos^2(\theta - \alpha) \neq \cos^2(\theta + \alpha)$ para un $\alpha$ general (que no sea 0 o $\pi/2$), los resultados de la medición serán diferentes, permitiendo distinguir entre $\hat{e}_{\theta}$ y $\hat{e}_{-\theta}$.
+\end{solucion}
+
+La tomografía clásica asume que un haz de luz siempre puede ser dividido. Pero, ¿qué sucede si el haz consiste en la unidad más pequeña de luz, un fotón? Esta pregunta marca la transición a la física cuántica.
+
+\section{Polarización de un Fotón}
+
+
+\subsection{El Espacio de Hilbert}
+
+Los estados de un sistema cuántico (como la polarización de un fotón) se describen como vectores en un tipo especial de espacio vectorial.
+
+\begin{definicion}{Espacio de Hilbert}
+    Un \textbf{Espacio de Hilbert}, denotado como $\mathcal{H}$, es un espacio vectorial completo sobre el campo de los números complejos $\mathbb{C}$, dotado de un \textbf{producto interno} (o producto escalar).
+    
+    \begin{itemize}
+        \item Los \textbf{estados cuánticos} se representan como vectores $|\psi\rangle$ en este espacio. Estos vectores son llamados \textbf{"kets"}.
+        \item A cada ket $|\psi\rangle \in \mathcal{H}$ le corresponde un objeto en el ''espacio dual" $\mathcal{H}^*$, llamado \textbf{"bra"}, que se denota como $\langle\psi|$.
+        \item El producto interno de dos kets, $|\phi\rangle$ y $|\psi\rangle$, se escribe como $\langle\phi|\psi\rangle$. Este producto toma dos vectores y devuelve un número complejo.
+    \end{itemize}
+    Para el caso de la polarización de un solo fotón, que solo tiene dos estados base ortogonales (Horizontal y Vertical), el Espacio de Hilbert es de dos dimensiones. Por lo tanto, $\mathcal{H} = \mathbb{C}^2$.
+\end{definicion}
+
+
+\subsection{Describiendo un Fotón}
+En física cuántica, la luz está compuesta por partículas indivisibles llamadas \textbf{fotones}. En un haz de luz polarizada, cada fotón comparte la misma polarización. Para describir el estado de un solo fotón, se utiliza la notación de Dirac, que es el lenguaje de los Espacios de Hilbert.
+
+\begin{definicion}{Notación de Dirac (para polarización)}
+    El estado de polarización de un solo fotón se describe con un vector de estado (un "ket") $|\psi\rangle \in \mathcal{H}$.
+    Para un fotón cuya polarización clásica es $\hat{e}_{\alpha} = \cos\alpha\hat{e}_H + \sin\alpha\hat{e}_V$, el estado cuántico correspondiente es:
+    \begin{equation}
+        |\alpha\rangle = \cos\alpha|H\rangle + \sin\alpha|V\rangle
+    \end{equation}
+    Donde $|H\rangle$ y $|V\rangle$ son los "kets" que forman una base ortonormal para el espacio $\mathbb{C}^2$.
+\end{definicion}
+
+\subsection{Cálculos con la Notación de Dirac}
+Los "kets" son vectores columna. Los "bras" son sus transpuestos conjugados (vectores fila). Los estados base $|H\rangle$ y $|V\rangle$ forman una base ortonormal.
+\begin{equation}
+    |H\rangle \equiv \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \quad |V\rangle \equiv \begin{pmatrix} 0 \\ 1 \end{pmatrix} \quad \implies \quad |\alpha\rangle = \begin{pmatrix} \cos\alpha \\ \sin\alpha \end{pmatrix}
+\end{equation}
+\vspace{5pt}
+Y sus bras correspondientes son:
+\begin{equation}
+    \langle H| \equiv \begin{pmatrix} 1 & 0 \end{pmatrix}, \quad \langle V| \equiv \begin{pmatrix} 0 & 1 \end{pmatrix} \quad \implies \quad \langle\alpha| = \begin{pmatrix} \cos\alpha & \sin\alpha \end{pmatrix}
+\end{equation}
+\vspace{5pt}
+El producto escalar $\langle\phi|\psi\rangle$ es la multiplicación matricial estándar. La base $\{|H\rangle, |V\rangle\}$ es ortonormal, lo que significa:
+\begin{equation}
+    \langle H|H\rangle = 1, \quad \langle V|V\rangle = 1, \quad \langle H|V\rangle = 0, \quad \langle V|H\rangle = 0
+\end{equation}
+La cantidad $\cos^2\alpha$ de la Ley de Malus ya no representa una fracción de intensidad, sino la \textbf{probabilidad} de que el fotón sea transmitido.
+
+\begin{teorema}{Regla de Born para Probabilidades}
+    Dado un fotón en un estado inicial $|\psi_2\rangle$, la probabilidad de encontrarlo en un estado final $|\psi_1\rangle$ después de una medición es:
+    \begin{equation}
+        P(\text{encontrar } \psi_1 \text{ dado } \psi_2) = |\langle\psi_1|\psi_2\rangle|^2
+    \end{equation}
+    Por ejemplo, para un fotón en estado $|\alpha\rangle$ que se mide con un polarizador horizontal:
+    \begin{align*}
+        P(H|\alpha) &= |\langle H|\alpha\rangle|^2 = \left| \begin{pmatrix} 1 & 0 \end{pmatrix} \begin{pmatrix} \cos\alpha \\ \sin\alpha \end{pmatrix} \right|^2 = \cos^2\alpha \\
+        P(V|\alpha) &= |\langle V|\alpha\rangle|^2 = \left| \begin{pmatrix} 0 & 1 \end{pmatrix} \begin{pmatrix} \cos\alpha \\ \sin\alpha \end{pmatrix} \right|^2 = \sin^2\alpha
+    \end{align*}
+    La suma de probabilidades es $\cos^2\alpha + \sin^2\alpha = 1$, como debe ser.
+\end{teorema}
+Es crucial entender que un estado $|\alpha\rangle = \cos\alpha|H\rangle + \sin\alpha|V\rangle$ no significa que el fotón esté " un poco en H y un poco en V". Describe un nuevo estado de polarización bien definido, $|\alpha\rangle$. Solo al ser medido en la base H/V, el resultado será probabilísticamente H o V.
+
+\begin{ejercicio}{1.3: Bases y Probabilidades}
+    \begin{enumerate}
+        \item Demuestre que $\{|\alpha\rangle, |\alpha^{\perp}\rangle\}$ es una base ortonormal para cualquier $\alpha$, donde $|\alpha^{\perp}\rangle = -\sin\alpha|H\rangle + \cos\alpha|V\rangle$.
+        \item Sea $|\beta\rangle = \cos\beta|H\rangle + \sin\beta|V\rangle$. Calcule las probabilidades $P(\alpha|\beta)$ y $P(\alpha^{\perp}|\beta)$.
+    \end{enumerate}
+\end{ejercicio}
+
+\begin{solucion}{1.3}
+    \begin{enumerate}
+        \item Para ser una base ortonormal, los vectores deben ser unitarios y ortogonales entre sí.
+        \begin{itemize}
+            \item \textbf{Normalización:}
+            \begin{align*}
+                \langle\alpha|\alpha\rangle &= (\cos\alpha\langle H| + \sin\alpha\langle V|) (\cos\alpha|H\rangle + \sin\alpha|V\rangle) = \cos^2\alpha + \sin^2\alpha = 1 \\
+                \langle\alpha^{\perp}|\alpha^{\perp}\rangle &= (-\sin\alpha\langle H| + \cos\alpha\langle V|) (-\sin\alpha|H\rangle + \cos\alpha|V\rangle) = \sin^2\alpha + \cos^2\alpha = 1
+            \end{align*}
+            \item \textbf{Ortogonalidad:}
+            \begin{align*}
+                \langle\alpha|\alpha^{\perp}\rangle &= (\cos\alpha\langle H| + \sin\alpha\langle V|) (-\sin\alpha|H\rangle + \cos\alpha|V\rangle) \\
+                &= -\cos\alpha\sin\alpha + \sin\alpha\cos\alpha = 0
+            \end{align*}
+        \end{itemize}
+        Las condiciones se cumplen.
+        \item Usando la Regla de Born:
+        \begin{itemize}
+            \item Primero, calculamos el producto escalar $\langle\alpha|\beta\rangle$:
+            \begin{align*}
+                \langle\alpha|\beta\rangle &= (\cos\alpha\langle H| + \sin\alpha\langle V|) (\cos\beta|H\rangle + \sin\beta|V\rangle) \\
+                &= \cos\alpha\cos\beta + \sin\alpha\sin\beta = \cos(\alpha-\beta)
+            \end{align*}
+            La probabilidad es $P(\alpha|\beta) = |\langle\alpha|\beta\rangle|^2 = \cos^2(\alpha-\beta)$.
+            \item De manera similar, para $\langle\alpha^{\perp}|\beta\rangle$:
+             \begin{align*}
+                \langle\alpha^{\perp}|\beta\rangle &= (-\sin\alpha\langle H| + \cos\alpha\langle V|) (\cos\beta|H\rangle + \sin\beta|V\rangle) \\
+                &= -\sin\alpha\cos\beta + \cos\alpha\sin\beta = \sin(\beta-\alpha) = -\sin(\alpha-\beta)
+            \end{align*}
+            La probabilidad es $P(\alpha^{\perp}|\beta) = |\langle\alpha^{\perp}|\beta\rangle|^2 = \sin^2(\alpha-\beta)$.
+        \end{itemize}
+    \end{enumerate}
+\end{solucion}
+
+\subsection{El Formalismo de Operadores y Medición}
+
+La Regla de Born nos da la probabilidad de \textit{encontrar} un estado en otro, pero no describe formalmente el acto de \textit{medir} una propiedad física. 
+
+En la mecánica cuántica, a cada cantidad física medible (como posición, momento o, en nuestro caso, la polarización) se le llama un \textbf{observable}. A cada observable le asociamos un \textbf{operador lineal} $\hat{O}$ que actúa sobre los kets en el Espacio de Hilbert.
+
+\begin{teorema}{Postulados de la Medición}
+\begin{enumerate}[label=\alph*)]
+    \item Los únicos resultados posibles de una medición de un observable son los \textbf{valores propios} (eigenvalores) $\lambda$ de su operador asociado $\hat{O}$. \vspace{5pt}
+    \item Los valores propios deben ser números \textbf{reales}, ya que representan resultados de mediciones físicas. Los operadores de los observables deben ser \textbf{Hermitianos} (o autoadjuntos), lo que significa que el operador es igual a su adjunto conjugado: $\hat{O}^\dagger = \hat{O}$. \vspace{5pt}
+    \item La ecuación de valores propios se escribe:
+    \begin{equation}
+        \hat{O}|\lambda\rangle = \lambda|\lambda\rangle
+    \end{equation}
+    donde $\lambda$ es el valor propio real y $|\lambda\rangle$ es el \textbf{vector propio} (eigenvector) correspondiente. \vspace{5pt}
+    \item Inmediatamente después de realizar una medición que arroja el resultado $\lambda$, el estado del sistema ''colapsa'' al eigenvector correspondiente $|\lambda\rangle$.
+\end{enumerate}
+\end{teorema}
+
+\subsubsection{Ejemplo: Las Matrices de Pauli}
+
+El espacio de polarización de un fotón es $\mathbb{C}^2$. Los operadores que actúan sobre este espacio pueden representarse como matrices de 2x2. Un conjunto fundamental de operadores Hermitianos para este espacio son las \textbf{Matrices de Pauli}.
+
+\begin{itemize}
+    \item \textbf{Medición en la base H/V (Base Z):}
+    El observable "polarización horizontal o vertical" se asocia con la matriz $\sigma_z$:
+    \[
+        \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+    \]
+    Verifiquemos sus eigenvalores y eigenvectores:
+    \begin{align*}
+        \sigma_z |H\rangle &= \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \end{pmatrix} = (+1) |H\rangle \\
+        \vspace{5pt}
+        \sigma_z |V\rangle &= \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \begin{pmatrix} 0 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \\ -1 \end{pmatrix} = (-1) |V\rangle
+    \end{align*}
+    Los valores propios son $\lambda = +1$ (para Horizontal) y $\lambda = -1$ (para Vertical), que son reales. Los vectores propios son los estados base $|H\rangle$ y $|V\rangle$.
+
+    \vspace{10pt}
+    \item \textbf{Medición en la base D/A (Base X):}
+    El observable "polarización diagonal o anti-diagonal" se asocia con la matriz $\sigma_x$:
+    \[
+        \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+    \]
+    Definimos los estados diagonal $|D\rangle = \frac{1}{\sqrt{2}}(|H\rangle + |V\rangle)$ y anti-diagonal $|A\rangle = \frac{1}{\sqrt{2}}(|H\rangle - |V\rangle)$. En forma de vector:
+    \[
+        |D\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}, \quad |A\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}
+    \]
+    \vspace{5pt}
+    Verifiquemos sus eigenvalores y eigenvectores:
+    \begin{align*}
+        \sigma_x |D\rangle &= \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix} = (+1) |D\rangle \\
+        \vspace{5pt}
+        \sigma_x |A\rangle &= \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} -1 \\ 1 \end{pmatrix} = -1 \cdot \left( \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix} \right) = (-1) |A\rangle
+    \end{align*}
+    Los valores propios son reales ($\lambda = \pm 1$) y los vectores propios son los estados $|D\rangle$ y $|A\rangle$.
+
+    \vspace{10pt}
+    \item La tercera matriz de Pauli, $\sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}$, está relacionada con la polarización circular (que requiere coeficientes complejos). Estas matrices cumplen la propiedad $\sigma_x^2 = \sigma_y^2 = \sigma_z^2 = \mathbb{I}$ (la matriz identidad).
+\end{itemize}
+
+\subsection{La Medición como Proyección}
+El acto de ''filtrar'' un estado, como lo hace un polarizador, puede describirse matemáticamente mediante \textbf{operadores de proyección}.
+
+\begin{definicion}{Operador de Proyección}
+    Un operador de proyección $\hat{P}_\alpha$ sobre un estado normalizado $|\alpha\rangle$ se define como el producto externo del ket con su bra:
+    \begin{equation}
+        \hat{P}_\alpha = |\alpha\rangle\langle\alpha|
+    \end{equation}
+    \vspace{5pt}
+    Cuando $\hat{P}_\alpha$ actúa sobre un estado arbitrario $|\psi\rangle$, "proyecta" $|\psi\rangle$ sobre el eje definido por $|\alpha\rangle$:
+    \[
+        \hat{P}_\alpha |\psi\rangle = (|\alpha\rangle\langle\alpha|) |\psi\rangle = |\alpha\rangle(\langle\alpha|\psi\rangle) = (\langle\alpha|\psi\rangle) |\alpha\rangle
+    \]
+    El resultado es el vector $|\alpha\rangle$ multiplicado por el escalar $\langle\alpha|\psi\rangle$ (la amplitud de probabilidad).
+\end{definicion}
+
+Por ejemplo, el proyector para la polarización horizontal es:
+\[
+    \hat{P}_H = |H\rangle\langle H| = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \begin{pmatrix} 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}
+\]
+\vspace{5pt}
+Y el proyector para el estado diagonal $|D\rangle = \frac{1}{\sqrt{2}}(|H\rangle + |V\rangle)$ es:
+\begin{align*}
+    \hat{P}_D = |D\rangle\langle D| &= \left(\frac{1}{\sqrt{2}}(|H\rangle + |V\rangle)\right) \left(\frac{1}{\sqrt{2}}(\langle H| + \langle V|)\right) \\
+    \vspace{5pt}
+    &= \frac{1}{2}(|H\rangle\langle H| + |H\rangle\langle V| + |V\rangle\langle H| + |V\rangle\langle V|) \\
+    \vspace{5pt}
+    &= \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}
+\end{align*}
+
+Con esta herramienta, la Regla de Born puede reescribirse. La probabilidad de obtener el resultado $\alpha$ al medir un estado $|\psi\rangle$ es la "longitud al cuadrado" del estado proyectado:
+\[
+    P(\alpha|\psi) = |\langle\alpha|\psi\rangle|^2 = (\langle\psi|\alpha\rangle) (\langle\alpha|\psi\rangle) = \langle\psi| (|\alpha\rangle\langle\alpha|) |\psi\rangle = \langle\psi|\hat{P}_\alpha|\psi\rangle
+\]
+
+\vspace{5pt}
+\textbf{Ejemplo (Tres Polarizadores):}
+Consideremos el experimento de la sección 1.2: un fotón horizontal $|H\rangle$ pasa por un polarizador diagonal ($D, \text{a } 45^\circ$) y luego por uno vertical $|V\rangle$. La probabilidad de éxito es la probabilidad de medir $V$ \textit{dado} el estado que salió del polarizador $D$.
+El estado que emerge del polarizador $D$ es (sin normalizar) $\hat{P}_D|H\rangle$. La amplitud de probabilidad de que este estado sea medido como $V$ es $\langle V | \hat{P}_D | H \rangle$.
+\begin{align*}
+    \langle V | \hat{P}_D | H \rangle &= \langle V | \left( \frac{1}{2}(|H\rangle\langle H| + |H\rangle\langle V| + |V\rangle\langle H| + |V\rangle\langle V|) \right) | H \rangle \\
+    \vspace{5pt}
+    &= \frac{1}{2} \left( \langle V|H\rangle\langle H|H\rangle + \langle V|H\rangle\langle V|H\rangle + \langle V|V\rangle\langle H|H\rangle + \langle V|V\rangle\langle V|H\rangle \right) \\
+    \vspace{5pt}
+    &= \frac{1}{2} \left( (0)(1) + (0)(0) + (1)(1) + (1)(0) \right) = \frac{1}{2}
+\end{align*}
+La probabilidad es $P = |\langle V | \hat{P}_D | H \rangle|^2 = |\frac{1}{2}|^2 = \frac{1}{4}$, lo que coincide con el resultado clásico.
+
+\subsection{El Significado de las Probabilidades}
+La aparición de la probabilidad en un nivel fundamental de la física es uno de los aspectos más revolucionarios de la teoría cuántica. Si enviamos un solo fotón con polarización $|\alpha\rangle$ hacia un polarizador horizontal, sabemos que la probabilidad de que pase es $\cos^2\alpha$. Pero, ¿qué le sucederá a \textit{ese} fotón en particular?
+
+La respuesta es que \textbf{no podemos saberlo}. A pesar de conocer todas las propiedades del fotón, no hay manera de predecir si será transmitido o reflejado. No se trata de una ignorancia de nuestra parte o de una "variable oculta" desconocida que determina el resultado. Se ha demostrado experimentalmente que tal mecanismo no existe.
+
+Este fenómeno se conoce como \textbf{aleatoriedad intrínseca}. A diferencia de la aleatoriedad en el mundo clásico (como lanzar una moneda), que se debe a la complejidad y a la falta de información precisa sobre las condiciones iniciales, la aleatoriedad cuántica es una característica fundamental de la naturaleza. La información sobre el resultado de una medición individual simplemente no existe antes de que la medición se realice.
+
+\section{Describiendo Dos Fotones}
+\subsection{Sistemas Compuestos Clásicos}
+Para apreciar la peculiaridad de los sistemas cuánticos compuestos, consideremos primero un sistema clásico, como el sistema Tierra-Luna. Aunque sus movimientos están interconectados por la gravedad, en cualquier instante de tiempo, tanto la Tierra como la Luna tienen una posición y una velocidad bien definidas. Las propiedades de cada subsistema están siempre bien definidas. En física cuántica, como veremos, esto no siempre es así.
+
+\subsection{Los Cuatro Estados de Dos Fotones}
+Consideremos un sistema compuesto por dos fotones. Existen cuatro estados base posibles para sus polarizaciones H/V:
+\begin{enumerate}
+    \item Ambos fotones están polarizados horizontalmente.
+    \item El primer fotón es horizontal y el segundo es vertical.
+    \item El primer fotón es vertical y el segundo es horizontal.
+    \item Ambos fotones están polarizados verticalmente.
+\end{enumerate}
+Para describir estos estados, utilizamos el \textbf{producto tensorial} ($\otimes$).
+
+\begin{definicion}{Estados Base de Dos Fotones}
+    Los cuatro estados base ortonormales para un sistema de dos fotones se escriben como:
+    \begin{align*}
+        |HH\rangle &\equiv |H\rangle_1 \otimes |H\rangle_2 \\
+        |HV\rangle &\equiv |H\rangle_1 \otimes |V\rangle_2 \\
+        |VH\rangle &\equiv |V\rangle_1 \otimes |H\rangle_2 \\
+        |VV\rangle &\equiv |V\rangle_1 \otimes |V\rangle_2
+    \end{align*}
+    Es importante notar que el producto tensorial no es conmutativo: $|HV\rangle \neq |VH\rangle$, ya que describen situaciones físicas distintas. (A menudo se omiten los subíndices 1 y 2 por brevedad).
+\end{definicion}
+
+En la representación matricial, donde $|H\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ y $|V\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$, el producto tensorial se define como:
+\[
+    |H\rangle \otimes |H\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \otimes \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \begin{pmatrix} 1 \\ 0 \end{pmatrix} \\ 0 \begin{pmatrix} 1 \\ 0 \end{pmatrix} \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix}
+\]
+\vspace{5pt}
+De forma análoga, los otros estados base del espacio de 4 dimensiones ($\mathbb{C}^4$) son:
+\[
+    |HV\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \otimes \begin{pmatrix} 0 \\ 1 \end{pmatrix} = \begin{pmatrix} 1 \begin{pmatrix} 0 \\ 1 \end{pmatrix} \\ 0 \begin{pmatrix} 0 \\ 1 \end{pmatrix} \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \\ 0 \\ 0 \end{pmatrix}
+\]
+\vspace{5pt}
+\[
+    |VH\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix} \otimes \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \begin{pmatrix} 1 \\ 0 \end{pmatrix} \\ 1 \begin{pmatrix} 1 \\ 0 \end{pmatrix} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 1 \\ 0 \end{pmatrix}
+\]
+\vspace{5pt}
+\[
+    |VV\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix} \otimes \begin{pmatrix} 0 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \begin{pmatrix} 0 \\ 1 \end{pmatrix} \\ 1 \begin{pmatrix} 0 \\ 1 \end{pmatrix} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix}
+\]
+El Espacio de Hilbert para este sistema de dos fotones es el producto tensorial de los espacios individuales: $\mathcal{H}_{1,2} = \mathcal{H}_1 \otimes \mathcal{H}_2 = \mathbb{C}^2 \otimes \mathbb{C}^2 = \mathbb{C}^4$.
+
+\subsection{Todos los Estados de Dos Fotones}
+El estado más general para un sistema de dos fotones es una superposición lineal de los cuatro estados base.
+
+\begin{definicion}{Estado General y Entrelazamiento}
+    Un estado general de dos fotones se escribe como:
+    \begin{equation}
+        |\psi\rangle = a|HH\rangle + b|HV\rangle + c|VH\rangle + d|VV\rangle
+    \end{equation}
+    donde los coeficientes complejos $a,b,c,d$ satisfacen la condición de normalización $|a|^2+|b|^2+|c|^2+|d|^2=1$.
+
+    Un estado se llama \textbf{separable} (o estado producto) si puede escribirse como el producto tensorial de dos estados de un solo fotón, $|\psi\rangle = |\psi_1\rangle \otimes |\psi_2\rangle$.
+
+    Si un estado no puede escribirse de esta forma, se dice que está \textbf{entrelazado} (entangled).
+\end{definicion}
+
+Consideremos el estado $|\psi\rangle = \frac{1}{\sqrt{2}}(|HH\rangle + |VV\rangle)$. Si intentamos escribirlo como un producto de dos estados individuales $(c_{\alpha}|H\rangle + s_{\alpha}|V\rangle) \otimes (c_{\beta}|H\rangle + s_{\beta}|V\rangle)$, nos encontramos con una contradicción. Al expandir el producto, obtenemos $c_{\alpha}c_{\beta}|HH\rangle + c_{\alpha}s_{\beta}|HV\rangle + s_{\alpha}c_{\beta}|VH\rangle + s_{\alpha}s_{\beta}|VV\rangle$. Para que esto sea igual a nuestro estado, necesitaríamos que $c_{\alpha}s_{\beta}=0$ y $s_{\alpha}c_{\beta}=0$, pero al mismo tiempo $c_{\alpha}c_{\beta} \neq 0$ y $s_{\alpha}s_{\beta} \neq 0$. Esto es imposible.
+
+Por lo tanto, $\frac{1}{\sqrt{2}}(|HH\rangle + |VV\rangle)$ es un estado entrelazado. En estos estados, no es posible atribuir una polarización individual a cada fotón. 
+
+Existen cuatro estados entrelazados de particular importancia que forman una base ortonormal completa para el espacio de dos fotones, conocida como la \textbf{Base de Bell}:
+\begin{align}
+    |\Phi^+\rangle &= \frac{1}{\sqrt{2}}(|HH\rangle + |VV\rangle) \label{eq:bell_phi_p} \\
+    |\Phi^-\rangle &= \frac{1}{\sqrt{2}}(|HH\rangle - |VV\rangle) \label{eq:bell_phi_m} \\
+    |\Psi^+\rangle &= \frac{1}{\sqrt{2}}(|HV\rangle + |VH\rangle) \label{eq:bell_psi_p} \\
+    |\Psi^-\rangle &= \frac{1}{\sqrt{2}}(|HV\rangle - |VH\rangle) \label{eq:bell_psi_m}
+\end{align}
+El estado $|\Phi^+\rangle$ que hemos analizado es uno de ellos.
+
+Una forma de intuir por qué la mayoría de los estados están entrelazados es contar los grados de libertad. Un estado producto separable general (para polarizaciones reales), $|\alpha\rangle \otimes |\beta\rangle$, se define completamente por solo \textbf{dos parámetros} (los ángulos $\alpha$ y $\beta$). Sin embargo, un estado general de dos fotones, $a|HH\rangle + b|HV\rangle + c|VH\rangle + d|VV\rangle$, con $a,b,c,d$ reales, requiere \textbf{tres parámetros} independientes (cuatro coeficientes menos una restricción de normalización, $a^2+b^2+c^2+d^2=1$). Dado que un estado general requiere más parámetros para su descripción que un estado separable, se concluye que los estados separables son una minoría muy pequeña en el espacio total de posibles estados.
+
+\begin{ejercicio}{1.4: Identificando Entrelazamiento}
+    Verifique que los siguientes estados están normalizados. ¿Cuáles de ellos están entrelazados? Para los que no lo estén, escríbalos como un producto explícito de estados de un solo fotón.
+    \begin{align*}
+        |\psi_1\rangle &= \frac{1}{2}(|HH\rangle + |HV\rangle + |VH\rangle + |VV\rangle) \\
+        |\psi_2\rangle &= \cos\theta|HH\rangle + \sin\theta|VV\rangle
+    \end{align*}
+\end{ejercicio}
+
+\begin{solucion}{1.4}
+    Ambos estados están normalizados.
+    \begin{itemize}
+        \item $|\psi_1\rangle$ \textbf{no está entrelazado}. Puede factorizarse como un producto de dos estados idénticos:
+        \begin{equation}
+            |\psi_1\rangle = \left( \frac{1}{\sqrt{2}}(|H\rangle + |V\rangle) \right) \otimes \left( \frac{1}{\sqrt{2}}(|H\rangle + |V\rangle) \right)
+        \end{equation}
+        Esto corresponde a un estado donde ambos fotones están polarizados a $\pi/4$.
+        \item $|\psi_2\rangle$ \textbf{está entrelazado} para cualquier valor de $\theta$ que no sea $0$ o $\pi/2$. Como vimos en el ejemplo anterior, la ausencia de los términos $|HV\rangle$ y $|VH\rangle$ impide que se pueda factorizar.
+    \end{itemize}
+\end{solucion}
+
+\subsection{El Significado del Entrelazamiento}
+El entrelazamiento describe una situación en la que es imposible describir los dos fotones por separado, incluso si están muy alejados el uno del otro. Las propiedades de un fotón no están definidas individualmente, pero están \textbf{perfectamente correlacionadas} con las del otro.
+
+Consideremos nuevamente el estado $|\psi\rangle = \frac{1}{\sqrt{2}}(|HH\rangle + |VV\rangle)$. Si medimos la polarización del primer fotón en la base H/V y obtenemos el resultado `Horizontal`, el estado del sistema colapsa a $|HH\rangle$. Esto significa que, si inmediatamente después medimos el segundo fotón, \textbf{garantizadamente} obtendremos el resultado `Horizontal`. Lo mismo ocurre si el primer resultado es `Vertical`.
+
+Aunque las propiedades individuales no están definidas, sus estados relativos sí lo están. La polarización de los dos fotones siempre será la misma si se mide en la misma base.
+
+\begin{ejercicio}{1.5: Invariancia del Entrelazamiento}
+    Demuestre que el estado $\frac{1}{\sqrt{2}}(|HH\rangle + |VV\rangle)$ es rotacionalmente invariante. Es decir, demuestre que:
+    \begin{equation}
+        \frac{1}{\sqrt{2}}(|\alpha\rangle|\alpha\rangle + |\alpha^{\perp}\rangle|\alpha^{\perp}\rangle) = \frac{1}{\sqrt{2}}(|H\rangle|H\rangle + |V\rangle|V\rangle)
+    \end{equation}
+\end{ejercicio}
+
+\begin{solucion}{1.5}
+    Sustituimos las definiciones de $|\alpha\rangle = c|H\rangle + s|V\rangle$ y $|\alpha^{\perp}\rangle = -s|H\rangle + c|V\rangle$ (usando $c=\cos\alpha, s=\sin\alpha$):
+    \begin{align*}
+        & \frac{1}{\sqrt{2}} \left[ (c|H\rangle + s|V\rangle) \otimes (c|H\rangle + s|V\rangle) + (-s|H\rangle + c|V\rangle) \otimes (-s|H\rangle + c|V\rangle) \right] \\
+        \vspace{5pt}
+        =& \frac{1}{\sqrt{2}} \left[ (c^2|HH\rangle + cs|HV\rangle + sc|VH\rangle + s^2|VV\rangle) + (s^2|HH\rangle - sc|HV\rangle - cs|VH\rangle + c^2|VV\rangle) \right] \\
+        \vspace{5pt}
+        =& \frac{1}{\sqrt{2}} \left[ (c^2+s^2)|HH\rangle + (cs-sc)|HV\rangle + (sc-cs)|VH\rangle + (s^2+c^2)|VV\rangle \right] \\
+        \vspace{5pt}
+        =& \frac{1}{\sqrt{2}} [1 \cdot |HH\rangle + 0 \cdot |HV\rangle + 0 \cdot |VH\rangle + 1 \cdot |VV\rangle] \\
+        \vspace{5pt}
+        =& \frac{1}{\sqrt{2}} (|HH\rangle + |VV\rangle)
+    \end{align*}
+    El resultado muestra que sin importar en qué base ortogonal midamos ($\{|\alpha\rangle, |\alpha^{\perp}\rangle\}$), la forma del estado es la misma. Esto implica que si medimos ambos fotones en la misma base, siempre obtendremos el mismo resultado para ambos.
+\end{solucion}
+
+\section{Transformaciones de Estados}
+Así como hemos descrito cómo medir estados, también podemos transformarlos. Un principio fundamental de la física moderna es que las transformaciones a nivel macroscópico son reversibles. En física cuántica, se postula que las transformaciones de estados cuánticos también deben serlo.
+
+\begin{teorema}{Teorema de Wigner}
+    Toda transformación cuántica reversible debe ser \textbf{lineal} y \textbf{unitaria}.
+    \begin{itemize}
+        \item Una transformación $T$ es \textbf{lineal} si para cualquier par de estados $|\psi_1\rangle, |\psi_2\rangle$, se cumple:
+        \begin{equation}
+            T(|\psi_1\rangle + |\psi_2\rangle) = T(|\psi_1\rangle) + T(|\psi_2\rangle)
+        \end{equation}
+        \item Una transformación $U$ es \textbf{unitaria} si preserva el producto escalar entre cualquier par de estados:
+        \begin{equation}
+            \langle\phi_1|\phi_2\rangle = \langle U\phi_1|U\phi_2\rangle
+        \end{equation}
+    \end{itemize}
+\end{teorema}
+La condición de unitariedad es crucial porque asegura que las probabilidades se conserven. Si el producto escalar cambiara, la "distinguibilida'' entre los estados cambiaría, lo que contradiría la suposición de que nuestras mediciones son óptimas y que la transformación es reversible. Todas las rotaciones de polarización, por ejemplo, son transformaciones unitarias.
